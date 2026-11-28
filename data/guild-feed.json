@@ -226,7 +226,7 @@
    "classId": 2,
    "rank": 1,
    "level": 28,
-   "lastLogin": 1795894542000,
+   "lastLogin": 1795906609000,
    "items": {
     "HEAD": 7048,
     "SHOULDER": 3480,
@@ -258,8 +258,8 @@
     "MAIN_HAND": 31
    },
    "profs": {
-    "Mining": 145,
-    "Engineering": 172,
+    "Mining": 181,
+    "Engineering": 211,
     "Cooking": 140,
     "Fishing": 142,
     "First Aid": 99
@@ -5194,6 +5194,13 @@
    "ilvl": 63,
    "prev": 52,
    "prevName": "Umhang der Gezeitenherrin"
+  },
+  {
+   "t": 1795906609000,
+   "key": "pavel-plattenpapst",
+   "type": "prof",
+   "name": "Mining",
+   "skill": 181
   }
  ]
 }
