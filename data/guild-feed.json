@@ -1117,7 +1117,7 @@
    "classId": 7,
    "rank": 1,
    "level": 18,
-   "lastLogin": 1795954685000,
+   "lastLogin": 1795980741000,
    "items": {
     "SHOULDER": 4314,
     "SHIRT": 6134,
@@ -1176,7 +1176,8 @@
     62028,
     62012,
     62010,
-    62354
+    62354,
+    63684
    ],
    "seen": [
     15445,
@@ -5355,6 +5356,15 @@
    "type": "prof",
    "name": "Herbalism",
    "skill": 226
+  },
+  {
+   "t": 1795975020000,
+   "key": "erwin-elemental",
+   "type": "achievement",
+   "id": 63684,
+   "name": "Erkundet Shen'dralas",
+   "desc": "Erkundet Shen'dralas und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132368.jpg"
   },
   {
    "t": 1795975075000,
