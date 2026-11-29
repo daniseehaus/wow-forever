@@ -783,7 +783,7 @@
    "classId": 9,
    "rank": 1,
    "level": 46,
-   "lastLogin": 1795992605000,
+   "lastLogin": 1795994131000,
    "items": {
     "HEAD": 10289,
     "NECK": 7722,
@@ -1124,11 +1124,11 @@
    "classId": 7,
    "rank": 1,
    "level": 20,
-   "lastLogin": 1795991914000,
+   "lastLogin": 1795994092000,
    "items": {
     "SHOULDER": 10657,
     "SHIRT": 6134,
-    "CHEST": 15304,
+    "CHEST": 6242,
     "WAIST": 6539,
     "LEGS": 15450,
     "FEET": 15012,
@@ -1143,7 +1143,7 @@
    "ilvls": {
     "SHOULDER": 26,
     "SHIRT": 1,
-    "CHEST": 16,
+    "CHEST": 14,
     "WAIST": 16,
     "LEGS": 18,
     "FEET": 16,
@@ -1158,7 +1158,7 @@
    "names": {
     "SHOULDER": "Talbar-Mantel",
     "SHIRT": "Primitiver Mantel",
-    "CHEST": "Grizzly-Wams der Willenskraft",
+    "CHEST": "Blaue Leinenrobe",
     "WAIST": "Weidengürtel des Wals",
     "LEGS": "Gamaschen des Sumpfgräbers",
     "FEET": "Werwolf-Schuhe der Stärke",
@@ -1171,8 +1171,8 @@
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
-    "Enchanting": 90,
-    "Alchemy": 150,
+    "Enchanting": 115,
+    "Alchemy": 154,
     "Cooking": 5
    },
    "achs": [
@@ -1207,7 +1207,8 @@
     15450,
     14745,
     6472,
-    6447
+    6447,
+    6242
    ]
   }
  },
