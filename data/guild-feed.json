@@ -767,8 +767,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 44,
-   "lastLogin": 1795885108000,
+   "level": 45,
+   "lastLogin": 1795915934000,
    "items": {
     "HEAD": 10289,
     "NECK": 7722,
@@ -809,9 +809,9 @@
    },
    "profs": {
     "Tailoring": 191,
-    "Herbalism": 223,
-    "Cooking": 235,
-    "Fishing": 179,
+    "Herbalism": 224,
+    "Cooking": 250,
+    "Fishing": 180,
     "First Aid": 136
    },
    "achs": [
@@ -820,7 +820,9 @@
     846,
     728,
     62028,
-    62012
+    62012,
+    62010,
+    62354
    ],
    "names": {
     "HEAD": "Haltbarer Hut des Schattenzorns",
@@ -1105,7 +1107,7 @@
    "classId": 7,
    "rank": 1,
    "level": 18,
-   "lastLogin": 1795866921000,
+   "lastLogin": 1795915988000,
    "items": {
     "SHOULDER": 4314,
     "SHIRT": 6134,
@@ -1162,7 +1164,9 @@
     846,
     728,
     62028,
-    62012
+    62012,
+    62010,
+    62354
    ],
    "seen": [
     15445,
@@ -5258,6 +5262,41 @@
    "ilvl": 45,
    "prev": 44,
    "prevName": "Chromitstulpen"
+  },
+  {
+   "t": 1795911660000,
+   "key": "dennis-dotalot",
+   "type": "achievement",
+   "id": 62010,
+   "name": "Erfahren: Hexenmeister",
+   "desc": "Erreicht zum ersten Mal Stufe 45 mit einem Hexenmeister.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/626007.jpg"
+  },
+  {
+   "t": 1795915740000,
+   "key": "erwin-elemental",
+   "type": "achievement",
+   "id": 62354,
+   "name": "Erkundet die Flusslande",
+   "desc": "Erkundet die Flusslande und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/1032150.jpg"
+  },
+  {
+   "t": 1795915775000,
+   "key": "dennis-dotalot",
+   "type": "achievement",
+   "id": 62354,
+   "name": "Erkundet die Flusslande",
+   "desc": "Erkundet die Flusslande und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/1032150.jpg"
+  },
+  {
+   "t": 1795915934000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 44,
+   "to": 45,
+   "max": false
   }
  ]
 }
