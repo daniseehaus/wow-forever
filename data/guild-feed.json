@@ -408,15 +408,15 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1795956905000,
+   "lastLogin": 1795975829000,
    "items": {
-    "HEAD": 10749,
+    "HEAD": 22223,
     "NECK": 19159,
     "SHOULDER": 280075,
     "SHIRT": 6125,
     "CHEST": 10845,
     "WAIST": 10798,
-    "LEGS": 17711,
+    "LEGS": 11802,
     "FEET": 11919,
     "WRIST": 280010,
     "HANDS": 12637,
@@ -429,13 +429,13 @@
     "OFF_HAND": 10835
    },
    "ilvls": {
-    "HEAD": 54,
+    "HEAD": 55,
     "NECK": 51,
     "SHOULDER": 62,
     "SHIRT": 1,
     "CHEST": 54,
     "WAIST": 51,
-    "LEGS": 54,
+    "LEGS": 58,
     "FEET": 55,
     "WRIST": 63,
     "HANDS": 60,
@@ -448,7 +448,7 @@
     "OFF_HAND": 56
    },
    "profs": {
-    "Mining": 287,
+    "Mining": 293,
     "Blacksmithing": 200,
     "Cooking": 225,
     "Fishing": 1,
@@ -477,13 +477,13 @@
     62356
    ],
    "names": {
-    "HEAD": "Avenwachthelm",
+    "HEAD": "Kopfschutz des Großknechts",
     "NECK": "Gewobene Efeuhalskette",
     "SHOULDER": "Schulterplatten des freudlosen Auges",
     "SHIRT": "Muskelprotzharnisch",
     "CHEST": "Kriegerumarmung",
     "WAIST": "Atal'alarions Hauerring",
-    "LEGS": "Elementarfelsgamaschen",
+    "LEGS": "Lavakranzgamaschen",
     "FEET": "Cragplate-Schienbeinschützer",
     "WRIST": "Gewaltige Handgelenksschützer",
     "HANDS": "Backusarische Stulpen",
@@ -545,7 +545,9 @@
     280010,
     280045,
     12637,
-    17759
+    17759,
+    22223,
+    11802
    ]
   },
   "lokk-eidlöter": {
@@ -5352,6 +5354,32 @@
    "type": "prof",
    "name": "Herbalism",
    "skill": 226
+  },
+  {
+   "t": 1795975829000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 22223,
+   "name": "Kopfschutz des Großknechts",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133122.jpg",
+   "slot": "Kopf",
+   "ilvl": 55,
+   "prev": 54,
+   "prevName": "Avenwachthelm"
+  },
+  {
+   "t": 1795975829000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 11802,
+   "name": "Lavakranzgamaschen",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134584.jpg",
+   "slot": "Beine",
+   "ilvl": 58,
+   "prev": 54,
+   "prevName": "Elementarfelsgamaschen"
   }
  ]
 }
