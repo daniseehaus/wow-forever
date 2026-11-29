@@ -774,7 +774,7 @@
    "classId": 9,
    "rank": 1,
    "level": 45,
-   "lastLogin": 1795956924000,
+   "lastLogin": 1795966491000,
    "items": {
     "HEAD": 10289,
     "NECK": 7722,
@@ -815,7 +815,7 @@
    },
    "profs": {
     "Tailoring": 194,
-    "Herbalism": 224,
+    "Herbalism": 226,
     "Cooking": 266,
     "Fishing": 181,
     "First Aid": 136
@@ -5345,6 +5345,13 @@
    "type": "prof",
    "name": "Cooking",
    "skill": 225
+  },
+  {
+   "t": 1795966491000,
+   "key": "dennis-dotalot",
+   "type": "prof",
+   "name": "Herbalism",
+   "skill": 226
   }
  ]
 }
