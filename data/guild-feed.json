@@ -408,7 +408,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1795975829000,
+   "lastLogin": 1795992019000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
@@ -417,16 +417,17 @@
     "CHEST": 10845,
     "WAIST": 10798,
     "LEGS": 11802,
-    "FEET": 11919,
+    "FEET": 14537,
     "WRIST": 280010,
     "HANDS": 12637,
     "FINGER_1": 276333,
     "FINGER_2": 275045,
     "TRINKET_1": 270225,
-    "TRINKET_2": 17759,
+    "TRINKET_2": 12846,
     "BACK": 280045,
     "MAIN_HAND": 281586,
-    "OFF_HAND": 10835
+    "OFF_HAND": 10835,
+    "RANGED": 272435
    },
    "ilvls": {
     "HEAD": 55,
@@ -436,16 +437,17 @@
     "CHEST": 54,
     "WAIST": 51,
     "LEGS": 58,
-    "FEET": 55,
+    "FEET": 62,
     "WRIST": 63,
     "HANDS": 60,
     "FINGER_1": 57,
     "FINGER_2": 45,
     "TRINKET_1": 51,
-    "TRINKET_2": 60,
+    "TRINKET_2": 1,
     "BACK": 63,
     "MAIN_HAND": 60,
-    "OFF_HAND": 56
+    "OFF_HAND": 56,
+    "RANGED": 65
    },
    "profs": {
     "Mining": 293,
@@ -474,7 +476,8 @@
     855,
     61999,
     62028,
-    62356
+    62356,
+    770
    ],
    "names": {
     "HEAD": "Kopfschutz des Großknechts",
@@ -484,16 +487,17 @@
     "CHEST": "Kriegerumarmung",
     "WAIST": "Atal'alarions Hauerring",
     "LEGS": "Lavakranzgamaschen",
-    "FEET": "Cragplate-Schienbeinschützer",
+    "FEET": "Schienbeinschützer des Leichenglanzes",
     "WRIST": "Gewaltige Handgelenksschützer",
     "HANDS": "Backusarische Stulpen",
     "FINGER_1": "Siegel der Familie Sawyer",
     "FINGER_2": "Ogerhornring",
     "TRINKET_1": "Juwel des Wachbefehlshabers",
-    "TRINKET_2": "Mal der Resolution",
+    "TRINKET_2": "Anstecknadel der Argentumdämmerung",
     "BACK": "Königliches Terrorhorntuch",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
-    "OFF_HAND": "Wappen der Vorherrschaft"
+    "OFF_HAND": "Wappen der Vorherrschaft",
+    "RANGED": "Buchband des Gesetzes"
    },
    "seen": [
     273028,
@@ -547,7 +551,10 @@
     12637,
     17759,
     22223,
-    11802
+    11802,
+    14537,
+    12846,
+    272435
    ]
   },
   "lokk-eidlöter": {
@@ -1116,57 +1123,57 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 18,
-   "lastLogin": 1795980741000,
+   "level": 20,
+   "lastLogin": 1795991914000,
    "items": {
-    "SHOULDER": 4314,
+    "SHOULDER": 10657,
     "SHIRT": 6134,
     "CHEST": 15304,
     "WAIST": 6539,
-    "LEGS": 4309,
+    "LEGS": 15450,
     "FEET": 15012,
     "WRIST": 15452,
     "HANDS": 15016,
     "FINGER_1": 281268,
-    "BACK": 10821,
-    "MAIN_HAND": 15445,
-    "OFF_HAND": 15478,
+    "BACK": 14745,
+    "MAIN_HAND": 6472,
+    "OFF_HAND": 6447,
     "RANGED": 263412
    },
    "ilvls": {
-    "SHOULDER": 22,
+    "SHOULDER": 26,
     "SHIRT": 1,
     "CHEST": 16,
     "WAIST": 16,
-    "LEGS": 14,
+    "LEGS": 18,
     "FEET": 16,
     "WRIST": 18,
     "HANDS": 16,
     "FINGER_1": 9,
-    "BACK": 15,
-    "MAIN_HAND": 18,
-    "OFF_HAND": 8,
+    "BACK": 20,
+    "MAIN_HAND": 24,
+    "OFF_HAND": 21,
     "RANGED": 10
    },
    "names": {
-    "SHOULDER": "Doppelt genähte Wollschultern",
+    "SHOULDER": "Talbar-Mantel",
     "SHIRT": "Primitiver Mantel",
     "CHEST": "Grizzly-Wams der Willenskraft",
     "WAIST": "Weidengürtel des Wals",
-    "LEGS": "Handgenähte Leinenkniehosen",
+    "LEGS": "Gamaschen des Sumpfgräbers",
     "FEET": "Werwolf-Schuhe der Stärke",
     "WRIST": "Federleichte Armschienen",
     "HANDS": "Werwolf-Handlappen der Heilung",
     "FINGER_1": "Ausgelaugter Ritualring",
-    "BACK": "Säer-Umhang",
-    "MAIN_HAND": "Hammer von Orgrimmar",
-    "OFF_HAND": "Stürmerschild",
+    "BACK": "Titanischer Umhang",
+    "MAIN_HAND": "Stechviper",
+    "OFF_HAND": "Abgenutzter Schildkrötenpanzer-Schild",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
     "Enchanting": 90,
     "Alchemy": 150,
-    "Cooking": 4
+    "Cooking": 5
    },
    "achs": [
     62009,
@@ -1195,7 +1202,12 @@
     263412,
     4314,
     15304,
-    10821
+    10821,
+    10657,
+    15450,
+    14745,
+    6472,
+    6447
    ]
   }
  },
@@ -5408,6 +5420,75 @@
    "from": 45,
    "to": 46,
    "max": false
+  },
+  {
+   "t": 1795983155000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 770,
+   "name": "Erforscht die westlichen Pestländer",
+   "desc": "Erforscht die westlichen Pestländer und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236851.jpg"
+  },
+  {
+   "t": 1795991914000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 18,
+   "to": 20,
+   "max": false
+  },
+  {
+   "t": 1795991914000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 6472,
+   "name": "Stechviper",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135472.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 24,
+   "prev": 18,
+   "prevName": "Hammer von Orgrimmar"
+  },
+  {
+   "t": 1795991914000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 6447,
+   "name": "Abgenutzter Schildkrötenpanzer-Schild",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134967.jpg",
+   "slot": "Schildhand",
+   "ilvl": 21,
+   "prev": 8,
+   "prevName": "Stürmerschild"
+  },
+  {
+   "t": 1795992019000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 14537,
+   "name": "Schienbeinschützer des Leichenglanzes",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132590.jpg",
+   "slot": "Füße",
+   "ilvl": 62,
+   "prev": 55,
+   "prevName": "Cragplate-Schienbeinschützer"
+  },
+  {
+   "t": 1795992019000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 272435,
+   "name": "Buchband des Gesetzes",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133736.jpg",
+   "slot": "Distanzwaffe",
+   "ilvl": 65,
+   "prev": null,
+   "prevName": null
   }
  ]
 }
