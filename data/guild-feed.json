@@ -309,7 +309,7 @@
    "classId": 4,
    "rank": 1,
    "level": 36,
-   "lastLogin": 1795893709000,
+   "lastLogin": 1795995793000,
    "items": {
     "HEAD": 8747,
     "SHOULDER": 5964,
@@ -317,16 +317,16 @@
     "CHEST": 271212,
     "WAIST": 252520,
     "LEGS": 9862,
-    "FEET": 6668,
+    "FEET": 4109,
     "WRIST": 279875,
     "HANDS": 6784,
     "FINGER_1": 7686,
     "FINGER_2": 6414,
-    "BACK": 16990,
+    "BACK": 6745,
     "MAIN_HAND": 274603,
     "OFF_HAND": 287006,
     "RANGED": 274084,
-    "AMMO": 2519
+    "AMMO": 3033
    },
    "ilvls": {
     "HEAD": 35,
@@ -335,20 +335,20 @@
     "CHEST": 22,
     "WAIST": 35,
     "LEGS": 37,
-    "FEET": 27,
+    "FEET": 41,
     "WRIST": 24,
     "HANDS": 36,
     "FINGER_1": 35,
     "FINGER_2": 29,
-    "BACK": 27,
+    "BACK": 33,
     "MAIN_HAND": 40,
     "OFF_HAND": 40,
     "RANGED": 36,
-    "AMMO": 15
+    "AMMO": 30
    },
    "profs": {
     "Leatherworking": 167,
-    "Skinning": 235,
+    "Skinning": 244,
     "Cooking": 60,
     "First Aid": 185
    },
@@ -364,16 +364,16 @@
     "CHEST": "Blutige Brustwickel",
     "WAIST": "Ledergürtel des Schleichers",
     "LEGS": "Bogenschützen-Beinkleider des Affen",
-    "FEET": "Zeichner-Stiefel",
+    "FEET": "Exzelsiorstiefel",
     "WRIST": "Ersatzteilbindungen",
     "HANDS": "Geschiente Handschützer",
     "FINGER_1": "Eisenrückenauge",
     "FINGER_2": "Siegel von Sylvanas",
-    "BACK": "Grimmlingumhang",
+    "BACK": "Flinkläufer-Cape",
     "MAIN_HAND": "Schreckensfrostsäbel",
     "OFF_HAND": "Wiedererstandene Axt",
     "RANGED": "Stacheleber-Blaster",
-    "AMMO": "Schweres Geschoss"
+    "AMMO": "Robustes Geschoss"
    },
    "seen": [
     285329,
@@ -398,7 +398,10 @@
     6784,
     9862,
     274603,
-    287006
+    287006,
+    4109,
+    6745,
+    3033
    ]
   },
   "hammer-hanno": {
