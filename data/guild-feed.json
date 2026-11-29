@@ -408,47 +408,49 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1795906125000,
+   "lastLogin": 1795956905000,
    "items": {
-    "HEAD": 10763,
+    "HEAD": 10749,
     "NECK": 19159,
     "SHOULDER": 280075,
     "SHIRT": 6125,
-    "CHEST": 11195,
+    "CHEST": 10845,
     "WAIST": 10798,
     "LEGS": 17711,
-    "FEET": 276341,
+    "FEET": 11919,
     "WRIST": 280010,
-    "HANDS": 279824,
-    "FINGER_1": 9533,
+    "HANDS": 12637,
+    "FINGER_1": 276333,
     "FINGER_2": 275045,
     "TRINKET_1": 270225,
-    "TRINKET_2": 19120,
+    "TRINKET_2": 17759,
     "BACK": 280045,
-    "MAIN_HAND": 286408
+    "MAIN_HAND": 281586,
+    "OFF_HAND": 10835
    },
    "ilvls": {
-    "HEAD": 43,
+    "HEAD": 54,
     "NECK": 51,
     "SHOULDER": 62,
     "SHIRT": 1,
-    "CHEST": 57,
+    "CHEST": 54,
     "WAIST": 51,
     "LEGS": 54,
-    "FEET": 58,
+    "FEET": 55,
     "WRIST": 63,
-    "HANDS": 55,
-    "FINGER_1": 49,
+    "HANDS": 60,
+    "FINGER_1": 57,
     "FINGER_2": 45,
     "TRINKET_1": 51,
-    "TRINKET_2": 51,
+    "TRINKET_2": 60,
     "BACK": 63,
-    "MAIN_HAND": 58
+    "MAIN_HAND": 60,
+    "OFF_HAND": 56
    },
    "profs": {
-    "Mining": 285,
+    "Mining": 287,
     "Blacksmithing": 200,
-    "Cooking": 224,
+    "Cooking": 225,
     "Fishing": 1,
     "First Aid": 129
    },
@@ -475,22 +477,23 @@
     62356
    ],
    "names": {
-    "HEAD": "Eismetallbarbute",
+    "HEAD": "Avenwachthelm",
     "NECK": "Gewobene Efeuhalskette",
     "SHOULDER": "Schulterplatten des freudlosen Auges",
     "SHIRT": "Muskelprotzharnisch",
-    "CHEST": "Kriegsgeschmiedete Brustplatte",
+    "CHEST": "Kriegerumarmung",
     "WAIST": "Atal'alarions Hauerring",
     "LEGS": "Elementarfelsgamaschen",
-    "FEET": "Beinschützer des Seuchenbezwingers",
+    "FEET": "Cragplate-Schienbeinschützer",
     "WRIST": "Gewaltige Handgelenksschützer",
-    "HANDS": "Kampfstulpen der Kor'kron",
-    "FINGER_1": "Masons Bruderschaftsring",
+    "HANDS": "Backusarische Stulpen",
+    "FINGER_1": "Siegel der Familie Sawyer",
     "FINGER_2": "Ogerhornring",
     "TRINKET_1": "Juwel des Wachbefehlshabers",
-    "TRINKET_2": "Rune des Wachbefehlshabers",
+    "TRINKET_2": "Mal der Resolution",
     "BACK": "Königliches Terrorhorntuch",
-    "MAIN_HAND": "Schwert der Trauer"
+    "MAIN_HAND": "Konstruktionshammer von Holderwild",
+    "OFF_HAND": "Wappen der Vorherrschaft"
    },
    "seen": [
     273028,
@@ -540,7 +543,9 @@
     9410,
     10835,
     280010,
-    280045
+    280045,
+    12637,
+    17759
    ]
   },
   "lokk-eidlöter": {
@@ -769,7 +774,7 @@
    "classId": 9,
    "rank": 1,
    "level": 45,
-   "lastLogin": 1795954277000,
+   "lastLogin": 1795956924000,
    "items": {
     "HEAD": 10289,
     "NECK": 7722,
@@ -779,7 +784,7 @@
     "WAIST": 273039,
     "LEGS": 7062,
     "FEET": 279843,
-    "WRIST": 14187,
+    "WRIST": 279860,
     "HANDS": 10018,
     "FINGER_1": 275043,
     "FINGER_2": 270081,
@@ -798,7 +803,7 @@
     "WAIST": 34,
     "LEGS": 39,
     "FEET": 36,
-    "WRIST": 28,
+    "WRIST": 46,
     "HANDS": 45,
     "FINGER_1": 45,
     "FINGER_2": 44,
@@ -809,7 +814,7 @@
     "RANGED": 43
    },
    "profs": {
-    "Tailoring": 191,
+    "Tailoring": 194,
     "Herbalism": 224,
     "Cooking": 266,
     "Fishing": 181,
@@ -834,7 +839,7 @@
     "WAIST": "Seuchenblattseil",
     "LEGS": "Purpurrote Seidenpantalons",
     "FEET": "Verzauberte Sandalen",
-    "WRIST": "Regenmachermanschetten des Schattenzorns",
+    "WRIST": "Bindungen des Bekehrten",
     "HANDS": "Rote Magiestoffhandschuhe",
     "FINGER_1": "Blutmeisterring",
     "FINGER_2": "Geläuterter Ring",
@@ -885,7 +890,8 @@
     7610,
     270334,
     9884,
-    275043
+    275043,
+    279860
    ]
   },
   "pawris-hilton": {
@@ -5319,6 +5325,26 @@
    "from": 43,
    "to": 44,
    "max": false
+  },
+  {
+   "t": 1795956905000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 12637,
+   "name": "Backusarische Stulpen",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132960.jpg",
+   "slot": "Hände",
+   "ilvl": 60,
+   "prev": 55,
+   "prevName": "Kampfstulpen der Kor'kron"
+  },
+  {
+   "t": 1795956905000,
+   "key": "hammer-hanno",
+   "type": "prof",
+   "name": "Cooking",
+   "skill": 225
   }
  ]
 }
