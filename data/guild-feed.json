@@ -1130,11 +1130,11 @@
    "classId": 7,
    "rank": 1,
    "level": 20,
-   "lastLogin": 1796045974000,
+   "lastLogin": 1796068140000,
    "items": {
     "SHOULDER": 10657,
     "SHIRT": 6134,
-    "CHEST": 6242,
+    "CHEST": 6263,
     "WAIST": 6539,
     "LEGS": 15450,
     "FEET": 15012,
@@ -1149,7 +1149,7 @@
    "ilvls": {
     "SHOULDER": 26,
     "SHIRT": 1,
-    "CHEST": 14,
+    "CHEST": 20,
     "WAIST": 16,
     "LEGS": 18,
     "FEET": 16,
@@ -1164,7 +1164,7 @@
    "names": {
     "SHOULDER": "Talbar-Mantel",
     "SHIRT": "Primitiver Mantel",
-    "CHEST": "Blaue Leinenrobe",
+    "CHEST": "Blauer Overall",
     "WAIST": "Weidengürtel des Wals",
     "LEGS": "Gamaschen des Sumpfgräbers",
     "FEET": "Werwolf-Schuhe der Stärke",
@@ -1215,7 +1215,8 @@
     14745,
     6472,
     6447,
-    6242
+    6242,
+    6263
    ]
   }
  },
