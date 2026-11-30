@@ -133,41 +133,41 @@
    "surname": "Sturmzüngler",
    "classId": 7,
    "rank": 1,
-   "level": 27,
-   "lastLogin": 1795701352000,
+   "level": 29,
+   "lastLogin": 1796075941000,
    "items": {
     "HEAD": 7048,
     "SHOULDER": 15127,
-    "CHEST": 3750,
+    "CHEST": 273026,
     "WAIST": 10403,
     "LEGS": 10410,
-    "FEET": 273007,
+    "FEET": 9802,
     "WRIST": 9803,
     "HANDS": 9832,
     "FINGER_1": 6414,
     "FINGER_2": 11995,
     "BACK": 9831,
-    "MAIN_HAND": 3191,
+    "MAIN_HAND": 271766,
     "RANGED": 263412
    },
    "ilvls": {
     "HEAD": 29,
     "SHOULDER": 30,
-    "CHEST": 30,
+    "CHEST": 31,
     "WAIST": 22,
     "LEGS": 22,
-    "FEET": 18,
+    "FEET": 26,
     "WRIST": 26,
     "HANDS": 31,
     "FINGER_1": 29,
     "FINGER_2": 28,
     "BACK": 29,
-    "MAIN_HAND": 26,
+    "MAIN_HAND": 33,
     "RANGED": 10
    },
    "profs": {
     "Alchemy": 225,
-    "Herbalism": 147,
+    "Herbalism": 155,
     "Cooking": 21
    },
    "achs": [
@@ -186,16 +186,16 @@
    "names": {
     "HEAD": "Azurblaue Seidenkapuze",
     "SHOULDER": "Robuste Schultern des Zauberers",
-    "CHEST": "Rippenbrustplatte",
+    "CHEST": "Überreich verziertes Federgewand",
     "WAIST": "Geschwärzter Gürtel der Defias",
     "LEGS": "Gamaschen des Giftzahns",
-    "FEET": "Abgrundläufer",
+    "FEET": "Überragende Stiefel des Banditen",
     "WRIST": "Überragende Armschienen des Ältesten",
     "HANDS": "Lederschuppenhandschuhe der Magie",
     "FINGER_1": "Siegel von Sylvanas",
     "FINGER_2": "Elfenbeinband des Falken",
     "BACK": "Schuppenumhang des Gorillas",
-    "MAIN_HAND": "Gekrümmte Kriegsaxt",
+    "MAIN_HAND": "Wuchthammer",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "seen": [
@@ -216,7 +216,10 @@
     9832,
     11995,
     9831,
-    263412
+    263412,
+    273026,
+    9802,
+    271766
    ]
   },
   "pavel-plattenpapst": {
@@ -5529,6 +5532,47 @@
    "type": "prof",
    "name": "Mining",
    "skill": 300
+  },
+  {
+   "t": 1796075941000,
+   "key": "zukk-sturmzüngler",
+   "type": "level",
+   "from": 27,
+   "to": 29,
+   "max": false
+  },
+  {
+   "t": 1796075941000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 273026,
+   "name": "Überreich verziertes Federgewand",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133684.jpg",
+   "slot": "Brust",
+   "ilvl": 31,
+   "prev": 30,
+   "prevName": "Rippenbrustplatte"
+  },
+  {
+   "t": 1796075941000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 271766,
+   "name": "Wuchthammer",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133046.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 33,
+   "prev": 26,
+   "prevName": "Gekrümmte Kriegsaxt"
+  },
+  {
+   "t": 1796075941000,
+   "key": "zukk-sturmzüngler",
+   "type": "prof",
+   "name": "Herbalism",
+   "skill": 155
   }
  ]
 }
