@@ -790,7 +790,7 @@
    "classId": 9,
    "rank": 1,
    "level": 46,
-   "lastLogin": 1795995593000,
+   "lastLogin": 1796048179000,
    "items": {
     "HEAD": 10289,
     "NECK": 7722,
@@ -845,7 +845,8 @@
     62012,
     62010,
     62354,
-    63684
+    63684,
+    62013
    ],
    "names": {
     "HEAD": "Haltbarer Hut des Schattenzorns",
