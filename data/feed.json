@@ -4193,6 +4193,19 @@
    "name": "Fishing",
    "skill": 1,
    "learned": true
+  },
+  {
+   "t": 1796078069000,
+   "type": "session",
+   "start": 1796075941000,
+   "gain": 1.6,
+   "players": [
+    "wladimir-klatschko",
+    "heili-kabel",
+    "zukk-sturmzüngler",
+    "pavel-plattenpapst",
+    "orkward-orkbert"
+   ]
   }
  ]
 }
