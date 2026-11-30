@@ -790,7 +790,7 @@
    "classId": 9,
    "rank": 1,
    "level": 46,
-   "lastLogin": 1796048179000,
+   "lastLogin": 1796055256000,
    "items": {
     "HEAD": 10289,
     "NECK": 7722,
@@ -806,9 +806,8 @@
     "FINGER_2": 270081,
     "TRINKET_1": 276895,
     "BACK": 274149,
-    "MAIN_HAND": 279886,
-    "OFF_HAND": 7610,
-    "RANGED": 270084
+    "RANGED": 270084,
+    "MAIN_HAND": 279886
    },
    "ilvls": {
     "HEAD": 32,
@@ -825,15 +824,14 @@
     "FINGER_2": 44,
     "TRINKET_1": 30,
     "BACK": 30,
-    "MAIN_HAND": 42,
-    "OFF_HAND": 41,
-    "RANGED": 43
+    "RANGED": 43,
+    "MAIN_HAND": 42
    },
    "profs": {
     "Tailoring": 194,
     "Herbalism": 226,
     "Cooking": 266,
-    "Fishing": 181,
+    "Fishing": 186,
     "First Aid": 136
    },
    "achs": [
@@ -863,9 +861,8 @@
     "FINGER_2": "Geläuterter Ring",
     "TRINKET_1": "Transformativer Kokon",
     "BACK": "Dornenwirkertuch",
-    "MAIN_HAND": "Opferschwert",
-    "OFF_HAND": "Aurorasphäre",
-    "RANGED": "Zauberstab des Meisterjägers"
+    "RANGED": "Zauberstab des Meisterjägers",
+    "MAIN_HAND": "Opferschwert"
    },
    "seen": [
     271206,
@@ -909,7 +906,8 @@
     270334,
     9884,
     275043,
-    279860
+    279860,
+    6367
    ]
   },
   "pawris-hilton": {
