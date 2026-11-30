@@ -415,7 +415,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796059493000,
+   "lastLogin": 1796065330000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
@@ -457,7 +457,7 @@
     "RANGED": 65
    },
    "profs": {
-    "Mining": 299,
+    "Mining": 300,
     "Blacksmithing": 200,
     "Cooking": 225,
     "Fishing": 1,
@@ -571,7 +571,7 @@
    "classId": 2,
    "rank": 1,
    "level": 44,
-   "lastLogin": 1795952090000,
+   "lastLogin": 1796065472000,
    "items": {
     "HEAD": 8142,
     "NECK": 279859,
@@ -609,7 +609,7 @@
     "MAIN_HAND": 42
    },
    "profs": {
-    "Mining": 196,
+    "Mining": 197,
     "Blacksmithing": 188,
     "Cooking": 1,
     "First Aid": 40
@@ -5521,6 +5521,13 @@
    "from": 36,
    "to": 38,
    "max": false
+  },
+  {
+   "t": 1796065330000,
+   "key": "hammer-hanno",
+   "type": "prof",
+   "name": "Mining",
+   "skill": 300
   }
  ]
 }
