@@ -1146,8 +1146,8 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 20,
-   "lastLogin": 1796068140000,
+   "level": 22,
+   "lastLogin": 1796080972000,
    "items": {
     "SHOULDER": 10657,
     "SHIRT": 6134,
@@ -1155,12 +1155,12 @@
     "WAIST": 6539,
     "LEGS": 15450,
     "FEET": 15012,
-    "WRIST": 15452,
-    "HANDS": 15016,
+    "WRIST": 251486,
+    "HANDS": 279877,
     "FINGER_1": 281268,
+    "FINGER_2": 279867,
     "BACK": 14745,
-    "MAIN_HAND": 6472,
-    "OFF_HAND": 6447,
+    "MAIN_HAND": 251533,
     "RANGED": 263412
    },
    "ilvls": {
@@ -1170,12 +1170,12 @@
     "WAIST": 16,
     "LEGS": 18,
     "FEET": 16,
-    "WRIST": 18,
-    "HANDS": 16,
+    "WRIST": 24,
+    "HANDS": 24,
     "FINGER_1": 9,
+    "FINGER_2": 23,
     "BACK": 20,
     "MAIN_HAND": 24,
-    "OFF_HAND": 21,
     "RANGED": 10
    },
    "names": {
@@ -1185,12 +1185,12 @@
     "WAIST": "Weidengürtel des Wals",
     "LEGS": "Gamaschen des Sumpfgräbers",
     "FEET": "Werwolf-Schuhe der Stärke",
-    "WRIST": "Federleichte Armschienen",
-    "HANDS": "Werwolf-Handlappen der Heilung",
+    "WRIST": "Tabithas Manschetten",
+    "HANDS": "Seuchenhandschuhe",
     "FINGER_1": "Ausgelaugter Ritualring",
+    "FINGER_2": "Siegelring des getöteten Barons",
     "BACK": "Titanischer Umhang",
-    "MAIN_HAND": "Stechviper",
-    "OFF_HAND": "Abgenutzter Schildkrötenpanzer-Schild",
+    "MAIN_HAND": "Großaxt des Verlassenen",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
@@ -1233,7 +1233,11 @@
     6472,
     6447,
     6242,
-    6263
+    6263,
+    251486,
+    279877,
+    279867,
+    251533
    ]
   }
  },
@@ -5688,6 +5692,27 @@
    "name": "Fishing",
    "skill": 1,
    "learned": true
+  },
+  {
+   "t": 1796080972000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 20,
+   "to": 22,
+   "max": false
+  },
+  {
+   "t": 1796080972000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 251533,
+   "name": "Großaxt des Verlassenen",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132409.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 24,
+   "prev": 24,
+   "prevName": "Stechviper"
   }
  ]
 }
