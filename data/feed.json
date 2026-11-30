@@ -261,8 +261,8 @@
    "guild": "Geilbleiber"
   },
   "heili-kabel": {
-   "level": 27,
-   "lastLogin": 1795882799000,
+   "level": 29,
+   "lastLogin": 1796078069000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -271,13 +271,13 @@
     "WAIST": 6392,
     "LEGS": 6903,
     "FEET": 271214,
-    "WRIST": 4036,
+    "WRIST": 271740,
     "HANDS": 270030,
     "FINGER_1": 1156,
-    "FINGER_2": 6414,
+    "FINGER_2": 273030,
+    "TRINKET_1": 280766,
     "BACK": 4311,
-    "MAIN_HAND": 272996,
-    "OFF_HAND": 16887,
+    "MAIN_HAND": 271767,
     "RANGED": 7001
    },
    "ilvls": {
@@ -288,13 +288,13 @@
     "WAIST": 28,
     "LEGS": 28,
     "FEET": 24,
-    "WRIST": 27,
+    "WRIST": 33,
     "HANDS": 28,
     "FINGER_1": 22,
-    "FINGER_2": 29,
+    "FINGER_2": 33,
+    "TRINKET_1": 33,
     "BACK": 21,
-    "MAIN_HAND": 18,
-    "OFF_HAND": 32,
+    "MAIN_HAND": 33,
     "RANGED": 29
    },
    "names": {
@@ -305,13 +305,13 @@
     "WAIST": "Gürtel von Arugal",
     "LEGS": "Gazeträumer-Hose",
     "FEET": "Treter des Fäulnisheilers",
-    "WRIST": "Silberfadenmanschetten",
+    "WRIST": "Messerpoliertuch",
     "HANDS": "Zerfledderte Fäustlinge",
     "FINGER_1": "Reich mit Juwelen besetzter Ring",
-    "FINGER_2": "Siegel von Sylvanas",
+    "FINGER_2": "Ring der Machtregulierung",
+    "TRINKET_1": "Tränketasche",
     "BACK": "Schwerer Wollumhang",
-    "MAIN_HAND": "Troggzepter",
-    "OFF_HAND": "Hexenfinger",
+    "MAIN_HAND": "Heilerstab",
     "RANGED": "Grabsteinszepter"
    },
    "seen": [
@@ -358,12 +358,17 @@
     7001,
     4311,
     4036,
-    7050
+    7050,
+    271740,
+    273030,
+    280766,
+    271767
    ],
    "profs": {
     "Tailoring": 150,
-    "Enchanting": 71,
-    "Cooking": 4,
+    "Enchanting": 72,
+    "Cooking": 54,
+    "Fishing": 1,
     "First Aid": 20
    },
    "achs": [
@@ -386,7 +391,8 @@
     855,
     61999,
     62028,
-    62356
+    62356,
+    770
    ],
    "guild": "Geilbleiber"
   },
@@ -3969,6 +3975,15 @@
    "skill": 181
   },
   {
+   "t": 1795983120000,
+   "key": "heili-kabel",
+   "type": "achievement",
+   "id": 770,
+   "name": "Erforscht die westlichen Pestländer",
+   "desc": "Erforscht die westlichen Pestländer und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236851.jpg"
+  },
+  {
    "t": 1796075941000,
    "key": "zukk-sturmzüngler",
    "type": "level",
@@ -4110,6 +4125,74 @@
    "ilvl": 33,
    "prev": 28,
    "prevName": "Twilighthammer"
+  },
+  {
+   "t": 1796078069000,
+   "key": "heili-kabel",
+   "type": "level",
+   "from": 27,
+   "to": 29,
+   "max": false
+  },
+  {
+   "t": 1796078069000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 271740,
+   "name": "Messerpoliertuch",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132609.jpg",
+   "slot": "Handgelenke",
+   "ilvl": 33,
+   "prev": 27,
+   "prevName": "Silberfadenmanschetten"
+  },
+  {
+   "t": 1796078069000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 273030,
+   "name": "Ring der Machtregulierung",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133370.jpg",
+   "slot": "Ring 2",
+   "ilvl": 33,
+   "prev": 29,
+   "prevName": "Siegel von Sylvanas"
+  },
+  {
+   "t": 1796078069000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 280766,
+   "name": "Tränketasche",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133633.jpg",
+   "slot": "Schmuckstück 1",
+   "ilvl": 33,
+   "prev": null,
+   "prevName": null
+  },
+  {
+   "t": 1796078069000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 271767,
+   "name": "Heilerstab",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135147.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 33,
+   "prev": 18,
+   "prevName": "Troggzepter"
+  },
+  {
+   "t": 1796078069000,
+   "key": "heili-kabel",
+   "type": "prof",
+   "name": "Fishing",
+   "skill": 1,
+   "learned": true
   }
  ]
 }
