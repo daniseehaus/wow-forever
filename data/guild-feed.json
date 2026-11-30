@@ -308,10 +308,11 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 36,
-   "lastLogin": 1795995793000,
+   "level": 38,
+   "lastLogin": 1796041598000,
    "items": {
     "HEAD": 8747,
+    "NECK": 12029,
     "SHOULDER": 5964,
     "SHIRT": 2105,
     "CHEST": 271212,
@@ -330,6 +331,7 @@
    },
    "ilvls": {
     "HEAD": 35,
+    "NECK": 35,
     "SHOULDER": 35,
     "SHIRT": 1,
     "CHEST": 22,
@@ -348,9 +350,9 @@
    },
    "profs": {
     "Leatherworking": 167,
-    "Skinning": 244,
+    "Skinning": 245,
     "Cooking": 60,
-    "First Aid": 185
+    "First Aid": 186
    },
    "achs": [
     728,
@@ -359,6 +361,7 @@
    ],
    "names": {
     "HEAD": "Gehärteter Lederhelm",
+    "NECK": "Grünsteintalisman der Beweglichkeit",
     "SHOULDER": "Barbarische Schultern",
     "SHIRT": "Rohlingshemd",
     "CHEST": "Blutige Brustwickel",
@@ -401,7 +404,8 @@
     287006,
     4109,
     6745,
-    3033
+    3033,
+    12029
    ]
   },
   "hammer-hanno": {
@@ -5510,6 +5514,14 @@
    "type": "prof",
    "name": "Alchemy",
    "skill": 225
+  },
+  {
+   "t": 1796041598000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 36,
+   "to": 38,
+   "max": false
   }
  ]
 }
