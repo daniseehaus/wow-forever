@@ -322,11 +322,11 @@
    "classId": 4,
    "rank": 1,
    "level": 38,
-   "lastLogin": 1796063538000,
+   "lastLogin": 1796136004000,
    "items": {
     "HEAD": 8747,
     "NECK": 12029,
-    "SHOULDER": 5964,
+    "SHOULDER": 7445,
     "SHIRT": 2105,
     "CHEST": 271212,
     "WAIST": 252520,
@@ -345,7 +345,7 @@
    "ilvls": {
     "HEAD": 35,
     "NECK": 35,
-    "SHOULDER": 35,
+    "SHOULDER": 38,
     "SHIRT": 1,
     "CHEST": 22,
     "WAIST": 35,
@@ -365,7 +365,7 @@
     "Leatherworking": 167,
     "Skinning": 245,
     "Cooking": 60,
-    "First Aid": 186
+    "First Aid": 209
    },
    "achs": [
     728,
@@ -375,7 +375,7 @@
    "names": {
     "HEAD": "Gehärteter Lederhelm",
     "NECK": "Grünsteintalisman der Beweglichkeit",
-    "SHOULDER": "Barbarische Schultern",
+    "SHOULDER": "Schildwachenschultern des Banditen",
     "SHIRT": "Rohlingshemd",
     "CHEST": "Blutige Brustwickel",
     "WAIST": "Ledergürtel des Schleichers",
@@ -418,7 +418,8 @@
     4109,
     6745,
     3033,
-    12029
+    12029,
+    7445
    ]
   },
   "hammer-hanno": {
