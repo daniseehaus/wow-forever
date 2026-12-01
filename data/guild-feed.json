@@ -321,8 +321,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 38,
-   "lastLogin": 1796148755000,
+   "level": 40,
+   "lastLogin": 1796169159000,
    "items": {
     "HEAD": 8747,
     "NECK": 12029,
@@ -363,7 +363,7 @@
    },
    "profs": {
     "Leatherworking": 179,
-    "Skinning": 245,
+    "Skinning": 256,
     "Cooking": 60,
     "First Aid": 210
    },
@@ -5766,6 +5766,14 @@
    "ilvl": 62,
    "prev": 56,
    "prevName": "Wappen der Vorherrschaft"
+  },
+  {
+   "t": 1796169159000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 38,
+   "to": 40,
+   "max": false
   }
  ]
 }
