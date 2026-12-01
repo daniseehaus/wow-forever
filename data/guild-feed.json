@@ -429,7 +429,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796065330000,
+   "lastLogin": 1796163507000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
@@ -438,16 +438,16 @@
     "CHEST": 10845,
     "WAIST": 10798,
     "LEGS": 11802,
-    "FEET": 14537,
+    "FEET": 14621,
     "WRIST": 280010,
-    "HANDS": 12637,
+    "HANDS": 14525,
     "FINGER_1": 276333,
     "FINGER_2": 275045,
     "TRINKET_1": 270225,
     "TRINKET_2": 12846,
     "BACK": 280045,
     "MAIN_HAND": 281586,
-    "OFF_HAND": 10835,
+    "OFF_HAND": 18696,
     "RANGED": 272435
    },
    "ilvls": {
@@ -458,21 +458,21 @@
     "CHEST": 54,
     "WAIST": 51,
     "LEGS": 58,
-    "FEET": 62,
+    "FEET": 61,
     "WRIST": 63,
-    "HANDS": 60,
+    "HANDS": 62,
     "FINGER_1": 57,
     "FINGER_2": 45,
     "TRINKET_1": 51,
     "TRINKET_2": 1,
     "BACK": 63,
     "MAIN_HAND": 60,
-    "OFF_HAND": 56,
+    "OFF_HAND": 62,
     "RANGED": 65
    },
    "profs": {
     "Mining": 300,
-    "Blacksmithing": 200,
+    "Blacksmithing": 210,
     "Cooking": 225,
     "Fishing": 1,
     "First Aid": 129
@@ -498,7 +498,8 @@
     61999,
     62028,
     62356,
-    770
+    770,
+    856
    ],
    "names": {
     "HEAD": "Kopfschutz des Großknechts",
@@ -508,16 +509,16 @@
     "CHEST": "Kriegerumarmung",
     "WAIST": "Atal'alarions Hauerring",
     "LEGS": "Lavakranzgamaschen",
-    "FEET": "Schienbeinschützer des Leichenglanzes",
+    "FEET": "Sabatons des Totenwächters",
     "WRIST": "Gewaltige Handgelenksschützer",
-    "HANDS": "Backusarische Stulpen",
+    "HANDS": "Knochengriffstulpen",
     "FINGER_1": "Siegel der Familie Sawyer",
     "FINGER_2": "Ogerhornring",
     "TRINKET_1": "Juwel des Wachbefehlshabers",
     "TRINKET_2": "Anstecknadel der Argentumdämmerung",
     "BACK": "Königliches Terrorhorntuch",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
-    "OFF_HAND": "Wappen der Vorherrschaft",
+    "OFF_HAND": "Umständlich runenverziertes Schild",
     "RANGED": "Buchband des Gesetzes"
    },
    "seen": [
@@ -575,7 +576,10 @@
     11802,
     14537,
     12846,
-    272435
+    272435,
+    14621,
+    14525,
+    18696
    ]
   },
   "lokk-eidlöter": {
@@ -5714,6 +5718,54 @@
    "ilvl": 24,
    "prev": 24,
    "prevName": "Stechviper"
+  },
+  {
+   "t": 1796150728000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 856,
+   "name": "Erforscht Silithus",
+   "desc": "Erforscht Silithus und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236829.jpg"
+  },
+  {
+   "t": 1796163507000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 14621,
+   "name": "Sabatons des Totenwächters",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132535.jpg",
+   "slot": "Füße",
+   "ilvl": 61,
+   "prev": 62,
+   "prevName": "Schienbeinschützer des Leichenglanzes"
+  },
+  {
+   "t": 1796163507000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 14525,
+   "name": "Knochengriffstulpen",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132963.jpg",
+   "slot": "Hände",
+   "ilvl": 62,
+   "prev": 60,
+   "prevName": "Backusarische Stulpen"
+  },
+  {
+   "t": 1796163507000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 18696,
+   "name": "Umständlich runenverziertes Schild",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134948.jpg",
+   "slot": "Schildhand",
+   "ilvl": 62,
+   "prev": 56,
+   "prevName": "Wappen der Vorherrschaft"
   }
  ]
 }
