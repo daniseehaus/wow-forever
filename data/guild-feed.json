@@ -589,7 +589,7 @@
    "classId": 2,
    "rank": 1,
    "level": 44,
-   "lastLogin": 1796156571000,
+   "lastLogin": 1796192287000,
    "items": {
     "HEAD": 8142,
     "NECK": 279859,
@@ -606,7 +606,8 @@
     "TRINKET_1": 273840,
     "TRINKET_2": 280766,
     "BACK": 9877,
-    "MAIN_HAND": 279885
+    "MAIN_HAND": 279852,
+    "OFF_HAND": 275051
    },
    "ilvls": {
     "HEAD": 44,
@@ -624,7 +625,8 @@
     "TRINKET_1": 29,
     "TRINKET_2": 33,
     "BACK": 38,
-    "MAIN_HAND": 42
+    "MAIN_HAND": 47,
+    "OFF_HAND": 46
    },
    "profs": {
     "Mining": 198,
@@ -661,7 +663,8 @@
     "TRINKET_1": "Verfluchtes Murlocauge",
     "TRINKET_2": "Tränketasche",
     "BACK": "Zauberhexerumhang des heiligen Zorns",
-    "MAIN_HAND": "Zeremonieller Schlaghammer"
+    "MAIN_HAND": "Stein auf Stock",
+    "OFF_HAND": "Twilightbarriere"
    },
    "seen": [
     271201,
