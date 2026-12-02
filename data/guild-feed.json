@@ -322,7 +322,7 @@
    "classId": 4,
    "rank": 1,
    "level": 40,
-   "lastLogin": 1796169159000,
+   "lastLogin": 1796213880000,
    "items": {
     "HEAD": 8747,
     "NECK": 12029,
@@ -337,8 +337,8 @@
     "FINGER_1": 7686,
     "FINGER_2": 6414,
     "BACK": 6745,
-    "MAIN_HAND": 274603,
-    "OFF_HAND": 287006,
+    "MAIN_HAND": 10823,
+    "OFF_HAND": 279887,
     "RANGED": 274084,
     "AMMO": 3033
    },
@@ -356,16 +356,16 @@
     "FINGER_1": 35,
     "FINGER_2": 29,
     "BACK": 33,
-    "MAIN_HAND": 40,
-    "OFF_HAND": 40,
+    "MAIN_HAND": 44,
+    "OFF_HAND": 42,
     "RANGED": 36,
     "AMMO": 30
    },
    "profs": {
-    "Leatherworking": 179,
-    "Skinning": 256,
+    "Leatherworking": 188,
+    "Skinning": 258,
     "Cooking": 60,
-    "First Aid": 210
+    "First Aid": 223
    },
    "achs": [
     728,
@@ -386,8 +386,8 @@
     "FINGER_1": "Eisenrückenauge",
     "FINGER_2": "Siegel von Sylvanas",
     "BACK": "Flinkläufer-Cape",
-    "MAIN_HAND": "Schreckensfrostsäbel",
-    "OFF_HAND": "Wiedererstandene Axt",
+    "MAIN_HAND": "Bezwingerschwert",
+    "OFF_HAND": "Schinder von I'lalai",
     "RANGED": "Stacheleber-Blaster",
     "AMMO": "Robustes Geschoss"
    },
@@ -419,7 +419,9 @@
     6745,
     3033,
     12029,
-    7445
+    7445,
+    10823,
+    279887
    ]
   },
   "hammer-hanno": {
@@ -5792,6 +5794,32 @@
    "from": 44,
    "to": 45,
    "max": false
+  },
+  {
+   "t": 1796213880000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 10823,
+   "name": "Bezwingerschwert",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135345.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 44,
+   "prev": 40,
+   "prevName": "Schreckensfrostsäbel"
+  },
+  {
+   "t": 1796213880000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 279887,
+   "name": "Schinder von I'lalai",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132397.jpg",
+   "slot": "Schildhand",
+   "ilvl": 42,
+   "prev": 40,
+   "prevName": "Wiedererstandene Axt"
   }
  ]
 }
