@@ -815,7 +815,7 @@
    "classId": 9,
    "rank": 1,
    "level": 46,
-   "lastLogin": 1796157025000,
+   "lastLogin": 1796251881000,
    "items": {
     "HEAD": 10289,
     "NECK": 7722,
@@ -831,8 +831,9 @@
     "FINGER_2": 270081,
     "TRINKET_1": 276895,
     "BACK": 274149,
-    "RANGED": 270084,
-    "MAIN_HAND": 279886
+    "MAIN_HAND": 279886,
+    "OFF_HAND": 7610,
+    "RANGED": 270084
    },
    "ilvls": {
     "HEAD": 32,
@@ -849,12 +850,13 @@
     "FINGER_2": 44,
     "TRINKET_1": 30,
     "BACK": 30,
-    "RANGED": 43,
-    "MAIN_HAND": 42
+    "MAIN_HAND": 42,
+    "OFF_HAND": 41,
+    "RANGED": 43
    },
    "profs": {
     "Tailoring": 194,
-    "Herbalism": 226,
+    "Herbalism": 229,
     "Cooking": 266,
     "Fishing": 186,
     "First Aid": 136
@@ -886,8 +888,9 @@
     "FINGER_2": "Geläuterter Ring",
     "TRINKET_1": "Transformativer Kokon",
     "BACK": "Dornenwirkertuch",
-    "RANGED": "Zauberstab des Meisterjägers",
-    "MAIN_HAND": "Opferschwert"
+    "MAIN_HAND": "Opferschwert",
+    "OFF_HAND": "Aurorasphäre",
+    "RANGED": "Zauberstab des Meisterjägers"
    },
    "seen": [
     271206,
