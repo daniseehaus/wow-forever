@@ -588,8 +588,8 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 44,
-   "lastLogin": 1796192287000,
+   "level": 45,
+   "lastLogin": 1796204906000,
    "items": {
     "HEAD": 8142,
     "NECK": 279859,
@@ -606,8 +606,7 @@
     "TRINKET_1": 273840,
     "TRINKET_2": 280766,
     "BACK": 9877,
-    "MAIN_HAND": 279852,
-    "OFF_HAND": 275051
+    "MAIN_HAND": 279885
    },
    "ilvls": {
     "HEAD": 44,
@@ -625,11 +624,10 @@
     "TRINKET_1": 29,
     "TRINKET_2": 33,
     "BACK": 38,
-    "MAIN_HAND": 47,
-    "OFF_HAND": 46
+    "MAIN_HAND": 42
    },
    "profs": {
-    "Mining": 198,
+    "Mining": 201,
     "Blacksmithing": 188,
     "Cooking": 1,
     "First Aid": 40
@@ -645,7 +643,8 @@
     62012,
     62013,
     62031,
-    62006
+    62006,
+    61998
    ],
    "names": {
     "HEAD": "Chromitbarbute",
@@ -663,8 +662,7 @@
     "TRINKET_1": "Verfluchtes Murlocauge",
     "TRINKET_2": "Tränketasche",
     "BACK": "Zauberhexerumhang des heiligen Zorns",
-    "MAIN_HAND": "Stein auf Stock",
-    "OFF_HAND": "Twilightbarriere"
+    "MAIN_HAND": "Zeremonieller Schlaghammer"
    },
    "seen": [
     271201,
@@ -5776,6 +5774,23 @@
    "type": "level",
    "from": 38,
    "to": 40,
+   "max": false
+  },
+  {
+   "t": 1796201880000,
+   "key": "lokk-eidlöter",
+   "type": "achievement",
+   "id": 61998,
+   "name": "Erfahren: Paladin",
+   "desc": "Erreicht zum ersten Mal Stufe 45 mit einem Paladin.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/626003.jpg"
+  },
+  {
+   "t": 1796204906000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 44,
+   "to": 45,
    "max": false
   }
  ]
