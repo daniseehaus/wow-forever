@@ -818,14 +818,14 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 46,
-   "lastLogin": 1796317894000,
+   "level": 47,
+   "lastLogin": 1796334435000,
    "items": {
-    "HEAD": 10289,
+    "HEAD": 270099,
     "NECK": 7722,
     "SHOULDER": 7684,
     "SHIRT": 270334,
-    "CHEST": 9884,
+    "CHEST": 10021,
     "WAIST": 273039,
     "LEGS": 7062,
     "FEET": 279843,
@@ -834,17 +834,18 @@
     "FINGER_1": 275043,
     "FINGER_2": 270081,
     "TRINKET_1": 276895,
+    "TRINKET_2": 11122,
     "BACK": 274149,
-    "MAIN_HAND": 279886,
+    "MAIN_HAND": 274647,
     "OFF_HAND": 7610,
     "RANGED": 270084
    },
    "ilvls": {
-    "HEAD": 32,
+    "HEAD": 49,
     "NECK": 44,
     "SHOULDER": 35,
     "SHIRT": 1,
-    "CHEST": 43,
+    "CHEST": 45,
     "WAIST": 34,
     "LEGS": 39,
     "FEET": 36,
@@ -853,16 +854,17 @@
     "FINGER_1": 45,
     "FINGER_2": 44,
     "TRINKET_1": 30,
+    "TRINKET_2": 50,
     "BACK": 30,
-    "MAIN_HAND": 42,
+    "MAIN_HAND": 47,
     "OFF_HAND": 41,
     "RANGED": 43
    },
    "profs": {
-    "Tailoring": 194,
-    "Herbalism": 230,
+    "Tailoring": 198,
+    "Herbalism": 233,
     "Cooking": 266,
-    "Fishing": 186,
+    "Fishing": 187,
     "First Aid": 136
    },
    "achs": [
@@ -878,11 +880,11 @@
     62013
    ],
    "names": {
-    "HEAD": "Haltbarer Hut des Schattenzorns",
+    "HEAD": "Magistergugel",
     "NECK": "Triunen-Amulett",
     "SHOULDER": "Blutmagier-Mantel",
     "SHIRT": "Schweißbeflecktes Hemd",
-    "CHEST": "Zauberhexerrobe des Schattenzorns",
+    "CHEST": "Traumzwirnweste",
     "WAIST": "Seuchenblattseil",
     "LEGS": "Purpurrote Seidenpantalons",
     "FEET": "Verzauberte Sandalen",
@@ -891,8 +893,9 @@
     "FINGER_1": "Blutmeisterring",
     "FINGER_2": "Geläuterter Ring",
     "TRINKET_1": "Transformativer Kokon",
+    "TRINKET_2": "Karotte am Stiel",
     "BACK": "Dornenwirkertuch",
-    "MAIN_HAND": "Opferschwert",
+    "MAIN_HAND": "Kris der Farraki",
     "OFF_HAND": "Aurorasphäre",
     "RANGED": "Zauberstab des Meisterjägers"
    },
@@ -939,7 +942,11 @@
     9884,
     275043,
     279860,
-    6367
+    6367,
+    270099,
+    10021,
+    11122,
+    274647
    ]
   },
   "pawris-hilton": {
@@ -5930,6 +5937,53 @@
    "ilvl": 47,
    "prev": 43,
    "prevName": "Iridiumreif der Bestie"
+  },
+  {
+   "t": 1796334435000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 46,
+   "to": 47,
+   "max": false
+  },
+  {
+   "t": 1796334435000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 270099,
+   "name": "Magistergugel",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133111.jpg",
+   "slot": "Kopf",
+   "ilvl": 49,
+   "prev": 32,
+   "prevName": "Haltbarer Hut des Schattenzorns"
+  },
+  {
+   "t": 1796334435000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 10021,
+   "name": "Traumzwirnweste",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132683.jpg",
+   "slot": "Brust",
+   "ilvl": 45,
+   "prev": 43,
+   "prevName": "Zauberhexerrobe des Schattenzorns"
+  },
+  {
+   "t": 1796334435000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 274647,
+   "name": "Kris der Farraki",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135651.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 47,
+   "prev": 42,
+   "prevName": "Opferschwert"
   }
  ]
 }
