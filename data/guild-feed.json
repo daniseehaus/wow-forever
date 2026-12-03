@@ -433,7 +433,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796251212000,
+   "lastLogin": 1796337426000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
@@ -446,10 +446,10 @@
     "WRIST": 280010,
     "HANDS": 14525,
     "FINGER_1": 260216,
-    "FINGER_2": 275045,
+    "FINGER_2": 10795,
     "TRINKET_1": 270225,
-    "TRINKET_2": 19120,
-    "BACK": 280045,
+    "TRINKET_2": 12846,
+    "BACK": 18689,
     "MAIN_HAND": 281586,
     "OFF_HAND": 18696,
     "RANGED": 272435
@@ -466,10 +466,10 @@
     "WRIST": 63,
     "HANDS": 62,
     "FINGER_1": 62,
-    "FINGER_2": 45,
+    "FINGER_2": 54,
     "TRINKET_1": 51,
-    "TRINKET_2": 51,
-    "BACK": 63,
+    "TRINKET_2": 1,
+    "BACK": 62,
     "MAIN_HAND": 60,
     "OFF_HAND": 62,
     "RANGED": 65
@@ -517,10 +517,10 @@
     "WRIST": "Gewaltige Handgelenksschützer",
     "HANDS": "Knochengriffstulpen",
     "FINGER_1": "Ouroborosring",
-    "FINGER_2": "Ogerhornring",
+    "FINGER_2": "Drachenklauenband des Affen",
     "TRINKET_1": "Juwel des Wachbefehlshabers",
-    "TRINKET_2": "Rune des Wachbefehlshabers",
-    "BACK": "Königliches Terrorhorntuch",
+    "TRINKET_2": "Anstecknadel der Argentumdämmerung",
+    "BACK": "Illusionsumhang",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
     "OFF_HAND": "Umständlich runenverziertes Schild",
     "RANGED": "Buchband des Gesetzes"
@@ -585,7 +585,9 @@
     14525,
     18696,
     260184,
-    260216
+    260216,
+    10795,
+    18689
    ]
   },
   "lokk-eidlöter": {
@@ -5984,6 +5986,32 @@
    "ilvl": 47,
    "prev": 42,
    "prevName": "Opferschwert"
+  },
+  {
+   "t": 1796337426000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 10795,
+   "name": "Drachenklauenband des Affen",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133346.jpg",
+   "slot": "Ring 2",
+   "ilvl": 54,
+   "prev": 45,
+   "prevName": "Ogerhornring"
+  },
+  {
+   "t": 1796337426000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 18689,
+   "name": "Illusionsumhang",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133772.jpg",
+   "slot": "Rücken",
+   "ilvl": 62,
+   "prev": 63,
+   "prevName": "Königliches Terrorhorntuch"
   }
  ]
 }
