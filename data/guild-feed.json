@@ -321,8 +321,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 40,
-   "lastLogin": 1796213880000,
+   "level": 41,
+   "lastLogin": 1796302366000,
    "items": {
     "HEAD": 8747,
     "NECK": 12029,
@@ -332,14 +332,14 @@
     "WAIST": 252520,
     "LEGS": 9862,
     "FEET": 4109,
-    "WRIST": 279875,
+    "WRIST": 19508,
     "HANDS": 6784,
     "FINGER_1": 7686,
     "FINGER_2": 6414,
     "BACK": 6745,
-    "MAIN_HAND": 10823,
-    "OFF_HAND": 279887,
-    "RANGED": 274084,
+    "MAIN_HAND": 279887,
+    "OFF_HAND": 10823,
+    "RANGED": 274292,
     "AMMO": 3033
    },
    "ilvls": {
@@ -351,21 +351,21 @@
     "WAIST": 35,
     "LEGS": 37,
     "FEET": 41,
-    "WRIST": 24,
+    "WRIST": 42,
     "HANDS": 36,
     "FINGER_1": 35,
     "FINGER_2": 29,
     "BACK": 33,
-    "MAIN_HAND": 44,
-    "OFF_HAND": 42,
+    "MAIN_HAND": 42,
+    "OFF_HAND": 44,
     "RANGED": 36,
     "AMMO": 30
    },
    "profs": {
     "Leatherworking": 188,
-    "Skinning": 258,
+    "Skinning": 259,
     "Cooking": 60,
-    "First Aid": 223
+    "First Aid": 225
    },
    "achs": [
     728,
@@ -381,14 +381,14 @@
     "WAIST": "Ledergürtel des Schleichers",
     "LEGS": "Bogenschützen-Beinkleider des Affen",
     "FEET": "Exzelsiorstiefel",
-    "WRIST": "Ersatzteilbindungen",
+    "WRIST": "Gebrandmarkte Lederarmschienen",
     "HANDS": "Geschiente Handschützer",
     "FINGER_1": "Eisenrückenauge",
     "FINGER_2": "Siegel von Sylvanas",
     "BACK": "Flinkläufer-Cape",
-    "MAIN_HAND": "Bezwingerschwert",
-    "OFF_HAND": "Schinder von I'lalai",
-    "RANGED": "Stacheleber-Blaster",
+    "MAIN_HAND": "Schinder von I'lalai",
+    "OFF_HAND": "Bezwingerschwert",
+    "RANGED": "Hundemeisterbumerang",
     "AMMO": "Robustes Geschoss"
    },
    "seen": [
@@ -421,7 +421,9 @@
     12029,
     7445,
     10823,
-    279887
+    279887,
+    19508,
+    274292
    ]
   },
   "hammer-hanno": {
@@ -5851,6 +5853,47 @@
    "ilvl": 62,
    "prev": 57,
    "prevName": "Siegel der Familie Sawyer"
+  },
+  {
+   "t": 1796302366000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 40,
+   "to": 41,
+   "max": false
+  },
+  {
+   "t": 1796302366000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 19508,
+   "name": "Gebrandmarkte Lederarmschienen",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132610.jpg",
+   "slot": "Handgelenke",
+   "ilvl": 42,
+   "prev": 24,
+   "prevName": "Ersatzteilbindungen"
+  },
+  {
+   "t": 1796302366000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 274292,
+   "name": "Hundemeisterbumerang",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135646.jpg",
+   "slot": "Distanzwaffe",
+   "ilvl": 36,
+   "prev": 36,
+   "prevName": "Stacheleber-Blaster"
+  },
+  {
+   "t": 1796302366000,
+   "key": "bernhard-backstab",
+   "type": "prof",
+   "name": "First Aid",
+   "skill": 225
   }
  ]
 }
