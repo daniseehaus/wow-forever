@@ -594,8 +594,8 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 45,
-   "lastLogin": 1796319268000,
+   "level": 46,
+   "lastLogin": 1796332717000,
    "items": {
     "HEAD": 8142,
     "NECK": 279859,
@@ -606,8 +606,8 @@
     "LEGS": 14829,
     "FEET": 275003,
     "WRIST": 14941,
-    "HANDS": 287012,
-    "FINGER_1": 11987,
+    "HANDS": 9410,
+    "FINGER_1": 11118,
     "FINGER_2": 275044,
     "TRINKET_1": 273840,
     "TRINKET_2": 280766,
@@ -624,8 +624,8 @@
     "LEGS": 42,
     "FEET": 45,
     "WRIST": 42,
-    "HANDS": 45,
-    "FINGER_1": 43,
+    "HANDS": 46,
+    "FINGER_1": 47,
     "FINGER_2": 45,
     "TRINKET_1": 29,
     "TRINKET_2": 33,
@@ -633,7 +633,7 @@
     "MAIN_HAND": 42
    },
    "profs": {
-    "Mining": 203,
+    "Mining": 206,
     "Blacksmithing": 188,
     "Cooking": 1,
     "First Aid": 40
@@ -662,8 +662,8 @@
     "LEGS": "Symbolbeinplatten",
     "FEET": "Treter des Worgbinders",
     "WRIST": "Kriegshetzerarmsplinte der Magie",
-    "HANDS": "Kriegsplattenstulpen von Krol'Dok",
-    "FINGER_1": "Iridiumreif der Bestie",
+    "HANDS": "Klippenfäuste der Stärke",
+    "FINGER_1": "Archaedischer Stein des Kanalisierers",
     "FINGER_2": "Blutsportring",
     "TRINKET_1": "Verfluchtes Murlocauge",
     "TRINKET_2": "Tränketasche",
@@ -710,7 +710,9 @@
     275005,
     275003,
     287012,
-    279852
+    279852,
+    9410,
+    11118
    ]
   },
   "wladimir-klatschko": {
@@ -5894,6 +5896,40 @@
    "type": "prof",
    "name": "First Aid",
    "skill": 225
+  },
+  {
+   "t": 1796332717000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 45,
+   "to": 46,
+   "max": false
+  },
+  {
+   "t": 1796332717000,
+   "key": "lokk-eidlöter",
+   "type": "item",
+   "id": 9410,
+   "name": "Klippenfäuste der Stärke",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132946.jpg",
+   "slot": "Hände",
+   "ilvl": 46,
+   "prev": 45,
+   "prevName": "Kriegsplattenstulpen von Krol'Dok"
+  },
+  {
+   "t": 1796332717000,
+   "key": "lokk-eidlöter",
+   "type": "item",
+   "id": 11118,
+   "name": "Archaedischer Stein des Kanalisierers",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135241.jpg",
+   "slot": "Ring 1",
+   "ilvl": 47,
+   "prev": 43,
+   "prevName": "Iridiumreif der Bestie"
   }
  ]
 }
