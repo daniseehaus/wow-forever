@@ -1532,25 +1532,6 @@
   ],
   "heili-kabel": [
    {
-    "t": 1795193495000,
-    "level": 23,
-    "base": {
-     "ilvl": 17,
-     "profs": {
-      "Tailoring": 95,
-      "Enchanting": 60,
-      "Cooking": 4,
-      "First Aid": 20
-     },
-     "talents": {
-      "135379": 5,
-      "135393": 1,
-      "135396": 3,
-      "142601": 5
-     }
-    }
-   },
-   {
     "t": 1795202047000,
     "level": 23,
     "base": {
@@ -1748,6 +1729,27 @@
      "profs": {
       "Tailoring": 150,
       "Enchanting": 72,
+      "Cooking": 54,
+      "Fishing": 1,
+      "First Aid": 20
+     },
+     "talents": {
+      "135379": 5,
+      "135390": 2,
+      "135393": 5,
+      "135396": 3,
+      "142601": 5
+     }
+    }
+   },
+   {
+    "t": 1796401814000,
+    "level": 29,
+    "base": {
+     "ilvl": 26,
+     "profs": {
+      "Tailoring": 150,
+      "Enchanting": 73,
       "Cooking": 54,
       "Fishing": 1,
       "First Aid": 20

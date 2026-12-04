@@ -262,7 +262,7 @@
   },
   "heili-kabel": {
    "level": 29,
-   "lastLogin": 1796078069000,
+   "lastLogin": 1796401814000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -366,7 +366,7 @@
    ],
    "profs": {
     "Tailoring": 150,
-    "Enchanting": 72,
+    "Enchanting": 73,
     "Cooking": 54,
     "Fishing": 1,
     "First Aid": 20
@@ -392,7 +392,8 @@
     61999,
     62028,
     62356,
-    770
+    770,
+    856
    ],
    "guild": "Geilbleiber"
   },
@@ -4206,6 +4207,15 @@
     "pavel-plattenpapst",
     "orkward-orkbert"
    ]
+  },
+  {
+   "t": 1796150700000,
+   "key": "heili-kabel",
+   "type": "achievement",
+   "id": 856,
+   "name": "Erforscht Silithus",
+   "desc": "Erforscht Silithus und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236829.jpg"
   }
  ]
 }
