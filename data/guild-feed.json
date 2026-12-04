@@ -436,7 +436,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796337426000,
+   "lastLogin": 1796404142000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
@@ -480,7 +480,7 @@
    "profs": {
     "Mining": 300,
     "Blacksmithing": 210,
-    "Cooking": 225,
+    "Cooking": 245,
     "Fishing": 1,
     "First Aid": 129
    },
