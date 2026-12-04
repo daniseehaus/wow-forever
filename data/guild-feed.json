@@ -323,7 +323,7 @@
    "classId": 4,
    "rank": 1,
    "level": 43,
-   "lastLogin": 1796421739000,
+   "lastLogin": 1796422103000,
    "items": {
     "HEAD": 276105,
     "NECK": 12029,
@@ -341,6 +341,7 @@
     "MAIN_HAND": 279887,
     "OFF_HAND": 10823,
     "RANGED": 274292,
+    "TABARD": 5976,
     "AMMO": 3033
    },
    "ilvls": {
@@ -360,13 +361,14 @@
     "MAIN_HAND": 42,
     "OFF_HAND": 44,
     "RANGED": 36,
+    "TABARD": 1,
     "AMMO": 30
    },
    "profs": {
     "Leatherworking": 201,
     "Skinning": 268,
     "Cooking": 60,
-    "First Aid": 225
+    "First Aid": 236
    },
    "achs": [
     728,
@@ -391,6 +393,7 @@
     "MAIN_HAND": "Schinder von I'lalai",
     "OFF_HAND": "Bezwingerschwert",
     "RANGED": "Hundemeisterbumerang",
+    "TABARD": "Gildenwappenrock",
     "AMMO": "Robustes Geschoss"
    },
    "seen": [
@@ -426,7 +429,8 @@
     279887,
     19508,
     274292,
-    276105
+    276105,
+    5976
    ]
   },
   "hammer-hanno": {
