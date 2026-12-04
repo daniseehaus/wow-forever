@@ -321,10 +321,10 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 41,
-   "lastLogin": 1796375068000,
+   "level": 42,
+   "lastLogin": 1796377993000,
    "items": {
-    "HEAD": 8747,
+    "HEAD": 276105,
     "NECK": 12029,
     "SHOULDER": 7445,
     "SHIRT": 2105,
@@ -343,7 +343,7 @@
     "AMMO": 3033
    },
    "ilvls": {
-    "HEAD": 35,
+    "HEAD": 43,
     "NECK": 35,
     "SHOULDER": 38,
     "SHIRT": 1,
@@ -374,7 +374,7 @@
     782
    ],
    "names": {
-    "HEAD": "Gehärteter Lederhelm",
+    "HEAD": "Augenklappe des Spähmeisters",
     "NECK": "Grünsteintalisman der Beweglichkeit",
     "SHOULDER": "Schildwachenschultern des Banditen",
     "SHIRT": "Rohlingshemd",
@@ -424,7 +424,8 @@
     10823,
     279887,
     19508,
-    274292
+    274292,
+    276105
    ]
   },
   "hammer-hanno": {
@@ -6022,6 +6023,14 @@
    "name": "Erforscht die Sümpfe des Elends",
    "desc": "Erforscht die Sümpfe des Elends und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236845.jpg"
+  },
+  {
+   "t": 1796377993000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 41,
+   "to": 42,
+   "max": false
   }
  ]
 }
