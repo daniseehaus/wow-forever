@@ -322,7 +322,7 @@
    "classId": 4,
    "rank": 1,
    "level": 41,
-   "lastLogin": 1796309426000,
+   "lastLogin": 1796342632000,
    "items": {
     "HEAD": 8747,
     "NECK": 12029,
@@ -363,14 +363,15 @@
    },
    "profs": {
     "Leatherworking": 188,
-    "Skinning": 259,
+    "Skinning": 264,
     "Cooking": 60,
     "First Aid": 225
    },
    "achs": [
     728,
     62003,
-    62024
+    62024,
+    782
    ],
    "names": {
     "HEAD": "Gehärteter Lederhelm",
@@ -6012,6 +6013,15 @@
    "ilvl": 62,
    "prev": 63,
    "prevName": "Königliches Terrorhorntuch"
+  },
+  {
+   "t": 1796341283000,
+   "key": "bernhard-backstab",
+   "type": "achievement",
+   "id": 782,
+   "name": "Erforscht die Sümpfe des Elends",
+   "desc": "Erforscht die Sümpfe des Elends und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236845.jpg"
   }
  ]
 }
