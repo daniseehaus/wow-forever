@@ -22,7 +22,7 @@
    "classId": 5,
    "rank": 0,
    "level": 29,
-   "lastLogin": 1796401814000,
+   "lastLogin": 1796506304000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -86,7 +86,8 @@
     62028,
     62356,
     770,
-    856
+    856,
+    62016
    ],
    "names": {
     "HEAD": "Seidenes Stirnband",
