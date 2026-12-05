@@ -324,9 +324,9 @@
    "classId": 4,
    "rank": 1,
    "level": 43,
-   "lastLogin": 1796422103000,
+   "lastLogin": 1796512552000,
    "items": {
-    "HEAD": 276105,
+    "HEAD": 275002,
     "NECK": 12029,
     "SHOULDER": 7445,
     "SHIRT": 2105,
@@ -346,7 +346,7 @@
     "AMMO": 3033
    },
    "ilvls": {
-    "HEAD": 43,
+    "HEAD": 45,
     "NECK": 35,
     "SHOULDER": 38,
     "SHIRT": 1,
@@ -367,7 +367,7 @@
    },
    "profs": {
     "Leatherworking": 201,
-    "Skinning": 268,
+    "Skinning": 269,
     "Cooking": 60,
     "First Aid": 236
    },
@@ -378,7 +378,7 @@
     782
    ],
    "names": {
-    "HEAD": "Augenklappe des Spähmeisters",
+    "HEAD": "Blick des Kriegswärters",
     "NECK": "Grünsteintalisman der Beweglichkeit",
     "SHOULDER": "Schildwachenschultern des Banditen",
     "SHIRT": "Rohlingshemd",
@@ -431,7 +431,8 @@
     19508,
     274292,
     276105,
-    5976
+    5976,
+    275002
    ]
   },
   "hammer-hanno": {
@@ -6147,6 +6148,19 @@
    "ilvl": 63,
    "prev": 1,
    "prevName": "Anstecknadel der Argentumdämmerung"
+  },
+  {
+   "t": 1796512552000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 275002,
+   "name": "Blick des Kriegswärters",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133098.jpg",
+   "slot": "Kopf",
+   "ilvl": 45,
+   "prev": 43,
+   "prevName": "Augenklappe des Spähmeisters"
   }
  ]
 }
