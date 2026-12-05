@@ -604,7 +604,7 @@
    "classId": 2,
    "rank": 1,
    "level": 47,
-   "lastLogin": 1796420808000,
+   "lastLogin": 1796460726000,
    "items": {
     "HEAD": 8142,
     "NECK": 279859,
@@ -621,7 +621,8 @@
     "TRINKET_1": 273840,
     "TRINKET_2": 280766,
     "BACK": 9877,
-    "MAIN_HAND": 279885
+    "MAIN_HAND": 279852,
+    "OFF_HAND": 9643
    },
    "ilvls": {
     "HEAD": 44,
@@ -639,7 +640,8 @@
     "TRINKET_1": 29,
     "TRINKET_2": 33,
     "BACK": 38,
-    "MAIN_HAND": 42
+    "MAIN_HAND": 47,
+    "OFF_HAND": 51
    },
    "profs": {
     "Mining": 212,
@@ -677,7 +679,8 @@
     "TRINKET_1": "Verfluchtes Murlocauge",
     "TRINKET_2": "Tränketasche",
     "BACK": "Zauberhexerumhang des heiligen Zorns",
-    "MAIN_HAND": "Zeremonieller Schlaghammer"
+    "MAIN_HAND": "Stein auf Stock",
+    "OFF_HAND": "Optomatischer Deflektor"
    },
    "seen": [
     271201,
@@ -721,7 +724,8 @@
     287012,
     279852,
     9410,
-    11118
+    11118,
+    9643
    ]
   },
   "wladimir-klatschko": {
