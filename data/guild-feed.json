@@ -440,13 +440,13 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796425571000,
+   "lastLogin": 1796473850000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
     "SHOULDER": 280075,
     "SHIRT": 6125,
-    "CHEST": 10845,
+    "CHEST": 15413,
     "WAIST": 260184,
     "LEGS": 11802,
     "FEET": 14621,
@@ -466,7 +466,7 @@
     "NECK": 51,
     "SHOULDER": 62,
     "SHIRT": 1,
-    "CHEST": 54,
+    "CHEST": 63,
     "WAIST": 55,
     "LEGS": 58,
     "FEET": 61,
@@ -483,7 +483,7 @@
    },
    "profs": {
     "Mining": 300,
-    "Blacksmithing": 212,
+    "Blacksmithing": 236,
     "Cooking": 245,
     "Fishing": 1,
     "First Aid": 129
@@ -510,14 +510,15 @@
     62028,
     62356,
     770,
-    856
+    856,
+    62016
    ],
    "names": {
     "HEAD": "Kopfschutz des Großknechts",
     "NECK": "Gewobene Efeuhalskette",
     "SHOULDER": "Schulterplatten des freudlosen Auges",
     "SHIRT": "Muskelprotzharnisch",
-    "CHEST": "Kriegerumarmung",
+    "CHEST": "Verschnörkelte Adamantbrustplatte",
     "WAIST": "Sattelgurt des Klippengängers",
     "LEGS": "Lavakranzgamaschen",
     "FEET": "Sabatons des Totenwächters",
@@ -594,7 +595,8 @@
     260184,
     260216,
     10795,
-    18689
+    18689,
+    15413
    ]
   },
   "lokk-eidlöter": {
@@ -6067,12 +6069,41 @@
    "max": false
   },
   {
+   "t": 1796463360000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 62016,
+   "name": "Schmiedekunstexperte",
+   "desc": "Erzielt zum ersten Mal 225 Fertigkeitspunkte in Schmiedekunst.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/136241.jpg"
+  },
+  {
    "t": 1796467426000,
    "key": "lokk-eidlöter",
    "type": "level",
    "from": 47,
    "to": 48,
    "max": false
+  },
+  {
+   "t": 1796473850000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 15413,
+   "name": "Verschnörkelte Adamantbrustplatte",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132744.jpg",
+   "slot": "Brust",
+   "ilvl": 63,
+   "prev": 54,
+   "prevName": "Kriegerumarmung"
+  },
+  {
+   "t": 1796473850000,
+   "key": "hammer-hanno",
+   "type": "prof",
+   "name": "Blacksmithing",
+   "skill": 236
   }
  ]
 }
