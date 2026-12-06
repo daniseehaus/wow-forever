@@ -442,7 +442,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796560239000,
+   "lastLogin": 1796579112000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
@@ -455,8 +455,8 @@
     "WRIST": 226985,
     "HANDS": 226990,
     "FINGER_1": 260216,
-    "FINGER_2": 10795,
-    "TRINKET_1": 270225,
+    "FINGER_2": 276396,
+    "TRINKET_1": 12846,
     "TRINKET_2": 13966,
     "BACK": 18689,
     "MAIN_HAND": 281586,
@@ -475,8 +475,8 @@
     "WRIST": 65,
     "HANDS": 55,
     "FINGER_1": 62,
-    "FINGER_2": 54,
-    "TRINKET_1": 51,
+    "FINGER_2": 59,
+    "TRINKET_1": 1,
     "TRINKET_2": 63,
     "BACK": 62,
     "MAIN_HAND": 60,
@@ -527,8 +527,8 @@
     "WRIST": "Handgelenksschützer der Seelenschmiede",
     "HANDS": "Handschützer der Seelenschmiede",
     "FINGER_1": "Ouroborosring",
-    "FINGER_2": "Drachenklauenband des Affen",
-    "TRINKET_1": "Juwel des Wachbefehlshabers",
+    "FINGER_2": "Ezras Echtheitssiegel",
+    "TRINKET_1": "Anstecknadel der Argentumdämmerung",
     "TRINKET_2": "Mal der Tyrannei",
     "BACK": "Illusionsumhang",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
@@ -603,7 +603,8 @@
     226985,
     13966,
     226986,
-    226990
+    226990,
+    276396
    ]
   },
   "lokk-eidlöter": {
@@ -6380,6 +6381,19 @@
    "ilvl": 26,
    "prev": null,
    "prevName": null
+  },
+  {
+   "t": 1796579112000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 276396,
+   "name": "Ezras Echtheitssiegel",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133363.jpg",
+   "slot": "Ring 2",
+   "ilvl": 59,
+   "prev": 54,
+   "prevName": "Drachenklauenband des Affen"
   }
  ]
 }
