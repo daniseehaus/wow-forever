@@ -442,18 +442,18 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796511500000,
+   "lastLogin": 1796560239000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
     "SHOULDER": 280075,
     "SHIRT": 6125,
     "CHEST": 15413,
-    "WAIST": 16723,
+    "WAIST": 226986,
     "LEGS": 11802,
     "FEET": 14621,
     "WRIST": 226985,
-    "HANDS": 14525,
+    "HANDS": 226990,
     "FINGER_1": 260216,
     "FINGER_2": 10795,
     "TRINKET_1": 270225,
@@ -469,11 +469,11 @@
     "SHOULDER": 62,
     "SHIRT": 1,
     "CHEST": 63,
-    "WAIST": 58,
+    "WAIST": 65,
     "LEGS": 58,
     "FEET": 61,
     "WRIST": 65,
-    "HANDS": 62,
+    "HANDS": 55,
     "FINGER_1": 62,
     "FINGER_2": 54,
     "TRINKET_1": 51,
@@ -521,11 +521,11 @@
     "SHOULDER": "Schulterplatten des freudlosen Auges",
     "SHIRT": "Muskelprotzharnisch",
     "CHEST": "Verschnörkelte Adamantbrustplatte",
-    "WAIST": "Gürtel des Lichts",
+    "WAIST": "Hüftschutz der Seelenschmiede",
     "LEGS": "Lavakranzgamaschen",
     "FEET": "Sabatons des Totenwächters",
     "WRIST": "Handgelenksschützer der Seelenschmiede",
-    "HANDS": "Knochengriffstulpen",
+    "HANDS": "Handschützer der Seelenschmiede",
     "FINGER_1": "Ouroborosring",
     "FINGER_2": "Drachenklauenband des Affen",
     "TRINKET_1": "Juwel des Wachbefehlshabers",
@@ -601,7 +601,9 @@
     15413,
     16723,
     226985,
-    13966
+    13966,
+    226986,
+    226990
    ]
   },
   "lokk-eidlöter": {
@@ -6239,6 +6241,32 @@
    "ilvl": 22,
    "prev": 18,
    "prevName": "Gamaschen des Sumpfgräbers"
+  },
+  {
+   "t": 1796560239000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 226986,
+   "name": "Hüftschutz der Seelenschmiede",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132500.jpg",
+   "slot": "Taille",
+   "ilvl": 65,
+   "prev": 58,
+   "prevName": "Gürtel des Lichts"
+  },
+  {
+   "t": 1796560239000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 226990,
+   "name": "Handschützer der Seelenschmiede",
+   "quality": "EPIC",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132953.jpg",
+   "slot": "Hände",
+   "ilvl": 55,
+   "prev": 62,
+   "prevName": "Knochengriffstulpen"
   }
  ]
 }
