@@ -49,23 +49,23 @@
    ]
   },
   "orkward-orkbert": {
-   "level": 28,
-   "lastLogin": 1796076095000,
+   "level": 29,
+   "lastLogin": 1796554886000,
    "items": {
     "HEAD": 252504,
     "SHOULDER": 5404,
     "SHIRT": 127,
     "CHEST": 6473,
-    "WAIST": 4249,
+    "WAIST": 6468,
     "LEGS": 273647,
     "FEET": 10411,
     "WRIST": 271202,
     "HANDS": 10413,
     "FINGER_1": 6414,
     "FINGER_2": 11969,
-    "BACK": 2316,
+    "BACK": 271719,
     "MAIN_HAND": 872,
-    "RANGED": 3742,
+    "RANGED": 15285,
     "AMMO": 3030
    },
    "ilvls": {
@@ -73,16 +73,16 @@
     "SHOULDER": 23,
     "SHIRT": 1,
     "CHEST": 23,
-    "WAIST": 25,
+    "WAIST": 23,
     "LEGS": 26,
     "FEET": 22,
     "WRIST": 20,
     "HANDS": 19,
     "FINGER_1": 29,
     "FINGER_2": 29,
-    "BACK": 22,
+    "BACK": 33,
     "MAIN_HAND": 23,
-    "RANGED": 28,
+    "RANGED": 32,
     "AMMO": 30
    },
    "names": {
@@ -90,16 +90,16 @@
     "SHOULDER": "Schlangen-Schultern",
     "SHIRT": "Fallenstellerhemd",
     "CHEST": "Rüstung des Giftzahns",
-    "WAIST": "Dunkler Ledergürtel",
+    "WAIST": "Deviatschuppengürtel",
     "LEGS": "Worgpelzgamaschen",
     "FEET": "Fußpolster des Giftzahns",
     "WRIST": "Welkbissarmschienen",
     "HANDS": "Handschuhe des Giftzahns",
     "FINGER_1": "Siegel von Sylvanas",
     "FINGER_2": "Hyazinth-Reif der Beweglichkeit",
-    "BACK": "Dunkler Lederumhang",
+    "BACK": "Felle des Irdenen Rings",
     "MAIN_HAND": "Steinschneider",
-    "RANGED": "Plünderbogen",
+    "RANGED": "Bogenschützen-Langbogen",
     "AMMO": "Schneidenpfeil"
    },
    "seen": [
@@ -140,12 +140,15 @@
     3742,
     127,
     3030,
-    11969
+    11969,
+    6468,
+    271719,
+    15285
    ],
    "profs": {
-    "Leatherworking": 120,
-    "Skinning": 198,
-    "Cooking": 121,
+    "Leatherworking": 130,
+    "Skinning": 200,
+    "Cooking": 138,
     "Fishing": 1,
     "First Aid": 15
    },
@@ -4217,6 +4220,53 @@
    "name": "Erforscht Silithus",
    "desc": "Erforscht Silithus und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236829.jpg"
+  },
+  {
+   "t": 1796554886000,
+   "key": "orkward-orkbert",
+   "type": "level",
+   "from": 28,
+   "to": 29,
+   "max": false
+  },
+  {
+   "t": 1796554886000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 6468,
+   "name": "Deviatschuppengürtel",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132498.jpg",
+   "slot": "Taille",
+   "ilvl": 23,
+   "prev": 25,
+   "prevName": "Dunkler Ledergürtel"
+  },
+  {
+   "t": 1796554886000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 271719,
+   "name": "Felle des Irdenen Rings",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133756.jpg",
+   "slot": "Rücken",
+   "ilvl": 33,
+   "prev": 22,
+   "prevName": "Dunkler Lederumhang"
+  },
+  {
+   "t": 1796554886000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 15285,
+   "name": "Bogenschützen-Langbogen",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135491.jpg",
+   "slot": "Distanzwaffe",
+   "ilvl": 32,
+   "prev": 28,
+   "prevName": "Plünderbogen"
   }
  ]
 }
