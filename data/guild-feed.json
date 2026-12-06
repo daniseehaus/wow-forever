@@ -613,7 +613,7 @@
    "classId": 2,
    "rank": 1,
    "level": 48,
-   "lastLogin": 1796467426000,
+   "lastLogin": 1796565665000,
    "items": {
     "HEAD": 8142,
     "NECK": 279859,
@@ -630,7 +630,7 @@
     "TRINKET_1": 273840,
     "TRINKET_2": 280766,
     "BACK": 9877,
-    "MAIN_HAND": 279852,
+    "MAIN_HAND": 274658,
     "OFF_HAND": 9643
    },
    "ilvls": {
@@ -688,7 +688,7 @@
     "TRINKET_1": "Verfluchtes Murlocauge",
     "TRINKET_2": "Tränketasche",
     "BACK": "Zauberhexerumhang des heiligen Zorns",
-    "MAIN_HAND": "Stein auf Stock",
+    "MAIN_HAND": "Dünenhacker",
     "OFF_HAND": "Optomatischer Deflektor"
    },
    "seen": [
@@ -734,7 +734,8 @@
     279852,
     9410,
     11118,
-    9643
+    9643,
+    274658
    ]
   },
   "wladimir-klatschko": {
@@ -6309,6 +6310,19 @@
    "from": 17,
    "to": 18,
    "max": false
+  },
+  {
+   "t": 1796565665000,
+   "key": "lokk-eidlöter",
+   "type": "item",
+   "id": 274658,
+   "name": "Dünenhacker",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132404.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 47,
+   "prev": 47,
+   "prevName": "Stein auf Stock"
   }
  ]
 }
