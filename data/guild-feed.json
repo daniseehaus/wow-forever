@@ -1196,14 +1196,14 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 22,
-   "lastLogin": 1796523133000,
+   "level": 23,
+   "lastLogin": 1796556212000,
    "items": {
     "SHOULDER": 10657,
     "SHIRT": 6134,
     "CHEST": 6263,
     "WAIST": 6539,
-    "LEGS": 15450,
+    "LEGS": 273289,
     "FEET": 15012,
     "WRIST": 251486,
     "HANDS": 279877,
@@ -1218,7 +1218,7 @@
     "SHIRT": 1,
     "CHEST": 20,
     "WAIST": 16,
-    "LEGS": 18,
+    "LEGS": 22,
     "FEET": 16,
     "WRIST": 24,
     "HANDS": 24,
@@ -1233,7 +1233,7 @@
     "SHIRT": "Primitiver Mantel",
     "CHEST": "Blauer Overall",
     "WAIST": "Weidengürtel des Wals",
-    "LEGS": "Gamaschen des Sumpfgräbers",
+    "LEGS": "Ogerlendenschurz",
     "FEET": "Werwolf-Schuhe der Stärke",
     "WRIST": "Tabithas Manschetten",
     "HANDS": "Seuchenhandschuhe",
@@ -1287,7 +1287,8 @@
     251486,
     279877,
     279867,
-    251533
+    251533,
+    273289
    ]
   }
  },
@@ -6217,6 +6218,27 @@
    "ilvl": 33,
    "prev": 22,
    "prevName": "Dunkler Lederumhang"
+  },
+  {
+   "t": 1796556212000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 22,
+   "to": 23,
+   "max": false
+  },
+  {
+   "t": 1796556212000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 273289,
+   "name": "Ogerlendenschurz",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134589.jpg",
+   "slot": "Beine",
+   "ilvl": 22,
+   "prev": 18,
+   "prevName": "Gamaschen des Sumpfgräbers"
   }
  ]
 }
