@@ -841,7 +841,7 @@
    "classId": 9,
    "rank": 1,
    "level": 49,
-   "lastLogin": 1796558169000,
+   "lastLogin": 1796561374000,
    "items": {
     "HEAD": 270099,
     "NECK": 7722,
@@ -899,7 +899,8 @@
     62010,
     62354,
     63684,
-    62013
+    62013,
+    62018
    ],
    "names": {
     "HEAD": "Magistergugel",
@@ -1199,7 +1200,7 @@
    "classId": 7,
    "rank": 1,
    "level": 23,
-   "lastLogin": 1796557873000,
+   "lastLogin": 1796561328000,
    "items": {
     "SHOULDER": 10657,
     "SHIRT": 6134,
@@ -1212,7 +1213,7 @@
     "FINGER_1": 281268,
     "FINGER_2": 279867,
     "BACK": 14745,
-    "MAIN_HAND": 251533,
+    "OFF_HAND": 273137,
     "RANGED": 263412
    },
    "ilvls": {
@@ -1227,7 +1228,7 @@
     "FINGER_1": 9,
     "FINGER_2": 23,
     "BACK": 20,
-    "MAIN_HAND": 24,
+    "OFF_HAND": 22,
     "RANGED": 10
    },
    "names": {
@@ -1242,11 +1243,11 @@
     "FINGER_1": "Ausgelaugter Ritualring",
     "FINGER_2": "Siegelring des getöteten Barons",
     "BACK": "Titanischer Umhang",
-    "MAIN_HAND": "Großaxt des Verlassenen",
+    "OFF_HAND": "Skums Eimer",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
-    "Enchanting": 115,
+    "Enchanting": 159,
     "Alchemy": 225,
     "Cooking": 5
    },
@@ -1260,7 +1261,8 @@
     62010,
     62354,
     63684,
-    62013
+    62013,
+    62018
    ],
    "seen": [
     15445,
@@ -1290,7 +1292,8 @@
     279877,
     279867,
     251533,
-    273289
+    273289,
+    273137
    ]
   }
  },
@@ -6243,6 +6246,15 @@
    "prevName": "Gamaschen des Sumpfgräbers"
   },
   {
+   "t": 1796559300000,
+   "key": "erwin-elemental",
+   "type": "achievement",
+   "id": 62018,
+   "name": "Verzauberkunstgeselle",
+   "desc": "Erzielt zum ersten Mal 150 Fertigkeitspunkte in Verzauberkunst.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/136244.jpg"
+  },
+  {
    "t": 1796560239000,
    "key": "hammer-hanno",
    "type": "item",
@@ -6267,6 +6279,26 @@
    "ilvl": 55,
    "prev": 62,
    "prevName": "Knochengriffstulpen"
+  },
+  {
+   "t": 1796561328000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 273137,
+   "name": "Skums Eimer",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/1063033.jpg",
+   "slot": "Schildhand",
+   "ilvl": 22,
+   "prev": null,
+   "prevName": null
+  },
+  {
+   "t": 1796561328000,
+   "key": "erwin-elemental",
+   "type": "prof",
+   "name": "Enchanting",
+   "skill": 159
   }
  ]
 }
