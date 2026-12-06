@@ -613,7 +613,7 @@
    "classId": 2,
    "rank": 1,
    "level": 48,
-   "lastLogin": 1796572703000,
+   "lastLogin": 1796577687000,
    "items": {
     "HEAD": 8142,
     "NECK": 279859,
@@ -628,7 +628,7 @@
     "FINGER_1": 11118,
     "FINGER_2": 11987,
     "TRINKET_1": 273840,
-    "TRINKET_2": 280766,
+    "TRINKET_2": 11122,
     "BACK": 9877,
     "MAIN_HAND": 274658,
     "OFF_HAND": 9643
@@ -647,7 +647,7 @@
     "FINGER_1": 47,
     "FINGER_2": 43,
     "TRINKET_1": 29,
-    "TRINKET_2": 33,
+    "TRINKET_2": 50,
     "BACK": 38,
     "MAIN_HAND": 47,
     "OFF_HAND": 51
@@ -686,7 +686,7 @@
     "FINGER_1": "Archaedischer Stein des Kanalisierers",
     "FINGER_2": "Iridiumreif der Bestie",
     "TRINKET_1": "Verfluchtes Murlocauge",
-    "TRINKET_2": "Tränketasche",
+    "TRINKET_2": "Karotte am Stiel",
     "BACK": "Zauberhexerumhang des heiligen Zorns",
     "MAIN_HAND": "Dünenhacker",
     "OFF_HAND": "Optomatischer Deflektor"
@@ -735,7 +735,8 @@
     9410,
     11118,
     9643,
-    274658
+    274658,
+    11122
    ]
   },
   "wladimir-klatschko": {
