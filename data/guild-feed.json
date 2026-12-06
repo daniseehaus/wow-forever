@@ -1139,8 +1139,8 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 18,
-   "lastLogin": 1796562625000,
+   "level": 19,
+   "lastLogin": 1796589227000,
    "items": {
     "CHEST": 5341,
     "WAIST": 16608,
@@ -1172,8 +1172,8 @@
     "MAIN_HAND": "Stab von Orgrimmar"
    },
    "profs": {
-    "Alchemy": 78,
-    "Herbalism": 82,
+    "Alchemy": 80,
+    "Herbalism": 86,
     "Cooking": 31,
     "Fishing": 23,
     "First Aid": 48
@@ -6394,6 +6394,14 @@
    "ilvl": 59,
    "prev": 54,
    "prevName": "Drachenklauenband des Affen"
+  },
+  {
+   "t": 1796589227000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 18,
+   "to": 19,
+   "max": false
   }
  ]
 }
