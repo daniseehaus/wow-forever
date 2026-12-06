@@ -853,8 +853,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 49,
-   "lastLogin": 1796575119000,
+   "level": 50,
+   "lastLogin": 1796596454000,
    "items": {
     "HEAD": 270099,
     "NECK": 7722,
@@ -868,10 +868,10 @@
     "HANDS": 10018,
     "FINGER_1": 275043,
     "FINGER_2": 270081,
-    "TRINKET_1": 276895,
+    "TRINKET_1": 17774,
     "TRINKET_2": 11122,
     "BACK": 274149,
-    "MAIN_HAND": 274647,
+    "MAIN_HAND": 17719,
     "OFF_HAND": 7610,
     "RANGED": 270084
    },
@@ -888,16 +888,16 @@
     "HANDS": 45,
     "FINGER_1": 45,
     "FINGER_2": 44,
-    "TRINKET_1": 30,
+    "TRINKET_1": 48,
     "TRINKET_2": 50,
     "BACK": 30,
-    "MAIN_HAND": 47,
+    "MAIN_HAND": 53,
     "OFF_HAND": 41,
     "RANGED": 43
    },
    "profs": {
     "Tailoring": 218,
-    "Herbalism": 251,
+    "Herbalism": 258,
     "Cooking": 291,
     "Fishing": 209,
     "First Aid": 136
@@ -928,10 +928,10 @@
     "HANDS": "Rote Magiestoffhandschuhe",
     "FINGER_1": "Blutmeisterring",
     "FINGER_2": "Geläuterter Ring",
-    "TRINKET_1": "Transformativer Kokon",
+    "TRINKET_1": "Mal der Auserwählten",
     "TRINKET_2": "Karotte am Stiel",
     "BACK": "Dornenwirkertuch",
-    "MAIN_HAND": "Kris der Farraki",
+    "MAIN_HAND": "Fokusschwert des Erfinders",
     "OFF_HAND": "Aurorasphäre",
     "RANGED": "Zauberstab des Meisterjägers"
    },
@@ -984,7 +984,9 @@
     11122,
     274647,
     20641,
-    11469
+    11469,
+    17774,
+    17719
    ]
   },
   "pawris-hilton": {
@@ -6550,6 +6552,27 @@
    "ilvl": 61,
    "prev": 1,
    "prevName": "Anstecknadel der Argentumdämmerung"
+  },
+  {
+   "t": 1796596454000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 49,
+   "to": 50,
+   "max": false
+  },
+  {
+   "t": 1796596454000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 17719,
+   "name": "Fokusschwert des Erfinders",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135312.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 53,
+   "prev": 47,
+   "prevName": "Kris der Farraki"
   }
  ]
 }
