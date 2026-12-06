@@ -838,8 +838,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 47,
-   "lastLogin": 1796381132000,
+   "level": 48,
+   "lastLogin": 1796515794000,
    "items": {
     "HEAD": 270099,
     "NECK": 7722,
@@ -848,8 +848,8 @@
     "CHEST": 10021,
     "WAIST": 273039,
     "LEGS": 7062,
-    "FEET": 279843,
-    "WRIST": 279860,
+    "FEET": 20641,
+    "WRIST": 11469,
     "HANDS": 10018,
     "FINGER_1": 275043,
     "FINGER_2": 270081,
@@ -868,8 +868,8 @@
     "CHEST": 45,
     "WAIST": 34,
     "LEGS": 39,
-    "FEET": 36,
-    "WRIST": 46,
+    "FEET": 45,
+    "WRIST": 47,
     "HANDS": 45,
     "FINGER_1": 45,
     "FINGER_2": 44,
@@ -881,9 +881,9 @@
     "RANGED": 43
    },
    "profs": {
-    "Tailoring": 207,
-    "Herbalism": 234,
-    "Cooking": 281,
+    "Tailoring": 218,
+    "Herbalism": 245,
+    "Cooking": 291,
     "Fishing": 209,
     "First Aid": 136
    },
@@ -907,8 +907,8 @@
     "CHEST": "Traumzwirnweste",
     "WAIST": "Seuchenblattseil",
     "LEGS": "Purpurrote Seidenpantalons",
-    "FEET": "Verzauberte Sandalen",
-    "WRIST": "Bindungen des Bekehrten",
+    "FEET": "Südmeermojostiefel",
+    "WRIST": "Blutbandarmschienen",
     "HANDS": "Rote Magiestoffhandschuhe",
     "FINGER_1": "Blutmeisterring",
     "FINGER_2": "Geläuterter Ring",
@@ -966,7 +966,9 @@
     270099,
     10021,
     11122,
-    274647
+    274647,
+    20641,
+    11469
    ]
   },
   "pawris-hilton": {
@@ -6161,6 +6163,14 @@
    "ilvl": 45,
    "prev": 43,
    "prevName": "Augenklappe des Spähmeisters"
+  },
+  {
+   "t": 1796515794000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 47,
+   "to": 48,
+   "max": false
   }
  ]
 }
