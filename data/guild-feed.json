@@ -620,8 +620,8 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 49,
-   "lastLogin": 1796651041000,
+   "level": 50,
+   "lastLogin": 1796655513000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -6635,6 +6635,14 @@
    "ilvl": 49,
    "prev": 44,
    "prevName": "Bezwingerschwert"
+  },
+  {
+   "t": 1796655513000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 49,
+   "to": 50,
+   "max": false
   }
  ]
 }
