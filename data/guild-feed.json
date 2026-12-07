@@ -1159,7 +1159,7 @@
    "classId": 11,
    "rank": 1,
    "level": 19,
-   "lastLogin": 1796627947000,
+   "lastLogin": 1796670042000,
    "items": {
     "CHEST": 5341,
     "WAIST": 16608,
@@ -1192,7 +1192,7 @@
    },
    "profs": {
     "Alchemy": 82,
-    "Herbalism": 86,
+    "Herbalism": 87,
     "Cooking": 31,
     "Fishing": 23,
     "First Aid": 48
