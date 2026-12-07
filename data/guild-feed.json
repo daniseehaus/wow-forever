@@ -325,7 +325,7 @@
    "classId": 4,
    "rank": 1,
    "level": 45,
-   "lastLogin": 1796653042000,
+   "lastLogin": 1796659183000,
    "items": {
     "HEAD": 275002,
     "NECK": 12029,
@@ -859,7 +859,7 @@
    "classId": 9,
    "rank": 1,
    "level": 50,
-   "lastLogin": 1796645657000,
+   "lastLogin": 1796659247000,
    "items": {
     "HEAD": 10041,
     "NECK": 7722,
@@ -901,7 +901,7 @@
     "RANGED": 43
    },
    "profs": {
-    "Tailoring": 224,
+    "Tailoring": 226,
     "Herbalism": 258,
     "Cooking": 291,
     "Fishing": 209,
@@ -918,7 +918,8 @@
     62354,
     63684,
     62013,
-    62018
+    62018,
+    62029
    ],
    "names": {
     "HEAD": "Traumzwirnreif",
@@ -6643,6 +6644,22 @@
    "from": 49,
    "to": 50,
    "max": false
+  },
+  {
+   "t": 1796658420000,
+   "key": "dennis-dotalot",
+   "type": "achievement",
+   "id": 62029,
+   "name": "Schneiderexpertin",
+   "desc": "Erzielt zum ersten Mal 225 Fertigkeitspunkte in Schneiderei.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/136249.jpg"
+  },
+  {
+   "t": 1796659247000,
+   "key": "dennis-dotalot",
+   "type": "prof",
+   "name": "Tailoring",
+   "skill": 226
   }
  ]
 }
