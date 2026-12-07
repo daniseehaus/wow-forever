@@ -1,0 +1,19 @@
+# Nur für den Pi: Abstimmungs-API (vote-api/) für die Wappenfarbe. Die Seite selbst liegt auf GitHub Pages (site/vote/).
+# Auf dem Pi: ~/pi-homeserver/scripts/deploy.sh wow-forever
+# Öffentlich über Tailscale Funnel (Container ts-wow-vote in pi-homeserver): https://wow-vote.armadillo-adhara.ts.net
+services:
+  wow-vote:
+    build: ./vote-api
+    container_name: wow-vote
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      TZ: Europe/Berlin
+      PORT: "8088"
+      DATEN: /daten
+      URSPRUENGE: https://daniseehaus.github.io
+    ports:
+      - "127.0.0.1:8088:8088"
+      - "172.17.0.1:8088:8088"
+    volumes:
+      - ${DATEN_DIR:-${HOME}/wow-vote-daten}:/daten

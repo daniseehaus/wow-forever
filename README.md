@@ -19,6 +19,8 @@ Blizzard aktualisiert ein Profil erst nach dem Logout, häufiger abzufragen brin
 | `scripts/model-proxy.mjs` | Lokaler Proxy für 3D-Tests ohne Spiegelung |
 | `site/` | Die Seite (HTML, CSS, JS ohne Build-Schritt) |
 | `site/renders/` | 2D-Renders der Charaktere als WebP, schreibt `fetch.mjs` (mit `sharp`, nicht im Repo) |
+| `site/vote/` | Abstimmung über die Wappenfarbe (Fackel): 51 Grundfarben, Wertung 1 bis 5, Bilder in `t/` |
+| `vote-api/`, `docker-compose.yml` | API für die Abstimmung, läuft auf dem Pi (Port 8088, öffentlich über Tailscale Funnel); Tests mit `python3 -m unittest discover vote-api` |
 | `site/sw.js` | Service Worker: hält 3D-Modelldateien und Renders dauerhaft im Browser |
 | `site/sounds/` | Bloodlust-Sound des Schamanen (Wowhead, Datei 568812, als MP3) |
 | `site/sounds/workers/` | Arbeiter-Stimmen aus Warcraft III, deutsch: Peon, Acolyte und Peasant (aus [Old German Voice Lines](https://www.hiveworkshop.com/threads/old-german-voice-lines-alte-deutsche-voice-lines.371972/), als MP3) |

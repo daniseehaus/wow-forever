@@ -16,7 +16,8 @@ Node.js-Skripte, GitHub Action, GitHub Pages, Battle.net API.
 | Testdaten Squad und Gilde | `node scripts/fetch.mjs --guild-demo` (echte Mitglieder plus Beispiele, Squad mit denselben Charakteren), danach `node scripts/mirror-models.mjs` |
 | Talente bauen | `npm run build-talents` (Forever-Bäume aus der Battle.net API, braucht `.env`) |
 | Icons bauen | `npm run build-icons` |
-| Testen | keine automatischen Tests, Prüfung von Hand: siehe `## Prüfung` |
+| Testen | Seite: keine automatischen Tests, Prüfung von Hand: siehe `## Prüfung`. Abstimmungs-API: `python3 -m unittest discover vote-api` |
+| Abstimmung lokal | `env DATEN=/tmp/wow-vote python3 vote-api/server.py`, dazu `python3 -m http.server -d site 8080`, Seite `http://localhost:8080/vote/?api=http://localhost:8088` |
 
 ## Prüfung
 
@@ -27,6 +28,8 @@ Entwurf, bitte bestätigen oder anpassen.
 ## Deploy
 
 GitHub Action `.github/workflows/update.yml` holt die Daten alle 5 Minuten und veröffentlicht auf GitHub Pages. Den Takt gibt der Pi vor (`wow-anstossen.timer` in `pi-homeserver`), der Zeitplan von GitHub ist nur die stündliche Reserve.
+
+Abstimmung über die Wappenfarbe: Die Seite `site/vote/` geht mit GitHub Pages raus (`https://daniseehaus.github.io/wow-forever/vote/`). Die Stimmen speichert die API `vote-api/` auf dem Pi, Ordner `~/wow-forever`, Container `wow-vote`, Port 8088, Daten in `~/wow-vote-daten/stimmen.json`. Deploy mit `~/pi-homeserver/scripts/deploy.sh wow-forever`. Öffentlich über Tailscale Funnel (`ts-wow-vote` in `pi-homeserver`): `https://wow-vote.armadillo-adhara.ts.net`.
 
 ## Struktur
 
@@ -40,6 +43,7 @@ Noch keine.
 
 Datum und Entscheidung, je eine Zeile. Neueste oben.
 
+- 2026-12-07: Wappen der Gilde: Symbol ist die Fackel (Burning torch, Abstimmung der Gilde). Die Farbe wählt die Gilde unter `/vote/`: eine Wertung 1 bis 5 je Grundfarbe (51 Farben), Weiß und Schwarz als Symbolfarbe nur zur Ansicht. Abstimmen geht ohne Konto mit dem Charakternamen; die erste Stimme bindet den Namen an den Browser. Die Stimmen liegen auf dem Pi, öffentlich nur diese API (Tailscale Funnel), weil GitHub Pages nichts speichern kann und claude.ai-Seiten von außen nur lesbar sind.
 - 2026-11-27: Crafting zeigt nur Items, deren Mindestlevel der Charakter schon hat. Die blassen „bald“-Zeilen (bis 3 Level darüber) entfallen.
 - 2026-11-27: Crafting schlägt Rüstung nur in der höchsten Rüstungsart der Klasse vor (Krieger und Paladin Kette, ab 40 Platte; Jäger und Schamane Leder, ab 40 Kette; Schurke und Druide Leder; Stoffträger Stoff). Umhänge, Ringe, Hals, Schmuck und Nebenhand zählen für alle. Daten von sixtyupgrades.com übernehmen wir nicht: Die Nutzungsbedingungen verbieten Kopie und öffentliche Anzeige, die Daten kommen aus einer nicht öffentlichen API.
 - 2026-11-26: Forever liefert seit dem 25.11. kein Itemlevel mehr an der Ausrüstung. Es kommt aus den Spieldaten von Blizzard, sonst aus dem Tooltip von Wowhead für Forever (Classic-Daten weichen ab), gemerkt in `data/item-levels.json`. Das angelegte Itemlevel rechnet der Abruf selbst: 16 Plätze ohne Hemd, Wappenrock, Munition und Fernkampf, Zweihand doppelt, abgerundet.

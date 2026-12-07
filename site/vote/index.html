@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geilbleiber Wappenfarbe</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Abstimmung über die Wappenfarbe (Fackel). Stimmen speichert die API auf dem Pi (vote-api/, Tailscale Funnel). */
+:root{color-scheme:dark;--bg:#12141a;--panel:#1b1e27;--line:#2c3140;--ink:#ece4d4;--mute:#9a927f;--glow:#e8812a;--glow2:#ffb15c;--bad:#ff7a6b}
+*{box-sizing:border-box;min-width:0}
+* { touch-action: manipulation; }
+@supports (-webkit-touch-callout: none) { input, select, textarea { font-size: max(16px, 1em); } }
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(28px,4.5vw,44px)}
+.head{padding:clamp(22px,3.5vw,40px) max(5vw,16px) 16px;max-width:1240px;margin:auto}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:auto;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tabs{display:flex;gap:6px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+.tab,.btn,select{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+select{font-size:16px}
+select.need{border-color:var(--glow);box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 35%,transparent)}
+.tab[aria-selected=true],.btn[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#1b0f04;font-weight:700}
+.btn:focus-visible,.tab:focus-visible,.st:focus-visible,select:focus-visible{outline:3px solid var(--glow2);outline-offset:2px}
+.prog{flex:1 1 160px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+.meter{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c4501a,var(--glow),#ffc46b);transition:width .3s}
+#save{font-size:14px;color:var(--mute);white-space:nowrap}
+#save.bad{color:var(--bad)}
+main{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 64px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card.done{border-color:var(--glow)}
+.card h2{font-size:17px;display:flex;gap:8px;align-items:baseline;margin-bottom:10px}
+.card h2 span{color:var(--glow2);font-size:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pair img{display:block;width:100%;max-width:150px;height:auto;margin:0 auto;aspect-ratio:110/146;object-fit:cover;border-radius:8px;background:#000}
+.stars{display:flex;gap:4px}
+.st{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;font-weight:700;font-size:16px;padding:0}
+.st:disabled{opacity:.35;cursor:not-allowed}
+.st[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#1b0f04}
+.rank{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:40px 92px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.row .n{font-family:Cinzel,serif;font-size:22px;color:var(--glow2);text-align:right}
+.row .im{display:flex;gap:4px}
+.row img{width:44px;height:auto;aspect-ratio:110/146;object-fit:cover;border-radius:5px}
+.row .nm{font-weight:700}
+.row .sub{font-size:14px;color:var(--mute)}
+.row .hb{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.row .hb i{display:block;height:100%;background:var(--glow)}
+.row .av{font-size:24px;font-weight:700;white-space:nowrap;text-align:right}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+[hidden]{display:none!important}
+@media(max-width:600px){.row{grid-template-columns:28px 70px minmax(0,1fr) auto;gap:8px}.row img{width:33px}.row .av{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="head"><h1>Geilbleiber: Farbe der Fackel</h1></header>
+<div class="bar"><div>
+  <select id="who" aria-label="Charakter"><option value="">Wer bist du?</option></select>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tVote" role="tab" aria-selected="true">Abstimmen</button>
+    <button class="tab" id="tRes" role="tab" aria-selected="false">Ergebnis</button>
+  </div>
+  <div class="prog"><span id="cnt">0 / 51</span><div class="meter"><i id="mtr"></i></div></div>
+  <span id="save" aria-live="polite"></span>
+</div></div>
+<main>
+  <section id="vVote">
+    <div class="filters">
+      <button class="btn" id="fAll" aria-pressed="true">Alle</button>
+      <button class="btn" id="fOpen" aria-pressed="false">Offen</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="vRes" hidden>
+    <p class="filters" id="resInfo"></p>
+    <div class="rank" id="rank"></div>
+  </section>
+</main>
+<script>
+{
+const F=["Crimson","Deep ocean","Pine green","Old gold","Violet","Ivory","Hot pink","Raspberry","Tangerine","Vermilion","Ruby","Marigold","Amber","Burnt orange","Lemon","Golden yellow","Canary","Citron","Mustard","Lime yellow","Chartreuse","Olive","Spring lime","Leaf green","Moss","Mint green","Emerald","Seafoam","Jade","Viridian","Ice blue","Aqua","Cornflower","Cobalt","Midnight blue","Orchid","Amethyst","Fuchsia","Magenta","Royal purple","Cerise","Dark pink","Mulberry","Ochre","Umber","Walnut","Charcoal","Slate","Ash","White","Rose"];
+const N=F.length;
+/* API auf dem Pi. Zum lokalen Testen: ?api=http://localhost:8088 */
+const q=new URLSearchParams(location.search).get("api");
+const API=q&&/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(q)?q:"https://wow-vote.armadillo-adhara.ts.net";
+const img=(r,k)=>`t/${String(r+1).padStart(2,"0")}${k}.jpg`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const LS="gb-vote-v1";
+let store={who:"",tokens:{},f:{}};
+try{Object.assign(store,JSON.parse(localStorage.getItem(LS)||"{}"))}catch(e){}
+const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+let mine=new Array(N).fill(0), onlyOpen=false, view="vote", res=null;
+let dirty=false, sending=false, timer=0;
+const enc=a=>a.join("");
+const dec=s=>/^[0-5]{51}$/.test(s||"")?s.split("").map(Number):null;
+
+/* Abstimmen: eine Wertung je Grundfarbe, Weiß und Schwarz nur als Ansicht */
+function card(r){
+  const off=store.who?"":" disabled";
+  const b=[1,2,3,4,5].map(v=>`<button class="st" data-r="${r}" data-v="${v}" aria-label="${F[r]}: ${v} von 5" aria-pressed="${mine[r]===v}"${off}>${v}</button>`).join("");
+  return `<article class="card${mine[r]?" done":""}" id="c${r}" data-r="${r}"><h2><span>${r+1}</span>${F[r]}</h2><div class="pair"><img src="${img(r,"w")}" alt="${F[r]}, Fackel weiß" loading="lazy" width="110" height="146"><img src="${img(r,"s")}" alt="${F[r]}, Fackel schwarz" loading="lazy" width="110" height="146"></div><div class="stars">${b}</div></article>`;
+}
+function renderGrid(){$("grid").innerHTML=F.map((_,r)=>card(r)).join("");applyFilter();progress()}
+function applyFilter(){for(const c of $("grid").children)c.hidden=onlyOpen&&mine[+c.dataset.r]>0}
+function refresh(r){const c=$("c"+r);if(!c)return;c.classList.toggle("done",mine[r]>0);
+  for(const b of c.querySelectorAll(".st"))b.setAttribute("aria-pressed",String(+b.dataset.v===mine[r]))}
+function progress(){const n=mine.filter(Boolean).length;$("cnt").textContent=`${n} / ${N}`;$("mtr").style.width=(n/N*100)+"%";$("who").classList.toggle("need",!store.who)}
+function status(t,bad){$("save").textContent=t;$("save").classList.toggle("bad",!!bad)}
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b||b.disabled)return;
+  const r=+b.dataset.r,v=+b.dataset.v;mine[r]=mine[r]===v?0:v;refresh(r);progress();
+  store.f[store.who]=enc(mine);keep();queueSave()});
+
+/* Speichern: eine Anfrage zur Zeit, gebündelt */
+function queueSave(){dirty=true;status("…");clearTimeout(timer);timer=setTimeout(send,700)}
+async function send(){
+  if(sending||!dirty||!store.who)return;dirty=false;sending=true;const who=store.who;let wait=0;
+  try{
+    const r=await fetch(API+"/api/stimme",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:who,token:store.tokens[who]||"",f:enc(mine)})});
+    const b=await r.json().catch(()=>({}));
+    if(r.ok){store.tokens[who]=b.token;keep();res=b.ergebnis;if(!dirty)status("Gespeichert");if(view==="res")renderRes()}
+    else if(r.status===403)status("Name vergeben",true);
+    else{status("Nicht gespeichert",true);dirty=true;wait=4000}
+  }catch(e){status("Offline",true);dirty=true;wait=5000}
+  finally{sending=false;if(dirty){clearTimeout(timer);timer=setTimeout(send,wait||700)}}
+}
+
+/* Name wählen: eigene Stimme vom Server holen, sonst die gemerkte */
+async function choose(who){
+  store.who=who;keep();mine=dec(store.f[who])||new Array(N).fill(0);renderGrid();status("");
+  if(!who)return;
+  const t=store.tokens[who];
+  if(t){try{const r=await fetch(`${API}/api/stimme?name=${encodeURIComponent(who)}&token=${encodeURIComponent(t)}`);
+    if(r.ok){const b=await r.json();const d=dec(b.f);if(d&&store.who===who){mine=d;store.f[who]=b.f;keep();renderGrid();status("Gespeichert")}}}catch(e){status("Offline",true)}}
+}
+$("who").addEventListener("change",e=>choose(e.target.value));
+
+/* Ergebnis */
+async function loadRes(){try{const r=await fetch(API+"/api/ergebnis");if(r.ok){res=await r.json();renderRes()}}catch(e){if(!res){$("resInfo").textContent="";$("rank").innerHTML=`<div class="empty">Offline</div>`}}}
+function renderRes(){
+  if(!res)return;
+  const S=[];
+  for(let r=0;r<N;r++)if(res.anzahl[r])S.push({r,avg:res.summe[r]/res.anzahl[r],c:res.anzahl[r]});
+  S.sort((a,b)=>b.avg-a.avg||b.c-a.c||a.r-b.r);
+  const p=res.personen||[];
+  $("resInfo").textContent=p.length?`${p.length}: ${p.join(", ")}`:"";
+  $("rank").innerHTML=S.length?S.map((s,k)=>`<div class="row"><div class="n">${k+1}</div><div class="im"><img src="${img(s.r,"w")}" alt="" loading="lazy"><img src="${img(s.r,"s")}" alt="" loading="lazy"></div><div><div class="nm">${s.r+1} ${F[s.r]}</div><div class="sub">${s.c}×</div><div class="hb"><i style="width:${(s.avg/5*100).toFixed(1)}%"></i></div></div><div class="av">${s.avg.toFixed(2).replace(".",",")}</div></div>`).join("")
+    :`<div class="empty">Noch keine Stimmen</div>`;
+}
+let poll=0;
+function show(v){view=v;$("tVote").setAttribute("aria-selected",String(v==="vote"));$("tRes").setAttribute("aria-selected",String(v==="res"));
+  $("vVote").hidden=v!=="vote";$("vRes").hidden=v!=="res";clearInterval(poll);
+  if(v==="res"){renderRes();loadRes();poll=setInterval(loadRes,30000)}}
+$("tVote").addEventListener("click",()=>show("vote"));$("tRes").addEventListener("click",()=>show("res"));
+const setF=o=>{onlyOpen=o;$("fAll").setAttribute("aria-pressed",String(!o));$("fOpen").setAttribute("aria-pressed",String(o));applyFilter()};
+$("fAll").addEventListener("click",()=>setF(false));$("fOpen").addEventListener("click",()=>setF(true));
+
+/* Namen aus Gilde und Squad */
+async function names(){
+  const get=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  const [g,d]=await Promise.all([get("../guild.json"),get("../data.json")]);
+  const set=new Set([...(g.members||[]),...(d.characters||[])].map(c=>c&&c.name).filter(Boolean));
+  if(store.who)set.add(store.who);
+  const list=[...set].sort((a,b)=>a.localeCompare(b,"de"));
+  $("who").innerHTML=`<option value="">Wer bist du?</option>`+list.map(n=>`<option value="${esc(n)}"${n===store.who?" selected":""}>${esc(n)}</option>`).join("");
+}
+
+choose(store.who);names();
+}
+</script>
+</body>
+</html>
