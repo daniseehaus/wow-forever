@@ -12,6 +12,8 @@ services:
       PORT: "8088"
       DATEN: /daten
       URSPRUENGE: https://daniseehaus.github.io
+      # Nur diese Namen dürfen abstimmen (wie die Auswahl in site/vote/index.html).
+      NAMEN: Pavel,Zukk,Orkward,Wladimir,Heili,Bernhard,Dennis
     ports:
       - "127.0.0.1:8088:8088"
       - "172.17.0.1:8088:8088"

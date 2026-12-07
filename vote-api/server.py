@@ -3,12 +3,13 @@
 Kleine API ohne Abhängigkeiten. Die Seite liegt auf GitHub Pages (site/vote/), die Stimmen hier auf dem Pi.
 Öffentlich erreichbar über Tailscale Funnel: https://wow-vote.armadillo-adhara.ts.net
 
-Jede Person stimmt unter ihrem Charakternamen ab. Die erste Stimme bindet den Namen an ein Token,
+Jede Person stimmt unter ihrem Charakternamen ab (nur Namen aus NAMEN). Die erste Stimme bindet den Namen an ein Token,
 das nur der Browser der Person kennt. Ändern darf die Stimme nur, wer das Token hat.
+Anonym: Gespeichert wird nur ein Hash des Namens, das Ergebnis nennt nur die Zahl der Abstimmenden.
 
 Endpunkte:
   GET  /                    Lebenszeichen für deploy.sh
-  GET  /api/ergebnis        Summe und Anzahl je Farbe, Namen der Abstimmenden
+  GET  /api/ergebnis        Summe und Anzahl je Farbe, Zahl der Abstimmenden
   GET  /api/stimme?name=&token=   eigene Stimme (nur mit passendem Token)
   POST /api/stimme          {"name", "token", "f"}: f sind 51 Ziffern 0 bis 5, 0 = keine Wertung
 """
@@ -26,6 +27,7 @@ from urllib.parse import parse_qs, urlparse
 PORT = int(os.environ.get("PORT", "8088"))
 DATEI = os.path.join(os.environ.get("DATEN", "/daten"), "stimmen.json")
 URSPRUENGE = {u.strip() for u in os.environ.get("URSPRUENGE", "https://daniseehaus.github.io").split(",") if u.strip()}
+NAMEN = {n.strip().lower() for n in os.environ.get("NAMEN", "").split(",") if n.strip()}  # leer: alle Namen erlaubt
 FARBEN = 51
 MAX_PERSONEN = 300
 MAX_BODY = 4096
@@ -57,19 +59,23 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+def schluessel(name: str) -> str:
+    return hashlib.sha256(("wow-vote:" + name.lower()).encode()).hexdigest()
+
+
 def ergebnis(daten: dict) -> dict:
     summe, anzahl = [0] * FARBEN, [0] * FARBEN
-    namen = []
+    personen = 0
     for eintrag in daten.values():
         werte = eintrag.get("f", "")
         if not WERTE_RE.match(werte) or werte.strip("0") == "":
             continue
-        namen.append(eintrag["name"])
+        personen += 1
         for i, z in enumerate(werte):
             if z != "0":
                 summe[i] += int(z)
                 anzahl[i] += 1
-    return {"personen": sorted(namen, key=str.lower), "summe": summe, "anzahl": anzahl}
+    return {"personen": personen, "summe": summe, "anzahl": anzahl}
 
 
 def zu_viele(ip: str) -> bool:
@@ -123,10 +129,10 @@ class Handler(BaseHTTPRequestHandler):
             q = parse_qs(url.query)
             name, token = (q.get("name") or [""])[0].strip(), (q.get("token") or [""])[0]
             with sperre:
-                eintrag = laden().get(name.lower())
+                eintrag = laden().get(schluessel(name))
             if not eintrag or not token or eintrag["token"] != hash_token(token):
                 return self.antwort(404, {"fehler": "unbekannt"})
-            return self.antwort(200, {"name": eintrag["name"], "f": eintrag["f"]})
+            return self.antwort(200, {"f": eintrag["f"]})
         self.antwort(404, {"fehler": "unbekannt"})
 
     def do_POST(self):
@@ -147,21 +153,23 @@ class Handler(BaseHTTPRequestHandler):
             return self.antwort(400, {"fehler": "ungültig"})
         if not NAME_RE.match(name) or not WERTE_RE.match(werte) or len(token) > 100:
             return self.antwort(400, {"fehler": "ungültig"})
+        if NAMEN and name.lower() not in NAMEN:
+            return self.antwort(403, {"fehler": "Name nicht auf der Liste"})
 
         with sperre:
             daten = laden()
-            schluessel = name.lower()
-            eintrag = daten.get(schluessel)
+            key = schluessel(name)
+            eintrag = daten.get(key)
             if eintrag is None:
                 if len(daten) >= MAX_PERSONEN:
                     return self.antwort(507, {"fehler": "voll"})
                 token = secrets.token_urlsafe(24)
-                eintrag = {"name": name, "token": hash_token(token)}
+                eintrag = {"token": hash_token(token)}
             elif not token or eintrag["token"] != hash_token(token):
                 return self.antwort(403, {"fehler": "Name vergeben"})
             eintrag["f"] = werte
             eintrag["t"] = int(time.time())
-            daten[schluessel] = eintrag
+            daten[key] = eintrag
             speichern(daten)
             return self.antwort(200, {"token": token, "ergebnis": ergebnis(daten)})
 

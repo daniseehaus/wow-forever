@@ -39,7 +39,7 @@ main{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 64px}
 .card h2{font-size:17px;display:flex;gap:8px;align-items:baseline;margin-bottom:10px}
 .card h2 span{color:var(--glow2);font-size:20px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.pair img{display:block;width:100%;max-width:150px;height:auto;margin:0 auto;aspect-ratio:110/146;object-fit:cover;border-radius:8px;background:#000}
+.pair img{display:block;width:100%;max-width:170px;height:auto;margin:0 auto;aspect-ratio:3/5;object-fit:cover;border-radius:8px;background:#000}
 .stars{display:flex;gap:4px}
 .st{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;font-weight:700;font-size:16px;padding:0}
 .st:disabled{opacity:.35;cursor:not-allowed}
@@ -48,7 +48,7 @@ main{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 64px}
 .row{display:grid;grid-template-columns:40px 92px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .row .n{font-family:Cinzel,serif;font-size:22px;color:var(--glow2);text-align:right}
 .row .im{display:flex;gap:4px}
-.row img{width:44px;height:auto;aspect-ratio:110/146;object-fit:cover;border-radius:5px}
+.row img{width:44px;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:5px}
 .row .nm{font-weight:700}
 .row .sub{font-size:14px;color:var(--mute)}
 .row .hb{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
@@ -61,7 +61,7 @@ main{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 64px}
 </style>
 </head>
 <body>
-<header class="head"><h1>Geilbleiber: Farbe der Fackel</h1></header>
+<header class="head"><h1>Geilbleiber: Grundfarbe des Wappenrocks</h1></header>
 <div class="bar"><div>
   <select id="who" aria-label="Charakter"><option value="">Wer bist du?</option></select>
   <div class="tabs" role="tablist">
@@ -107,7 +107,7 @@ const dec=s=>/^[0-5]{51}$/.test(s||"")?s.split("").map(Number):null;
 function card(r){
   const off=store.who?"":" disabled";
   const b=[1,2,3,4,5].map(v=>`<button class="st" data-r="${r}" data-v="${v}" aria-label="${F[r]}: ${v} von 5" aria-pressed="${mine[r]===v}"${off}>${v}</button>`).join("");
-  return `<article class="card${mine[r]?" done":""}" id="c${r}" data-r="${r}"><h2><span>${r+1}</span>${F[r]}</h2><div class="pair"><img src="${img(r,"w")}" alt="${F[r]}, Fackel weiß" loading="lazy" width="110" height="146"><img src="${img(r,"s")}" alt="${F[r]}, Fackel schwarz" loading="lazy" width="110" height="146"></div><div class="stars">${b}</div></article>`;
+  return `<article class="card${mine[r]?" done":""}" id="c${r}" data-r="${r}"><h2><span>${r+1}</span>${F[r]}</h2><div class="pair"><img src="${img(r,"w")}" alt="${F[r]}, Fackel weiß" loading="lazy" width="180" height="300"><img src="${img(r,"s")}" alt="${F[r]}, Fackel schwarz" loading="lazy" width="180" height="300"></div><div class="stars">${b}</div></article>`;
 }
 function renderGrid(){$("grid").innerHTML=F.map((_,r)=>card(r)).join("");applyFilter();progress()}
 function applyFilter(){for(const c of $("grid").children)c.hidden=onlyOpen&&mine[+c.dataset.r]>0}
@@ -150,8 +150,8 @@ function renderRes(){
   const S=[];
   for(let r=0;r<N;r++)if(res.anzahl[r])S.push({r,avg:res.summe[r]/res.anzahl[r],c:res.anzahl[r]});
   S.sort((a,b)=>b.avg-a.avg||b.c-a.c||a.r-b.r);
-  const p=res.personen||[];
-  $("resInfo").textContent=p.length?`${p.length}: ${p.join(", ")}`:"";
+  const p=+res.personen||0;
+  $("resInfo").textContent=p?`${p} ${p===1?"Stimme":"Stimmen"}`:"";
   $("rank").innerHTML=S.length?S.map((s,k)=>`<div class="row"><div class="n">${k+1}</div><div class="im"><img src="${img(s.r,"w")}" alt="" loading="lazy"><img src="${img(s.r,"s")}" alt="" loading="lazy"></div><div><div class="nm">${s.r+1} ${F[s.r]}</div><div class="sub">${s.c}×</div><div class="hb"><i style="width:${(s.avg/5*100).toFixed(1)}%"></i></div></div><div class="av">${s.avg.toFixed(2).replace(".",",")}</div></div>`).join("")
     :`<div class="empty">Noch keine Stimmen</div>`;
 }
@@ -163,17 +163,14 @@ $("tVote").addEventListener("click",()=>show("vote"));$("tRes").addEventListener
 const setF=o=>{onlyOpen=o;$("fAll").setAttribute("aria-pressed",String(!o));$("fOpen").setAttribute("aria-pressed",String(o));applyFilter()};
 $("fAll").addEventListener("click",()=>setF(false));$("fOpen").addEventListener("click",()=>setF(true));
 
-/* Namen aus Gilde und Squad */
-async function names(){
-  const get=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));
-  const [g,d]=await Promise.all([get("../guild.json"),get("../data.json")]);
-  const set=new Set([...(g.members||[]),...(d.characters||[])].map(c=>c&&c.name).filter(Boolean));
-  if(store.who)set.add(store.who);
-  const list=[...set].sort((a,b)=>a.localeCompare(b,"de"));
-  $("who").innerHTML=`<option value="">Wer bist du?</option>`+list.map(n=>`<option value="${esc(n)}"${n===store.who?" selected":""}>${esc(n)}</option>`).join("");
+/* Feste Liste, wie NAMEN in docker-compose.yml */
+const NAMES=["Bernhard","Dennis","Heili","Orkward","Pavel","Wladimir","Zukk"];
+function names(){
+  if(store.who&&!NAMES.includes(store.who))store.who="";
+  $("who").innerHTML=`<option value="">Wer bist du?</option>`+NAMES.map(n=>`<option value="${esc(n)}"${n===store.who?" selected":""}>${esc(n)}</option>`).join("");
 }
 
-choose(store.who);names();
+names();choose(store.who);
 }
 </script>
 </body>
