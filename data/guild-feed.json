@@ -854,9 +854,9 @@
    "classId": 9,
    "rank": 1,
    "level": 50,
-   "lastLogin": 1796596454000,
+   "lastLogin": 1796639782000,
    "items": {
-    "HEAD": 270099,
+    "HEAD": 10041,
     "NECK": 7722,
     "SHOULDER": 7684,
     "SHIRT": 270334,
@@ -876,7 +876,7 @@
     "RANGED": 270084
    },
    "ilvls": {
-    "HEAD": 49,
+    "HEAD": 50,
     "NECK": 44,
     "SHOULDER": 35,
     "SHIRT": 1,
@@ -896,7 +896,7 @@
     "RANGED": 43
    },
    "profs": {
-    "Tailoring": 218,
+    "Tailoring": 224,
     "Herbalism": 258,
     "Cooking": 291,
     "Fishing": 209,
@@ -916,7 +916,7 @@
     62018
    ],
    "names": {
-    "HEAD": "Magistergugel",
+    "HEAD": "Traumzwirnreif",
     "NECK": "Triunen-Amulett",
     "SHOULDER": "Blutmagier-Mantel",
     "SHIRT": "Schweißbeflecktes Hemd",
@@ -986,7 +986,8 @@
     20641,
     11469,
     17774,
-    17719
+    17719,
+    10041
    ]
   },
   "pawris-hilton": {
@@ -6573,6 +6574,19 @@
    "ilvl": 53,
    "prev": 47,
    "prevName": "Kris der Farraki"
+  },
+  {
+   "t": 1796639782000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 10041,
+   "name": "Traumzwirnreif",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132767.jpg",
+   "slot": "Kopf",
+   "ilvl": 50,
+   "prev": 49,
+   "prevName": "Magistergugel"
   }
  ]
 }
