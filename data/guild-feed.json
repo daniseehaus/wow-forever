@@ -341,8 +341,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 45,
-   "lastLogin": 1796659183000,
+   "level": 46,
+   "lastLogin": 1796685847000,
    "items": {
     "HEAD": 275002,
     "NECK": 12029,
@@ -354,10 +354,10 @@
     "FEET": 4109,
     "WRIST": 19508,
     "HANDS": 6784,
-    "FINGER_1": 7686,
+    "FINGER_1": 9533,
     "FINGER_2": 275044,
-    "BACK": 6745,
-    "MAIN_HAND": 10823,
+    "BACK": 4114,
+    "MAIN_HAND": 9639,
     "OFF_HAND": 7961,
     "RANGED": 274292,
     "TABARD": 5976,
@@ -374,10 +374,10 @@
     "FEET": 41,
     "WRIST": 42,
     "HANDS": 36,
-    "FINGER_1": 35,
+    "FINGER_1": 49,
     "FINGER_2": 45,
-    "BACK": 33,
-    "MAIN_HAND": 44,
+    "BACK": 42,
+    "MAIN_HAND": 50,
     "OFF_HAND": 49,
     "RANGED": 36,
     "TABARD": 1,
@@ -385,9 +385,9 @@
    },
    "profs": {
     "Leatherworking": 201,
-    "Skinning": 271,
+    "Skinning": 273,
     "Cooking": 60,
-    "First Aid": 241
+    "First Aid": 246
    },
    "achs": [
     728,
@@ -407,10 +407,10 @@
     "FEET": "Exzelsiorstiefel",
     "WRIST": "Gebrandmarkte Lederarmschienen",
     "HANDS": "Geschiente Handschützer",
-    "FINGER_1": "Eisenrückenauge",
+    "FINGER_1": "Masons Bruderschaftsring",
     "FINGER_2": "Blutsportring",
-    "BACK": "Flinkläufer-Cape",
-    "MAIN_HAND": "Bezwingerschwert",
+    "BACK": "Cape der dunklen Wogen",
+    "MAIN_HAND": "Die Hand von Antu'sul",
     "OFF_HAND": "Phantomklinge",
     "RANGED": "Hundemeisterbumerang",
     "TABARD": "Gildenwappenrock",
@@ -454,7 +454,10 @@
     275002,
     274942,
     275044,
-    7961
+    7961,
+    9533,
+    4114,
+    9639
    ]
   },
   "hammer-hanno": {
@@ -6864,6 +6867,40 @@
    "type": "prof",
    "name": "Enchanting",
    "skill": 77
+  },
+  {
+   "t": 1796685847000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 45,
+   "to": 46,
+   "max": false
+  },
+  {
+   "t": 1796685847000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 9533,
+   "name": "Masons Bruderschaftsring",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133345.jpg",
+   "slot": "Ring 1",
+   "ilvl": 49,
+   "prev": 35,
+   "prevName": "Eisenrückenauge"
+  },
+  {
+   "t": 1796685847000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 9639,
+   "name": "Die Hand von Antu'sul",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133486.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 50,
+   "prev": 44,
+   "prevName": "Bezwingerschwert"
   }
  ]
 }
