@@ -4562,6 +4562,19 @@
    "type": "prof",
    "name": "Enchanting",
    "skill": 77
+  },
+  {
+   "t": 1796682891000,
+   "type": "session",
+   "start": 1796681064000,
+   "gain": 2,
+   "players": [
+    "wladimir-klatschko",
+    "heili-kabel",
+    "zukk-sturmzüngler",
+    "pavel-plattenpapst",
+    "orkward-orkbert"
+   ]
   }
  ]
 }
