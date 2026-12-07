@@ -49,13 +49,13 @@
    ]
   },
   "orkward-orkbert": {
-   "level": 29,
-   "lastLogin": 1796668687000,
+   "level": 31,
+   "lastLogin": 1796681064000,
    "items": {
     "HEAD": 252504,
-    "SHOULDER": 5404,
+    "SHOULDER": 273047,
     "SHIRT": 127,
-    "CHEST": 6473,
+    "CHEST": 273038,
     "WAIST": 6468,
     "LEGS": 273647,
     "FEET": 10411,
@@ -70,9 +70,9 @@
    },
    "ilvls": {
     "HEAD": 25,
-    "SHOULDER": 23,
+    "SHOULDER": 33,
     "SHIRT": 1,
-    "CHEST": 23,
+    "CHEST": 34,
     "WAIST": 23,
     "LEGS": 26,
     "FEET": 22,
@@ -87,9 +87,9 @@
    },
    "names": {
     "HEAD": "Lederkapuze des Grubenkämpfers",
-    "SHOULDER": "Schlangen-Schultern",
+    "SHOULDER": "Instabile kristalline Schulterpolster",
     "SHIRT": "Fallenstellerhemd",
-    "CHEST": "Rüstung des Giftzahns",
+    "CHEST": "Gewand der gefallenen Teufelsborke",
     "WAIST": "Deviatschuppengürtel",
     "LEGS": "Worgpelzgamaschen",
     "FEET": "Fußpolster des Giftzahns",
@@ -143,11 +143,13 @@
     11969,
     6468,
     271719,
-    15285
+    15285,
+    273047,
+    273038
    ],
    "profs": {
     "Leatherworking": 130,
-    "Skinning": 200,
+    "Skinning": 219,
     "Cooking": 138,
     "Fishing": 1,
     "First Aid": 15
@@ -4268,6 +4270,40 @@
    "ilvl": 32,
    "prev": 28,
    "prevName": "Plünderbogen"
+  },
+  {
+   "t": 1796681064000,
+   "key": "orkward-orkbert",
+   "type": "level",
+   "from": 29,
+   "to": 31,
+   "max": false
+  },
+  {
+   "t": 1796681064000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 273047,
+   "name": "Instabile kristalline Schulterpolster",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135038.jpg",
+   "slot": "Schultern",
+   "ilvl": 33,
+   "prev": 23,
+   "prevName": "Schlangen-Schultern"
+  },
+  {
+   "t": 1796681064000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 273038,
+   "name": "Gewand der gefallenen Teufelsborke",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135013.jpg",
+   "slot": "Brust",
+   "ilvl": 34,
+   "prev": 23,
+   "prevName": "Rüstung des Giftzahns"
   }
  ]
 }
