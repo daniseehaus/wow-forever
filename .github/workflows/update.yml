@@ -24,7 +24,12 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
+      # Immer den neuesten Stand von main holen, nicht den Commit beim Anstoß. Ein Lauf wartet in der Warteschlange,
+      # bis der vorige fertig ist (Spiegeln der 3D-Modelle dauert rund 5 Minuten). Mit dem alten Commit rechnet er
+      # mit altem Verlauf und scheitert beim Push am Konflikt in den Daten (07.12.2026, 23:35).
       - uses: actions/checkout@v7
+        with:
+          ref: main
 
       - uses: actions/setup-node@v7
         with:
