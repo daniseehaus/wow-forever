@@ -142,7 +142,7 @@
    "classId": 7,
    "rank": 1,
    "level": 29,
-   "lastLogin": 1796075941000,
+   "lastLogin": 1796640071000,
    "items": {
     "HEAD": 7048,
     "SHOULDER": 15127,
@@ -189,7 +189,8 @@
     62012,
     62013,
     62031,
-    62006
+    62006,
+    61998
    ],
    "names": {
     "HEAD": "Azurblaue Seidenkapuze",
