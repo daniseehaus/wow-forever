@@ -217,13 +217,15 @@ async function mirrorFile(path) {
   const cacheFile = new URL(`.model-cache${path}`, root);
   const outFile = new URL(`site${path}`, root);
   if (!existsSync(cacheFile)) {
-    const res = await fetch(UPSTREAM + path, { headers: HEADERS }).catch(() => null);
-    if (!res?.ok) {
+    // Ohne Zeitlimit hält eine hängende Antwort den Viewer und damit den ganzen Lauf auf.
+    const res = await fetch(UPSTREAM + path, { headers: HEADERS, signal: AbortSignal.timeout(30000) }).catch(() => null);
+    const body = res?.ok ? await res.arrayBuffer().catch(() => null) : null;
+    if (!body) {
       failed++;
       return null;
     }
     await mkdir(dirname(fileURLToPath(cacheFile)), { recursive: true });
-    await writeFile(cacheFile, Buffer.from(await res.arrayBuffer()));
+    await writeFile(cacheFile, Buffer.from(body));
     fetched++;
   }
   files.add(path);

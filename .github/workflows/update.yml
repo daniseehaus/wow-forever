@@ -23,6 +23,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    # Ein normaler Lauf dauert 3 Minuten, mit neuer 3D-Spiegelung bis 10. Ohne Grenze hielte ein hängender Lauf
+    # die Warteschlange bis zu 6 Stunden auf, alle Anstöße vom Pi verfielen.
+    timeout-minutes: 20
     steps:
       # Immer den neuesten Stand von main holen, nicht den Commit beim Anstoß. Ein Lauf wartet in der Warteschlange,
       # bis der vorige fertig ist (Spiegeln der 3D-Modelle dauert rund 5 Minuten). Mit dem alten Commit rechnet er
@@ -76,6 +79,7 @@ jobs:
       - name: 3D-Modelle spiegeln
         if: steps.restore.outputs.restored != 'true'
         continue-on-error: true   # ohne 3D zeigt die Seite die 2D-Renders
+        timeout-minutes: 10
         run: |
           npx playwright install --with-deps chromium
           node scripts/mirror-models.mjs
@@ -89,9 +93,15 @@ jobs:
           git commit -m "Verlauf aktualisieren"
           # Kam während des Laufs ein anderer Commit auf main (z. B. ein Code-Push), lehnt GitHub den Push ab.
           # Dann den Verlauf auf den neuen Stand setzen und erneut pushen.
+          # Ein Konflikt in data/ heißt: Ein anderer Lauf hat schon neuere Daten geschrieben. Dann abbrechen,
+          # der nächste Lauf rechnet vom neuen Stand aus.
           for i in 1 2 3; do
             git push && exit 0
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              git rebase --abort
+              echo "::error::Konflikt mit neueren Daten auf main, der nächste Lauf holt den neuen Stand."
+              exit 1
+            fi
           done
           exit 1
 
@@ -113,6 +123,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}

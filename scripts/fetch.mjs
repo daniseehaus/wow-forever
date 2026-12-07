@@ -37,6 +37,12 @@ import { simulateClassic } from './preview.mjs';
 const root = new URL('../', import.meta.url);
 const outFile = new URL('site/data.json', root);
 
+// Jede Anfrage bricht nach 30 Sekunden ab. Ohne Grenze wartet Node bis zu 5 Minuten auf eine hängende Antwort,
+// und der Lauf hält die Warteschlange auf. Ein Abbruch gilt wie ein Netzwerkfehler (Wiederholung, sonst alter Stand).
+const FETCH_TIMEOUT = 30000;
+const nativeFetch = globalThis.fetch;
+globalThis.fetch = (url, opts = {}) => nativeFetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT), ...opts });
+
 loadDotEnv(new URL('.env', root));
 
 const configArg = process.argv.indexOf('--config');
@@ -693,7 +699,8 @@ async function resolveIcon(api, id) {
   return name ? `https://wow.zamimg.com/images/wow/icons/large/${name}.jpg` : blizzard;
 }
 
-async function getToken(id, secret) {
+// Ohne Token fällt der ganze Lauf aus. Darum bei Netzwerkfehlern und 5xx bis zu 4 Versuche (01.12.2026: HTTP 502).
+async function getToken(id, secret, attempt = 1) {
   const res = await fetch('https://oauth.battle.net/token', {
     method: 'POST',
     headers: {
@@ -701,7 +708,12 @@ async function getToken(id, secret) {
       'Content-Type': 'application/x-www-form-urlencoded',
     },
     body: 'grant_type=client_credentials',
-  });
+  }).catch((err) => ({ ok: false, status: err.name === 'TimeoutError' ? 'Zeitüberschreitung' : err.message }));
+  if (!res.ok && (typeof res.status !== 'number' || res.status === 429 || res.status >= 500) && attempt < 4) {
+    console.warn(`Token-Abruf: ${res.status}, neuer Versuch.`);
+    await new Promise((r) => setTimeout(r, 5000 * attempt));
+    return getToken(id, secret, attempt + 1);
+  }
   if (!res.ok) throw new Error(`Token-Abruf fehlgeschlagen: HTTP ${res.status}`);
   return (await res.json()).access_token;
 }
@@ -710,7 +722,11 @@ function createApi(token) {
   const host = `https://${config.region}.api.blizzard.com`;
   return async function api(path, namespace, attempt = 1) {
     const url = `${host}${path}?namespace=${namespace}&locale=${config.locale}`;
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    // Netzwerkfehler und Zeitüberschreitung zählen wie ein Serverfehler: neuer Versuch.
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } }).catch((err) => {
+      if (attempt >= 3) throw new Error(`${err.name === 'TimeoutError' ? 'Zeitüberschreitung' : err.message} bei ${path}`);
+      return { status: 599 };
+    });
     if ((res.status === 429 || res.status >= 500) && attempt < 3) {
       await new Promise((r) => setTimeout(r, 1000 * attempt));
       return api(path, namespace, attempt + 1);
