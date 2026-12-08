@@ -1410,7 +1410,7 @@ function recapCardHtml(s, list) {
   const ilvlTo = avg(ilvls.map((x) => x.ilvl[1]));
 
   // Die Kachel Quests zählt jede Quest einmal, auch wenn mehrere Spieler sie abgeschlossen haben. Die Zeilen je Spieler zählen ihre eigenen.
-  const questsOnce = [...new Map(s.quests.map((e) => [e.id, e])).values()];
+  const questsOnce = questsByTitle(s.quests);
   // Vier Kacheln in derselben Reihenfolge wie die Spalten der Spielerzeilen darunter: Items, Level, Quests, Itemlevel.
   const tiles = [
     [s.items.length, 'Neue Items', byQ.map(([k, n]) => `${k} ${n}`).join(' · ') || 'keine', 'items'],
@@ -1454,6 +1454,13 @@ function awardDetail(a) {
   return `<small class="aw-item">${link(it, `<span class="q-${q}">${esc(it.name)}</span>`)}</small>`;
 }
 
+// Eine Quest je Zone und Titel. Schritte einer Questreihe haben eigene IDs, aber denselben Titel (Elixier der Pein 517 und 524),
+// im Spiel wirken sie wie eine Quest. Ohne bekannten Titel zählt die ID.
+function questsByTitle(quests) {
+  const info = state.data.questInfo ?? {};
+  return [...new Map(quests.map((e) => [info[e.id]?.t ? `${info[e.id].z ?? ''}|${info[e.id].t}` : e.id, e])).values()];
+}
+
 // Häufigste Zone in einer Liste von Quests (Zone aus questInfo). Ohne bekannte Zone null.
 function topZone(quests) {
   return questZones(quests)[0]?.[0] ?? null;
@@ -1475,11 +1482,11 @@ function recapPlayersHtml(s) {
   const ilvlSpan = ([a, b]) => (a == null || b == null ? `${Math.round(b ?? a ?? 0) || '?'}` : span([Math.round(a), Math.round(b)]));
   // Die Quests zeigen im Tooltip die Aufteilung nach Zone.
   const questCell = (k) => {
-    const mine = s.quests.filter((e) => e.key === k);
+    const mine = questsByTitle(s.quests.filter((e) => e.key === k));
     if (!mine.length) return '<span class="mono">–</span>';
     const zones = questZones(mine);
     const tip = zones.length ? ` tabindex="0" data-tip-plain data-tip="${esc(['Quests', ...zones.map(([z, n]) => `${z} ${n}`)].join('\n'))}"` : '';
-    return `<span class="mono${tip ? ' rp-tip' : ''}"${tip}>${mine.length} Quests</span>`;
+    return `<span class="mono${tip ? ' rp-tip' : ''}"${tip}>${plural(mine.length, 'Quest', 'Quests')}</span>`;
   };
   return `<div class="recap-players">${rows.map(([k, x]) => `<div class="rp">
     <span class="rp-name" style="color:${classColor(charByKey(k))}">${esc(charName(k))}</span>
