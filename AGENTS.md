@@ -29,6 +29,8 @@ Entwurf, bitte bestätigen oder anpassen.
 
 GitHub Action `.github/workflows/update.yml` holt die Daten alle 5 Minuten und veröffentlicht auf GitHub Pages. Den Takt gibt der Pi vor (`wow-anstossen.timer` in `pi-homeserver`), der Zeitplan von GitHub ist nur die stündliche Reserve.
 
+Nach 3 roten Läufen in Folge legt der Job `melden` ein Issue „Datenabruf rot“ an, der nächste grüne Lauf schließt es. Jeder Lauf holt den neuesten Stand von `main`, nicht den Commit beim Anstoß.
+
 Abstimmung über die Wappenfarbe: Die Seite `site/vote/` geht mit GitHub Pages raus (`https://daniseehaus.github.io/wow-forever/vote/`). Die Stimmen speichert die API `vote-api/` auf dem Pi, Ordner `~/wow-forever`, Container `wow-vote`, Port 8088, Daten in `~/wow-vote-daten/stimmen.json`. Deploy mit `~/pi-homeserver/scripts/deploy.sh wow-forever`. Öffentlich über Tailscale Funnel (`ts-wow-vote` in `pi-homeserver`): `https://wow-vote.armadillo-adhara.ts.net`.
 
 ## Struktur
