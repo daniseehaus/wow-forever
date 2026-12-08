@@ -189,6 +189,12 @@
     "level": 31,
     "ilvl": 21,
     "epics": 0
+   },
+   {
+    "d": "2026-12-08",
+    "level": 31,
+    "ilvl": 21,
+    "epics": 0
    }
   ],
   "wladimir-klatschko": [
@@ -368,6 +374,12 @@
    },
    {
     "d": "2026-12-07",
+    "level": 31,
+    "ilvl": 22,
+    "epics": 0
+   },
+   {
+    "d": "2026-12-08",
     "level": 31,
     "ilvl": 22,
     "epics": 0
@@ -553,6 +565,12 @@
     "level": 31,
     "ilvl": 27,
     "epics": 0
+   },
+   {
+    "d": "2026-12-08",
+    "level": 31,
+    "ilvl": 27,
+    "epics": 0
    }
   ],
   "zukk-sturmzüngler": [
@@ -735,6 +753,12 @@
     "level": 31,
     "ilvl": 25,
     "epics": 0
+   },
+   {
+    "d": "2026-12-08",
+    "level": 31,
+    "ilvl": 25,
+    "epics": 0
    }
   ],
   "pavel-plattenpapst": [
@@ -914,6 +938,12 @@
    },
    {
     "d": "2026-12-07",
+    "level": 31,
+    "ilvl": 27,
+    "epics": 0
+   },
+   {
+    "d": "2026-12-08",
     "level": 31,
     "ilvl": 27,
     "epics": 0
