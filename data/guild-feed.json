@@ -1094,7 +1094,7 @@
    "classId": 3,
    "rank": 1,
    "level": 31,
-   "lastLogin": 1796742671000,
+   "lastLogin": 1796745993000,
    "items": {
     "HEAD": 252504,
     "SHOULDER": 273047,
@@ -1147,7 +1147,7 @@
     "AMMO": "Schneidenpfeil"
    },
    "profs": {
-    "Leatherworking": 130,
+    "Leatherworking": 140,
     "Skinning": 219,
     "Cooking": 138,
     "Fishing": 1,
