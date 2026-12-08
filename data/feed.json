@@ -274,11 +274,11 @@
   },
   "heili-kabel": {
    "level": 31,
-   "lastLogin": 1796682891000,
+   "lastLogin": 1796768255000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
-    "SHOULDER": 3324,
+    "SHOULDER": 7057,
     "CHEST": 273044,
     "WAIST": 6392,
     "LEGS": 6903,
@@ -295,7 +295,7 @@
    "ilvls": {
     "HEAD": 32,
     "NECK": 22,
-    "SHOULDER": 27,
+    "SHOULDER": 36,
     "CHEST": 32,
     "WAIST": 28,
     "LEGS": 28,
@@ -312,7 +312,7 @@
    "names": {
     "HEAD": "Seidenes Stirnband",
     "NECK": "Zaubererhalsband",
-    "SHOULDER": "Geisterhafter Mantel",
+    "SHOULDER": "Grüne Seidenschultern",
     "CHEST": "Roben des Violetten Zauberers",
     "WAIST": "Gürtel von Arugal",
     "LEGS": "Gazeträumer-Hose",
@@ -377,10 +377,11 @@
     271767,
     273044,
     273031,
-    279845
+    279845,
+    7057
    ],
    "profs": {
-    "Tailoring": 150,
+    "Tailoring": 157,
     "Enchanting": 77,
     "Cooking": 54,
     "Fishing": 1,
@@ -4575,6 +4576,19 @@
     "pavel-plattenpapst",
     "orkward-orkbert"
    ]
+  },
+  {
+   "t": 1796768255000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 7057,
+   "name": "Grüne Seidenschultern",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135049.jpg",
+   "slot": "Schultern",
+   "ilvl": 36,
+   "prev": 27,
+   "prevName": "Geisterhafter Mantel"
   }
  ]
 }

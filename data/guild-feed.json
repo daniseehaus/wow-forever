@@ -22,11 +22,11 @@
    "classId": 5,
    "rank": 0,
    "level": 31,
-   "lastLogin": 1796682891000,
+   "lastLogin": 1796768255000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
-    "SHOULDER": 3324,
+    "SHOULDER": 7057,
     "CHEST": 273044,
     "WAIST": 6392,
     "LEGS": 6903,
@@ -43,7 +43,7 @@
    "ilvls": {
     "HEAD": 32,
     "NECK": 22,
-    "SHOULDER": 27,
+    "SHOULDER": 36,
     "CHEST": 32,
     "WAIST": 28,
     "LEGS": 28,
@@ -58,7 +58,7 @@
     "RANGED": 29
    },
    "profs": {
-    "Tailoring": 150,
+    "Tailoring": 157,
     "Enchanting": 77,
     "Cooking": 54,
     "Fishing": 1,
@@ -92,7 +92,7 @@
    "names": {
     "HEAD": "Seidenes Stirnband",
     "NECK": "Zaubererhalsband",
-    "SHOULDER": "Geisterhafter Mantel",
+    "SHOULDER": "Grüne Seidenschultern",
     "CHEST": "Roben des Violetten Zauberers",
     "WAIST": "Gürtel von Arugal",
     "LEGS": "Gazeträumer-Hose",
@@ -135,7 +135,8 @@
     271767,
     273044,
     273031,
-    279845
+    279845,
+    7057
    ]
   },
   "zukk-sturmzüngler": {
@@ -468,7 +469,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796683049000,
+   "lastLogin": 1796768303000,
    "items": {
     "HEAD": 22223,
     "NECK": 19159,
