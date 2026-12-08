@@ -13,6 +13,7 @@ permissions:
   pages: write
   id-token: write
   actions: read   # deploy-pages ab v4 liest damit das Artefakt des Laufs
+  issues: write   # Job melden: Issue bei 3 roten Läufen in Folge
 
 concurrency:
   group: pages
@@ -147,3 +148,42 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           timeout: 120000
+
+  # Meldung: Nach 3 roten Läufen in Folge legt dieser Job ein Issue an, die GitHub-App meldet es aufs Handy.
+  # Einzelne rote Läufe (Konflikt, kurzer Ausfall bei Blizzard) holt der nächste Lauf auf, sie melden nichts.
+  # Der nächste grüne Lauf schließt das Issue. Abgebrochene Läufe (Warteschlange) zählen nicht.
+  # Anlass: Am 27.11.2026 stand die Seite 12 Stunden still (Programmfehler im Abruf), niemand hat es bemerkt.
+  melden:
+    needs: [build, deploy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Issue anlegen oder schließen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ROT: ${{ needs.build.result == 'failure' || needs.deploy.result == 'failure' }}
+          LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titel="Datenabruf rot: Die Seite wird nicht aktualisiert"
+          offen=$(gh issue list --state open --search "\"$titel\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$ROT" != "true" ]; then
+            if [ -n "$offen" ]; then
+              gh issue close "$offen" --comment "Wieder grün: $LAUF"
+            fi
+            exit 0
+          fi
+          # Die beiden letzten fertigen Läufe vor diesem, ohne abgebrochene.
+          vorher=$(gh run list --workflow update.yml --status completed -L 20 --json databaseId,conclusion \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }} and .conclusion != \"cancelled\")][:2] | map(.conclusion) | join(\" \")")
+          echo "Letzte Läufe vorher: $vorher"
+          [ "$vorher" = "failure failure" ] || exit 0
+          if [ -n "$offen" ]; then
+            echo "Issue #$offen ist schon offen."
+            exit 0
+          fi
+          gh issue create --title "$titel" --body "$(printf '%s\n\n%s\n%s' \
+            "Die Action ist 3-mal in Folge rot. Die Seite zeigt den alten Stand." \
+            "Letzter roter Lauf: $LAUF" \
+            "Der nächste grüne Lauf schließt dieses Issue.")"
