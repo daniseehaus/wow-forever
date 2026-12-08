@@ -342,7 +342,7 @@
    "classId": 4,
    "rank": 1,
    "level": 46,
-   "lastLogin": 1796685847000,
+   "lastLogin": 1796727768000,
    "items": {
     "HEAD": 275002,
     "NECK": 12029,
@@ -394,7 +394,8 @@
     62003,
     62024,
     782,
-    62004
+    62004,
+    750
    ],
    "names": {
     "HEAD": "Blick des Kriegswärters",
@@ -6931,6 +6932,15 @@
    "ilvl": 51,
    "prev": 52,
    "prevName": "Umhang der Gezeitenherrin"
+  },
+  {
+   "t": 1796725858000,
+   "key": "bernhard-backstab",
+   "type": "achievement",
+   "id": 750,
+   "name": "Erforscht das Brachland",
+   "desc": "Erforscht das Brachland und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236717.jpg"
   }
  ]
 }
