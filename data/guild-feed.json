@@ -641,8 +641,8 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 50,
-   "lastLogin": 1796737407000,
+   "level": 51,
+   "lastLogin": 1796750545000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -652,7 +652,7 @@
     "WAIST": 276742,
     "LEGS": 287013,
     "FEET": 275003,
-    "WRIST": 10239,
+    "WRIST": 281301,
     "HANDS": 276733,
     "FINGER_1": 11118,
     "FINGER_2": 11987,
@@ -671,7 +671,7 @@
     "WAIST": 53,
     "LEGS": 46,
     "FEET": 45,
-    "WRIST": 51,
+    "WRIST": 49,
     "HANDS": 52,
     "FINGER_1": 47,
     "FINGER_2": 43,
@@ -682,7 +682,7 @@
     "OFF_HAND": 55
    },
    "profs": {
-    "Mining": 217,
+    "Mining": 220,
     "Blacksmithing": 188,
     "Cooking": 1,
     "First Aid": 40
@@ -710,7 +710,7 @@
     "WAIST": "Gurt der entrissenen Antworten",
     "LEGS": "Kriegsplattenbeinplatten von Krol'Dok",
     "FEET": "Treter des Worgbinders",
-    "WRIST": "Schwere Lamellenunterarmschienen des Champions",
+    "WRIST": "Opferfesseln",
     "HANDS": "Handschutz der Kontrolle",
     "FINGER_1": "Archaedischer Stein des Kanalisierers",
     "FINGER_2": "Iridiumreif der Bestie",
@@ -777,7 +777,8 @@
     10239,
     276744,
     270225,
-    19121
+    19121,
+    281301
    ]
   },
   "wladimir-klatschko": {
@@ -6941,6 +6942,14 @@
    "name": "Erforscht das Brachland",
    "desc": "Erforscht das Brachland und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236717.jpg"
+  },
+  {
+   "t": 1796750545000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 50,
+   "to": 51,
+   "max": false
   }
  ]
 }
