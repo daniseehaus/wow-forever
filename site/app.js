@@ -1409,11 +1409,13 @@ function recapCardHtml(s, list) {
   const ilvlGain = avg(ilvls.map((x) => x.ilvl[1] - (x.ilvl[0] ?? x.ilvl[1])));
   const ilvlTo = avg(ilvls.map((x) => x.ilvl[1]));
 
+  // Die Kachel Quests zählt jede Quest einmal, auch wenn mehrere Spieler sie abgeschlossen haben. Die Zeilen je Spieler zählen ihre eigenen.
+  const questsOnce = [...new Map(s.quests.map((e) => [e.id, e])).values()];
   // Vier Kacheln in derselben Reihenfolge wie die Spalten der Spielerzeilen darunter: Items, Level, Quests, Itemlevel.
   const tiles = [
     [s.items.length, 'Neue Items', byQ.map(([k, n]) => `${k} ${n}`).join(' · ') || 'keine', 'items'],
     [fmtGain(s.gain), 'Level', lvlTo ? `Ø ${Math.round(lvlTo)} · Weg bis 60: ${Math.round(progress(lvlTo))} %` : ''],
-    [s.quests.length, 'Quests', topZone(s.quests) ? `meist ${topZone(s.quests)}` : ''],
+    [questsOnce.length, 'Quests', topZone(questsOnce) ? `meist ${topZone(questsOnce)}` : ''],
     [ilvlGain != null ? fmtGain(ilvlGain) : '?', 'Itemlevel', ilvlTo != null ? `jetzt Ø ${Math.round(ilvlTo)}` : ''],
   ];
 
