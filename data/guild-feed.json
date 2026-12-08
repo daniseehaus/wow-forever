@@ -641,7 +641,7 @@
    "classId": 2,
    "rank": 1,
    "level": 50,
-   "lastLogin": 1796670670000,
+   "lastLogin": 1796722619000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -651,13 +651,13 @@
     "WAIST": 276742,
     "LEGS": 287013,
     "FEET": 275003,
-    "WRIST": 18712,
+    "WRIST": 10239,
     "HANDS": 276733,
     "FINGER_1": 11118,
     "FINGER_2": 11987,
-    "TRINKET_1": 273840,
-    "TRINKET_2": 11122,
-    "BACK": 276737,
+    "TRINKET_1": 276744,
+    "TRINKET_2": 270225,
+    "BACK": 19121,
     "MAIN_HAND": 274658,
     "OFF_HAND": 279831
    },
@@ -670,18 +670,18 @@
     "WAIST": 53,
     "LEGS": 46,
     "FEET": 45,
-    "WRIST": 50,
+    "WRIST": 51,
     "HANDS": 52,
     "FINGER_1": 47,
     "FINGER_2": 43,
-    "TRINKET_1": 29,
-    "TRINKET_2": 50,
-    "BACK": 52,
+    "TRINKET_1": 55,
+    "TRINKET_2": 51,
+    "BACK": 51,
     "MAIN_HAND": 47,
     "OFF_HAND": 55
    },
    "profs": {
-    "Mining": 214,
+    "Mining": 216,
     "Blacksmithing": 188,
     "Cooking": 1,
     "First Aid": 40
@@ -709,13 +709,13 @@
     "WAIST": "Gurt der entrissenen Antworten",
     "LEGS": "Kriegsplattenbeinplatten von Krol'Dok",
     "FEET": "Treter des Worgbinders",
-    "WRIST": "Arenaunterarmschienen",
+    "WRIST": "Schwere Lamellenunterarmschienen des Champions",
     "HANDS": "Handschutz der Kontrolle",
     "FINGER_1": "Archaedischer Stein des Kanalisierers",
     "FINGER_2": "Iridiumreif der Bestie",
-    "TRINKET_1": "Verfluchtes Murlocauge",
-    "TRINKET_2": "Karotte am Stiel",
-    "BACK": "Umhang der Gezeitenherrin",
+    "TRINKET_1": "Zarlas Knabberbeutel",
+    "TRINKET_2": "Juwel des Wachbefehlshabers",
+    "BACK": "Umhang des tiefen Waldlands",
     "MAIN_HAND": "Dünenhacker",
     "OFF_HAND": "Schicksalsgebundener Rundschild"
    },
@@ -772,7 +772,11 @@
     18712,
     276733,
     276737,
-    279831
+    279831,
+    10239,
+    276744,
+    270225,
+    19121
    ]
   },
   "wladimir-klatschko": {
@@ -6901,6 +6905,32 @@
    "ilvl": 50,
    "prev": 44,
    "prevName": "Bezwingerschwert"
+  },
+  {
+   "t": 1796722619000,
+   "key": "lokk-eidlöter",
+   "type": "item",
+   "id": 276744,
+   "name": "Zarlas Knabberbeutel",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133627.jpg",
+   "slot": "Schmuckstück 1",
+   "ilvl": 55,
+   "prev": 29,
+   "prevName": "Verfluchtes Murlocauge"
+  },
+  {
+   "t": 1796722619000,
+   "key": "lokk-eidlöter",
+   "type": "item",
+   "id": 19121,
+   "name": "Umhang des tiefen Waldlands",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133769.jpg",
+   "slot": "Rücken",
+   "ilvl": 51,
+   "prev": 52,
+   "prevName": "Umhang der Gezeitenherrin"
   }
  ]
 }
