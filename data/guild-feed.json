@@ -642,8 +642,8 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 51,
-   "lastLogin": 1796803112000,
+   "level": 52,
+   "lastLogin": 1796810286000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -683,7 +683,7 @@
     "OFF_HAND": 55
    },
    "profs": {
-    "Mining": 222,
+    "Mining": 223,
     "Blacksmithing": 188,
     "Cooking": 1,
     "First Aid": 40
@@ -6950,6 +6950,14 @@
    "type": "level",
    "from": 50,
    "to": 51,
+   "max": false
+  },
+  {
+   "t": 1796810286000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 51,
+   "to": 52,
    "max": false
   }
  ]
