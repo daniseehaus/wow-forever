@@ -22,7 +22,8 @@ window.Model3D = (() => {
 
   function load(env) {
     if (ready) return ready;
-    const base = `modelviewer/${env}/`;
+    // Seiten in Unterordnern (vote/) setzen window.MODEL3D_ROOT = '../'.
+    const base = `${window.MODEL3D_ROOT || ''}modelviewer/${env}/`;
     window.CONTENT_PATH = base;
     stubs();
     // Die letzte fertig geladene Modelldatei zeigt, ob der aktuelle Viewer noch Dateien nachlädt.

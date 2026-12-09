@@ -85,6 +85,12 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/mirror-models.mjs
 
+      - name: Wappen der Abstimmung in den 3D-Spiegel kopieren
+        run: |
+          # Eigene Wappenröcke für site/vote/ (Anzeige-IDs 995xxxx, Texturen 980xxxxxx), nicht von Wowhead
+          mkdir -p site/modelviewer/live
+          cp -r vote-wappen/. site/modelviewer/live/
+
       - name: Verlauf committen
         run: |
           git config user.name "github-actions[bot]"

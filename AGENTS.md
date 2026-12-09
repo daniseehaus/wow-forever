@@ -17,7 +17,7 @@ Node.js-Skripte, GitHub Action, GitHub Pages, Battle.net API.
 | Talente bauen | `npm run build-talents` (Forever-Bäume aus der Battle.net API, braucht `.env`) |
 | Icons bauen | `npm run build-icons` |
 | Testen | Seite: keine automatischen Tests, Prüfung von Hand: siehe `## Prüfung`. Abstimmungs-API: `python3 -m unittest discover vote-api` |
-| Abstimmung lokal | `env DATEN=/tmp/wow-vote NAMEN=Heili,Zukk ERGEBNIS_OFFEN=1 ERGEBNIS_DETAILS=1 python3 vote-api/server.py`, dazu `python3 -m http.server -d site 8080`, Seite `http://localhost:8080/vote/?api=http://localhost:8088&ergebnis` |
+| Abstimmung lokal | `env DATEN=/tmp/wow-vote NAMEN=Heili,Zukk ERGEBNIS_OFFEN=1 ERGEBNIS_DETAILS=1 python3 vote-api/server.py`, Seite `site/vote/?api=http://localhost:8088`. Die Seite braucht den 3D-Spiegel unter `site/modelviewer/live/` samt `vote-wappen/` (lokal nur nach `node scripts/mirror-models.mjs`) |
 
 ## Prüfung
 
@@ -31,7 +31,7 @@ GitHub Action `.github/workflows/update.yml` holt die Daten alle 5 Minuten und v
 
 Nach 3 roten Läufen in Folge legt der Job `melden` ein Issue „Datenabruf rot“ an, der nächste grüne Lauf schließt es. Jeder Lauf holt den neuesten Stand von `main`, nicht den Commit beim Anstoß.
 
-Abstimmung über die Wappenfarbe: Die Seite `site/vote/` geht mit GitHub Pages raus (`https://daniseehaus.github.io/wow-forever/vote/`). Die Stimmen speichert die API `vote-api/` auf dem Pi, Ordner `~/wow-forever`, Container `wow-vote`, Port 8088, Daten in `~/wow-vote-daten/stimmen.json`. Deploy mit `~/pi-homeserver/scripts/deploy.sh wow-forever`. Öffentlich über Tailscale Funnel (`ts-wow-vote` in `pi-homeserver`): `https://wow-vote.armadillo-adhara.ts.net`.
+Abstimmung über den Wappenrock: Die Seite `site/vote/` geht mit GitHub Pages raus (`https://daniseehaus.github.io/wow-forever/vote/`). Die eigenen Wappenröcke für den 3D-Viewer liegen in `vote-wappen/`, die Action kopiert sie nach `site/modelviewer/live/`. Die Stimmen speichert die API `vote-api/` auf dem Pi, Ordner `~/wow-forever`, Container `wow-vote`, Port 8088, Daten in `~/wow-vote-daten/wappen.json` (die Farbabstimmung davor in `stimmen.json`). Deploy mit `~/pi-homeserver/scripts/deploy.sh wow-forever`. Öffentlich über Tailscale Funnel (`ts-wow-vote` in `pi-homeserver`): `https://wow-vote.armadillo-adhara.ts.net`.
 
 ## Struktur
 
@@ -45,6 +45,7 @@ Noch keine.
 
 Datum und Entscheidung, je eine Zeile. Neueste oben.
 
+- 2026-12-09: Zweite Runde der Wappen-Abstimmung unter `/vote/`: 15 feste Wappenröcke, je 5 für die drei besten Grundfarben (Deep ocean, Crimson, Charcoal). Fackel und Rand haben dieselbe Farbe, Randmuster nur Naht (Stitched) oder Runen (Runic). Jede Person wählt ihren Charakter, sieht jedes Design am eigenen 3D-Modell, wertet 1 bis 5 und kann je Design einen Kommentar schreiben (höchstens 280 Zeichen). Die Farbseite ist entfernt, ihre Stimmen bleiben unberührt in `stimmen.json`, die neue Runde nutzt `wappen.json`. Kommentare nennt das Ergebnis nur mit `ERGEBNIS_DETAILS=1`, ohne Namen.
 - 2026-12-09: Das Ergebnis der Abstimmung bleibt bis zum Ende geheim. Die Seite zeigt den Knopf „Ergebnis“ nur mit `?ergebnis`, die API gibt das Ergebnis erst mit `ERGEBNIS_OFFEN: "1"` in `docker-compose.yml` frei. Zum Ansehen: `stimmen.json` vom Pi kopieren und lokal mit `ERGEBNIS_OFFEN=1` starten. `ERGEBNIS_DETAILS=1` zeigt dazu die Wertung jeder Person als Spalte P1, P2, … ohne Namen, sortiert nach Inhalt.
 - 2026-12-08: Die Kachel „Quests“ der Session zählt jede Quest einmal, auch wenn mehrere Spieler sie abgeschlossen haben. Kachel und Zeilen je Spieler zählen nach Zone und Titel: Schritte einer Questreihe (Elixier der Pein 517 und 524) zählen als eine Quest. Session vom 7.12.: Kachel 16 statt 88, Wladimir 14 statt 20.
 - 2026-12-07: Wappen der Gilde: Symbol ist die Fackel (Burning torch, Abstimmung der Gilde). Die Farbe wählt die Gilde unter `/vote/`: eine Wertung 1 bis 5 je Grundfarbe (51 Farben), Weiß und Schwarz als Symbolfarbe nur zur Ansicht. Abstimmen geht ohne Konto mit einem von sieben Namen (Bernhard, Dennis, Heili, Orkward, Pavel, Wladimir, Zukk, `NAMEN` in `docker-compose.yml`); die erste Stimme bindet den Namen an den Browser. Die Abstimmung ist anonym: Der Server speichert nur einen Hash des Namens, das Ergebnis nennt nur die Zahl der Stimmen. Die Stimmen liegen auf dem Pi, öffentlich nur diese API (Tailscale Funnel), weil GitHub Pages nichts speichern kann und claude.ai-Seiten von außen nur lesbar sind.
