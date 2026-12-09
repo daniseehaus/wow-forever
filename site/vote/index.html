@@ -66,7 +66,12 @@ main{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 64px}
 .pp b[data-v="5"]{background:var(--glow2);color:#1b0f04}
 .pph{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px;padding-right:calc(12px + var(--avw,64px));font-size:12px;color:var(--mute)}
 .pph span{width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-@media(max-width:760px){.pp,.pph{display:none}.row.pp-on{grid-template-columns:40px 92px minmax(0,1fr) auto}}
+.pp b small{display:none}
+@media(max-width:760px){.pph{display:none}.row.pp-on{grid-template-columns:40px 92px minmax(0,1fr) auto}
+  .row.pp-on .pp{grid-column:1/-1;grid-row:2;gap:6px}
+  .row.pp-on .pp b{flex:1;width:auto;height:auto;padding:4px 0 6px;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+  .row.pp-on .pp b small{display:block;font-size:11px;font-weight:500;opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:600px){.row.pp-on{grid-template-columns:28px 70px minmax(0,1fr) auto}}
 @media(max-width:600px){.row{grid-template-columns:28px 70px minmax(0,1fr) auto;gap:8px}.row img{width:33px}.row .av{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
@@ -168,7 +173,7 @@ function renderRes(){
   /* Wertungen je Person, nur wenn die API sie liefert (ERGEBNIS_DETAILS=1). Ohne Namen P1, P2, …,
      eine lokale Auswertung kann {name, f} liefern. */
   const E=Array.isArray(res.einzeln)?res.einzeln.map((e,i)=>typeof e==="string"?{name:`P${i+1}`,f:e}:{name:String(e.name||`P${i+1}`),f:String(e.f||"")}):null;
-  const pp=r=>E?`<div class="pp">${E.map(e=>`<b data-v="${e.f[r]}" title="${esc(e.name)}: ${e.f[r]==="0"?"keine Wertung":e.f[r]}">${e.f[r]==="0"?"·":e.f[r]}</b>`).join("")}</div>`:"";
+  const pp=r=>E?`<div class="pp">${E.map(e=>`<b data-v="${e.f[r]}" title="${esc(e.name)}: ${e.f[r]==="0"?"keine Wertung":e.f[r]}"><small>${esc(e.name)}</small>${e.f[r]==="0"?"·":e.f[r]}</b>`).join("")}</div>`:"";
   $("rank").innerHTML=S.length?(E?`<div class="pph">${E.map(e=>`<span title="${esc(e.name)}">${esc(e.name)}</span>`).join("")}</div>`:"")+S.map((s,k)=>`<div class="row${E?" pp-on":""}"><div class="n">${k+1}</div><div class="im"><img src="${img(s.r,"w")}" alt="" loading="lazy"><img src="${img(s.r,"s")}" alt="" loading="lazy"></div><div><div class="nm">${s.r+1} ${F[s.r]}</div><div class="sub">${s.c}×</div><div class="hb"><i style="width:${(s.avg/5*100).toFixed(1)}%"></i></div></div>${pp(s.r)}<div class="av">${s.avg.toFixed(2).replace(".",",")}</div></div>`).join("")
     :`<div class="empty">Noch keine Stimmen</div>`;
 }
