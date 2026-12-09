@@ -469,9 +469,9 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796768303000,
+   "lastLogin": 1796853042000,
    "items": {
-    "HEAD": 22223,
+    "HEAD": 16731,
     "NECK": 19159,
     "SHOULDER": 280075,
     "SHIRT": 6125,
@@ -483,7 +483,7 @@
     "HANDS": 226990,
     "FINGER_1": 260216,
     "FINGER_2": 276396,
-    "TRINKET_1": 19812,
+    "TRINKET_1": 19120,
     "TRINKET_2": 13966,
     "BACK": 18689,
     "MAIN_HAND": 281586,
@@ -491,7 +491,7 @@
     "RANGED": 272435
    },
    "ilvls": {
-    "HEAD": 55,
+    "HEAD": 62,
     "NECK": 51,
     "SHOULDER": 62,
     "SHIRT": 1,
@@ -503,7 +503,7 @@
     "HANDS": 55,
     "FINGER_1": 62,
     "FINGER_2": 59,
-    "TRINKET_1": 61,
+    "TRINKET_1": 51,
     "TRINKET_2": 63,
     "BACK": 62,
     "MAIN_HAND": 60,
@@ -543,7 +543,7 @@
     62016
    ],
    "names": {
-    "HEAD": "Kopfschutz des Großknechts",
+    "HEAD": "Helm der Ehre",
     "NECK": "Gewobene Efeuhalskette",
     "SHOULDER": "Schulterplatten des freudlosen Auges",
     "SHIRT": "Muskelprotzharnisch",
@@ -555,7 +555,7 @@
     "HANDS": "Handschützer der Seelenschmiede",
     "FINGER_1": "Ouroborosring",
     "FINGER_2": "Ezras Echtheitssiegel",
-    "TRINKET_1": "Rune der Dämmerung",
+    "TRINKET_1": "Rune des Wachbefehlshabers",
     "TRINKET_2": "Mal der Tyrannei",
     "BACK": "Illusionsumhang",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
@@ -633,7 +633,8 @@
     226990,
     276396,
     12935,
-    19812
+    19812,
+    16731
    ]
   },
   "lokk-eidlöter": {
@@ -893,7 +894,7 @@
    "classId": 9,
    "rank": 1,
    "level": 51,
-   "lastLogin": 1796839943000,
+   "lastLogin": 1796852907000,
    "items": {
     "HEAD": 10041,
     "NECK": 7722,
@@ -908,10 +909,10 @@
     "FINGER_1": 275043,
     "FINGER_2": 270081,
     "TRINKET_1": 17774,
-    "TRINKET_2": 11122,
-    "BACK": 274149,
+    "TRINKET_2": 270225,
+    "BACK": 19121,
     "MAIN_HAND": 17719,
-    "OFF_HAND": 7610,
+    "OFF_HAND": 19115,
     "RANGED": 270084
    },
    "ilvls": {
@@ -928,15 +929,15 @@
     "FINGER_1": 45,
     "FINGER_2": 44,
     "TRINKET_1": 48,
-    "TRINKET_2": 50,
-    "BACK": 30,
+    "TRINKET_2": 51,
+    "BACK": 51,
     "MAIN_HAND": 53,
-    "OFF_HAND": 41,
+    "OFF_HAND": 51,
     "RANGED": 43
    },
    "profs": {
     "Tailoring": 226,
-    "Herbalism": 266,
+    "Herbalism": 283,
     "Cooking": 291,
     "Fishing": 213,
     "First Aid": 136
@@ -969,10 +970,10 @@
     "FINGER_1": "Blutmeisterring",
     "FINGER_2": "Geläuterter Ring",
     "TRINKET_1": "Mal der Auserwählten",
-    "TRINKET_2": "Karotte am Stiel",
-    "BACK": "Dornenwirkertuch",
+    "TRINKET_2": "Juwel des Wachbefehlshabers",
+    "BACK": "Umhang des tiefen Waldlands",
     "MAIN_HAND": "Fokusschwert des Erfinders",
-    "OFF_HAND": "Aurorasphäre",
+    "OFF_HAND": "Fläschchen mit Waldmojo",
     "RANGED": "Zauberstab des Meisterjägers"
    },
    "seen": [
@@ -1027,7 +1028,10 @@
     11469,
     17774,
     17719,
-    10041
+    10041,
+    270225,
+    19121,
+    19115
    ]
   },
   "pawris-hilton": {
@@ -6990,6 +6994,32 @@
    "type": "prof",
    "name": "Mining",
    "skill": 225
+  },
+  {
+   "t": 1796852907000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 19121,
+   "name": "Umhang des tiefen Waldlands",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133769.jpg",
+   "slot": "Rücken",
+   "ilvl": 51,
+   "prev": 30,
+   "prevName": "Dornenwirkertuch"
+  },
+  {
+   "t": 1796853042000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 16731,
+   "name": "Helm der Ehre",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133070.jpg",
+   "slot": "Kopf",
+   "ilvl": 62,
+   "prev": 55,
+   "prevName": "Kopfschutz des Großknechts"
   }
  ]
 }
