@@ -342,8 +342,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 46,
-   "lastLogin": 1796735360000,
+   "level": 47,
+   "lastLogin": 1796816609000,
    "items": {
     "HEAD": 275002,
     "NECK": 12029,
@@ -388,7 +388,7 @@
     "Leatherworking": 201,
     "Skinning": 273,
     "Cooking": 60,
-    "First Aid": 246
+    "First Aid": 273
    },
    "achs": [
     728,
@@ -6958,6 +6958,14 @@
    "type": "level",
    "from": 51,
    "to": 52,
+   "max": false
+  },
+  {
+   "t": 1796816609000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 46,
+   "to": 47,
    "max": false
   }
  ]
