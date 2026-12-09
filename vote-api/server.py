@@ -1,4 +1,5 @@
-"""Abstimmung über die Wappenfarbe der Gilde Geilbleiber.
+"""Abstimmung über den Wappenrock der Gilde Geilbleiber: feste Designs (DESIGNS, Standard 15), je eine Wertung 1 bis 5
+und ein freiwilliger Kommentar.
 
 Kleine API ohne Abhängigkeiten. Die Seite liegt auf GitHub Pages (site/vote/), die Stimmen hier auf dem Pi.
 Öffentlich erreichbar über Tailscale Funnel: https://wow-vote.armadillo-adhara.ts.net
@@ -7,14 +8,16 @@ Jede Person stimmt unter ihrem Charakternamen ab (nur Namen aus NAMEN). Die erst
 das nur der Browser der Person kennt. Ändern darf die Stimme nur, wer das Token hat.
 Anonym: Gespeichert wird nur ein Hash des Namens, das Ergebnis nennt nur die Zahl der Abstimmenden.
 Das Ergebnis ist gesperrt, bis ERGEBNIS_OFFEN=1 gesetzt ist. Bis dahin sieht es niemand über die API.
-Mit ERGEBNIS_DETAILS=1 nennt das Ergebnis zusätzlich die Wertungen jeder Person, ohne Namen und sortiert nach Inhalt
-(nicht nach Zeit), damit die Reihenfolge niemanden verrät. Gedacht für die lokale Auswertung.
+Mit ERGEBNIS_DETAILS=1 nennt das Ergebnis zusätzlich die Wertungen jeder Person und die Kommentare je Design, ohne Namen
+und sortiert nach Inhalt (nicht nach Zeit), damit die Reihenfolge niemanden verrät. Gedacht für die lokale Auswertung.
+Die Stimmen liegen in DATEN/STIMMEN (Standard wappen.json). Die Farbabstimmung davor liegt unberührt in stimmen.json.
 
 Endpunkte:
   GET  /                    Lebenszeichen für deploy.sh
-  GET  /api/ergebnis        Summe und Anzahl je Farbe, Zahl der Abstimmenden (403, solange gesperrt)
-  GET  /api/stimme?name=&token=   eigene Stimme (nur mit passendem Token)
-  POST /api/stimme          {"name", "token", "f"}: f sind 51 Ziffern 0 bis 5, 0 = keine Wertung
+  GET  /api/ergebnis        Summe und Anzahl je Design, Zahl der Abstimmenden (403, solange gesperrt)
+  GET  /api/stimme?name=&token=   eigene Stimme mit Kommentaren (nur mit passendem Token)
+  POST /api/stimme          {"name", "token", "f", "k"}: f sind DESIGNS Ziffern 0 bis 5, 0 = keine Wertung;
+                            k ist eine Liste mit DESIGNS Kommentaren (je höchstens 280 Zeichen). Fehlt k, bleiben die alten.
 """
 
 import hashlib
@@ -28,16 +31,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 PORT = int(os.environ.get("PORT", "8088"))
-DATEI = os.path.join(os.environ.get("DATEN", "/daten"), "stimmen.json")
+DATEI = os.path.join(os.environ.get("DATEN", "/daten"), os.environ.get("STIMMEN", "wappen.json"))
 URSPRUENGE = {u.strip() for u in os.environ.get("URSPRUENGE", "https://daniseehaus.github.io").split(",") if u.strip()}
 NAMEN = {n.strip().lower() for n in os.environ.get("NAMEN", "").split(",") if n.strip()}  # leer: alle Namen erlaubt
-FARBEN = 51
+ANZAHL = int(os.environ.get("DESIGNS", "15"))
+MAX_KOMMENTAR = 280
 MAX_PERSONEN = 300
-MAX_BODY = 4096
+MAX_BODY = 64 * 1024
 POSTS_JE_MINUTE = 40
 
 NAME_RE = re.compile(r"^[^\W\d_](?:[^\W\d_]|[ '\-]){1,31}$")
-WERTE_RE = re.compile(r"^[0-5]{%d}$" % FARBEN)
+WERTE_RE = re.compile(r"^[0-5]{%d}$" % ANZAHL)
 
 sperre = threading.Lock()
 anfragen: dict[str, list[float]] = {}
@@ -75,15 +79,19 @@ def schluessel(name: str) -> str:
 
 
 def ergebnis(daten: dict) -> dict:
-    summe, anzahl = [0] * FARBEN, [0] * FARBEN
+    summe, anzahl = [0] * ANZAHL, [0] * ANZAHL
     personen = 0
     einzeln = []
+    kommentare = [[] for _ in range(ANZAHL)]
     for eintrag in daten.values():
         werte = eintrag.get("f", "")
         if not WERTE_RE.match(werte) or werte.strip("0") == "":
             continue
         personen += 1
         einzeln.append(werte)
+        for i, k in enumerate(eintrag.get("k") or []):
+            if i < ANZAHL and k:
+                kommentare[i].append(k)
         for i, z in enumerate(werte):
             if z != "0":
                 summe[i] += int(z)
@@ -91,6 +99,7 @@ def ergebnis(daten: dict) -> dict:
     aus = {"personen": personen, "summe": summe, "anzahl": anzahl}
     if details_an():
         aus["einzeln"] = sorted(einzeln, reverse=True)
+        aus["kommentare"] = [sorted(k) for k in kommentare]
     return aus
 
 
@@ -150,7 +159,7 @@ class Handler(BaseHTTPRequestHandler):
                 eintrag = laden().get(schluessel(name))
             if not eintrag or not token or eintrag["token"] != hash_token(token):
                 return self.antwort(404, {"fehler": "unbekannt"})
-            return self.antwort(200, {"f": eintrag["f"]})
+            return self.antwort(200, {"f": eintrag["f"], "k": eintrag.get("k") or [""] * ANZAHL})
         self.antwort(404, {"fehler": "unbekannt"})
 
     def do_POST(self):
@@ -167,6 +176,11 @@ class Handler(BaseHTTPRequestHandler):
             name = str(body.get("name", "")).strip()
             token = str(body.get("token") or "")
             werte = str(body.get("f", ""))
+            kommentare = body.get("k")
+            if kommentare is not None:
+                if not isinstance(kommentare, list) or len(kommentare) != ANZAHL:
+                    raise ValueError
+                kommentare = [str(k or "").strip()[:MAX_KOMMENTAR] for k in kommentare]
         except (ValueError, AttributeError):
             return self.antwort(400, {"fehler": "ungültig"})
         if not NAME_RE.match(name) or not WERTE_RE.match(werte) or len(token) > 100:
@@ -186,6 +200,8 @@ class Handler(BaseHTTPRequestHandler):
             elif not token or eintrag["token"] != hash_token(token):
                 return self.antwort(403, {"fehler": "Name vergeben"})
             eintrag["f"] = werte
+            if kommentare is not None:
+                eintrag["k"] = kommentare
             eintrag["t"] = int(time.time())
             daten[key] = eintrag
             speichern(daten)

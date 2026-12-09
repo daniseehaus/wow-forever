@@ -1,4 +1,4 @@
-# Nur für den Pi: Abstimmungs-API (vote-api/) für die Wappenfarbe. Die Seite selbst liegt auf GitHub Pages (site/vote/).
+# Nur für den Pi: Abstimmungs-API (vote-api/) für den Wappenrock. Die Seite selbst liegt auf GitHub Pages (site/vote/).
 # Auf dem Pi: ~/pi-homeserver/scripts/deploy.sh wow-forever
 # Öffentlich über Tailscale Funnel (Container ts-wow-vote in pi-homeserver): https://wow-vote.armadillo-adhara.ts.net
 services:
@@ -12,6 +12,10 @@ services:
       PORT: "8088"
       DATEN: /daten
       URSPRUENGE: https://daniseehaus.github.io
+      # Abstimmung über 15 feste Designs (wie DESIGNS in site/vote/index.html), Stimmen und Kommentare in wappen.json.
+      # Die Farbabstimmung davor liegt unberührt in stimmen.json.
+      DESIGNS: "15"
+      STIMMEN: wappen.json
       # Nur diese Namen dürfen abstimmen (wie die Auswahl in site/vote/index.html).
       NAMEN: Pavel,Zukk,Orkward,Wladimir,Heili,Bernhard,Dennis
       # Ergebnis für alle freigeben: "1". Bis dahin antwortet /api/ergebnis mit 403.
