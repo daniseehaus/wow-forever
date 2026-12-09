@@ -110,6 +110,19 @@ class Api(unittest.TestCase):
         finally:
             os.environ["ERGEBNIS_OFFEN"] = "1"
 
+    def test_details_nur_mit_schalter(self):
+        self.stimme("Zukk", "1" * 51)
+        self.stimme("Pavel", "5" * 51)
+        _, e, _ = anfrage(self.port, "/api/ergebnis")
+        self.assertNotIn("einzeln", e)
+        os.environ["ERGEBNIS_DETAILS"] = "1"
+        try:
+            _, e, _ = anfrage(self.port, "/api/ergebnis")
+            self.assertEqual(e["einzeln"], ["5" * 51, "1" * 51])
+            self.assertNotIn("zukk", json.dumps(e).lower())
+        finally:
+            os.environ["ERGEBNIS_DETAILS"] = "0"
+
 
 if __name__ == "__main__":
     unittest.main()

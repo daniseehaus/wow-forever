@@ -7,6 +7,8 @@ Jede Person stimmt unter ihrem Charakternamen ab (nur Namen aus NAMEN). Die erst
 das nur der Browser der Person kennt. Ändern darf die Stimme nur, wer das Token hat.
 Anonym: Gespeichert wird nur ein Hash des Namens, das Ergebnis nennt nur die Zahl der Abstimmenden.
 Das Ergebnis ist gesperrt, bis ERGEBNIS_OFFEN=1 gesetzt ist. Bis dahin sieht es niemand über die API.
+Mit ERGEBNIS_DETAILS=1 nennt das Ergebnis zusätzlich die Wertungen jeder Person, ohne Namen und sortiert nach Inhalt
+(nicht nach Zeit), damit die Reihenfolge niemanden verrät. Gedacht für die lokale Auswertung.
 
 Endpunkte:
   GET  /                    Lebenszeichen für deploy.sh
@@ -45,6 +47,10 @@ def ergebnis_offen() -> bool:
     return os.environ.get("ERGEBNIS_OFFEN", "0") == "1"
 
 
+def details_an() -> bool:
+    return os.environ.get("ERGEBNIS_DETAILS", "0") == "1"
+
+
 def laden() -> dict:
     try:
         with open(DATEI, encoding="utf-8") as f:
@@ -71,16 +77,21 @@ def schluessel(name: str) -> str:
 def ergebnis(daten: dict) -> dict:
     summe, anzahl = [0] * FARBEN, [0] * FARBEN
     personen = 0
+    einzeln = []
     for eintrag in daten.values():
         werte = eintrag.get("f", "")
         if not WERTE_RE.match(werte) or werte.strip("0") == "":
             continue
         personen += 1
+        einzeln.append(werte)
         for i, z in enumerate(werte):
             if z != "0":
                 summe[i] += int(z)
                 anzahl[i] += 1
-    return {"personen": personen, "summe": summe, "anzahl": anzahl}
+    aus = {"personen": personen, "summe": summe, "anzahl": anzahl}
+    if details_an():
+        aus["einzeln"] = sorted(einzeln, reverse=True)
+    return aus
 
 
 def zu_viele(ip: str) -> bool:

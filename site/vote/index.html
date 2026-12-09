@@ -56,6 +56,17 @@ main{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 64px}
 .row .av{font-size:24px;font-weight:700;white-space:nowrap;text-align:right}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 [hidden]{display:none!important}
+.row.pp-on{grid-template-columns:40px 92px minmax(140px,1fr) auto auto}
+.pp{display:flex;gap:4px;align-items:center}
+.pp b{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:15px;background:var(--line);color:var(--mute)}
+.pp b[data-v="1"]{background:#3a2a26;color:#c9a89a}
+.pp b[data-v="2"]{background:#5a3520;color:#f0c7a6}
+.pp b[data-v="3"]{background:#8a4a1c;color:#ffe0c2}
+.pp b[data-v="4"]{background:#c4621f;color:#1b0f04}
+.pp b[data-v="5"]{background:var(--glow2);color:#1b0f04}
+.pph{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px;padding-right:calc(12px + var(--avw,64px));font-size:12px;color:var(--mute)}
+.pph span{width:30px;text-align:center}
+@media(max-width:760px){.pp,.pph{display:none}.row.pp-on{grid-template-columns:40px 92px minmax(0,1fr) auto}}
 @media(max-width:600px){.row{grid-template-columns:28px 70px minmax(0,1fr) auto;gap:8px}.row img{width:33px}.row .av{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
@@ -154,7 +165,10 @@ function renderRes(){
   S.sort((a,b)=>b.avg-a.avg||b.c-a.c||a.r-b.r);
   const p=+res.personen||0;
   $("resInfo").textContent=p?`${p} ${p===1?"Stimme":"Stimmen"}`:"";
-  $("rank").innerHTML=S.length?S.map((s,k)=>`<div class="row"><div class="n">${k+1}</div><div class="im"><img src="${img(s.r,"w")}" alt="" loading="lazy"><img src="${img(s.r,"s")}" alt="" loading="lazy"></div><div><div class="nm">${s.r+1} ${F[s.r]}</div><div class="sub">${s.c}×</div><div class="hb"><i style="width:${(s.avg/5*100).toFixed(1)}%"></i></div></div><div class="av">${s.avg.toFixed(2).replace(".",",")}</div></div>`).join("")
+  /* Wertungen je Person, nur wenn die API sie liefert (ERGEBNIS_DETAILS=1). Ohne Namen: P1, P2, … */
+  const E=Array.isArray(res.einzeln)?res.einzeln:null;
+  const pp=r=>E?`<div class="pp">${E.map((f,i)=>`<b data-v="${f[r]}" title="P${i+1}: ${f[r]==="0"?"keine Wertung":f[r]}">${f[r]==="0"?"·":f[r]}</b>`).join("")}</div>`:"";
+  $("rank").innerHTML=S.length?(E?`<div class="pph">${E.map((_,i)=>`<span>P${i+1}</span>`).join("")}</div>`:"")+S.map((s,k)=>`<div class="row${E?" pp-on":""}"><div class="n">${k+1}</div><div class="im"><img src="${img(s.r,"w")}" alt="" loading="lazy"><img src="${img(s.r,"s")}" alt="" loading="lazy"></div><div><div class="nm">${s.r+1} ${F[s.r]}</div><div class="sub">${s.c}×</div><div class="hb"><i style="width:${(s.avg/5*100).toFixed(1)}%"></i></div></div>${pp(s.r)}<div class="av">${s.avg.toFixed(2).replace(".",",")}</div></div>`).join("")
     :`<div class="empty">Noch keine Stimmen</div>`;
 }
 let poll=0;
