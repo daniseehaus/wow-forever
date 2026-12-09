@@ -343,7 +343,7 @@
    "classId": 4,
    "rank": 1,
    "level": 47,
-   "lastLogin": 1796816609000,
+   "lastLogin": 1796840148000,
    "items": {
     "HEAD": 275002,
     "NECK": 12029,
@@ -892,8 +892,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 50,
-   "lastLogin": 1796744142000,
+   "level": 51,
+   "lastLogin": 1796839943000,
    "items": {
     "HEAD": 10041,
     "NECK": 7722,
@@ -936,7 +936,7 @@
    },
    "profs": {
     "Tailoring": 226,
-    "Herbalism": 258,
+    "Herbalism": 266,
     "Cooking": 291,
     "Fishing": 213,
     "First Aid": 136
@@ -6966,6 +6966,14 @@
    "type": "level",
    "from": 46,
    "to": 47,
+   "max": false
+  },
+  {
+   "t": 1796839943000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 50,
+   "to": 51,
    "max": false
   }
  ]
