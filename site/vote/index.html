@@ -64,7 +64,7 @@ main{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 64px}
 <header class="head"><h1>Geilbleiber: Grundfarbe des Wappenrocks</h1></header>
 <div class="bar"><div>
   <select id="who" aria-label="Charakter"><option value="">Wer bist du?</option></select>
-  <div class="tabs" role="tablist">
+  <div class="tabs" id="tabs" role="tablist" hidden>
     <button class="tab" id="tVote" role="tab" aria-selected="true">Abstimmen</button>
     <button class="tab" id="tRes" role="tab" aria-selected="false">Ergebnis</button>
   </div>
@@ -89,7 +89,9 @@ main{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 64px}
 const F=["Crimson","Deep ocean","Pine green","Old gold","Violet","Ivory","Hot pink","Raspberry","Tangerine","Vermilion","Ruby","Marigold","Amber","Burnt orange","Lemon","Golden yellow","Canary","Citron","Mustard","Lime yellow","Chartreuse","Olive","Spring lime","Leaf green","Moss","Mint green","Emerald","Seafoam","Jade","Viridian","Ice blue","Aqua","Cornflower","Cobalt","Midnight blue","Orchid","Amethyst","Fuchsia","Magenta","Royal purple","Cerise","Dark pink","Mulberry","Ochre","Umber","Walnut","Charcoal","Slate","Ash","White","Rose"];
 const N=F.length;
 /* API auf dem Pi. Zum lokalen Testen: ?api=http://localhost:8088 */
-const q=new URLSearchParams(location.search).get("api");
+const P=new URLSearchParams(location.search), q=P.get("api");
+/* Ergebnis nur mit ?ergebnis sichtbar, die API gibt es erst frei, wenn ERGEBNIS_OFFEN=1 */
+document.getElementById("tabs").hidden=!P.has("ergebnis");
 const API=q&&/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(q)?q:"https://wow-vote.armadillo-adhara.ts.net";
 const img=(r,k)=>`t/${String(r+1).padStart(2,"0")}${k}.jpg`;
 const $=id=>document.getElementById(id);
@@ -126,7 +128,7 @@ async function send(){
   try{
     const r=await fetch(API+"/api/stimme",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:who,token:store.tokens[who]||"",f:enc(mine)})});
     const b=await r.json().catch(()=>({}));
-    if(r.ok){store.tokens[who]=b.token;keep();res=b.ergebnis;if(!dirty)status("Gespeichert");if(view==="res")renderRes()}
+    if(r.ok){store.tokens[who]=b.token;keep();if(b.ergebnis)res=b.ergebnis;if(!dirty)status("Gespeichert");if(view==="res")renderRes()}
     else if(r.status===403)status("Name vergeben",true);
     else{status("Nicht gespeichert",true);dirty=true;wait=4000}
   }catch(e){status("Offline",true);dirty=true;wait=5000}
@@ -144,7 +146,7 @@ async function choose(who){
 $("who").addEventListener("change",e=>choose(e.target.value));
 
 /* Ergebnis */
-async function loadRes(){try{const r=await fetch(API+"/api/ergebnis");if(r.ok){res=await r.json();renderRes()}}catch(e){if(!res){$("resInfo").textContent="";$("rank").innerHTML=`<div class="empty">Offline</div>`}}}
+async function loadRes(){try{const r=await fetch(API+"/api/ergebnis");if(r.ok){res=await r.json();renderRes()}else if(r.status===403){$("resInfo").textContent="";$("rank").innerHTML=`<div class="empty">Noch nicht offen</div>`}}catch(e){if(!res){$("resInfo").textContent="";$("rank").innerHTML=`<div class="empty">Offline</div>`}}}
 function renderRes(){
   if(!res)return;
   const S=[];

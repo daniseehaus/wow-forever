@@ -14,6 +14,8 @@ services:
       URSPRUENGE: https://daniseehaus.github.io
       # Nur diese Namen dürfen abstimmen (wie die Auswahl in site/vote/index.html).
       NAMEN: Pavel,Zukk,Orkward,Wladimir,Heili,Bernhard,Dennis
+      # Ergebnis für alle freigeben: "1". Bis dahin antwortet /api/ergebnis mit 403.
+      ERGEBNIS_OFFEN: "0"
     ports:
       - "127.0.0.1:8088:8088"
       - "172.17.0.1:8088:8088"

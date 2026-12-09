@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 TMP = tempfile.mkdtemp()
 os.environ["DATEN"] = TMP
 os.environ["NAMEN"] = "Wladimir,Zukk,Heili,Pavel,Orkward,Bernhard,Dennis"
+os.environ["ERGEBNIS_OFFEN"] = "1"
 import server  # noqa: E402
 
 
@@ -96,6 +97,18 @@ class Api(unittest.TestCase):
         self.assertEqual(h["Access-Control-Allow-Origin"], "https://daniseehaus.github.io")
         _, _, h = anfrage(self.port, "/api/ergebnis", origin="https://boese.example")
         self.assertIsNone(h["Access-Control-Allow-Origin"])
+
+    def test_ergebnis_gesperrt(self):
+        os.environ["ERGEBNIS_OFFEN"] = "0"
+        try:
+            s, b, _ = self.stimme("Heili", "4" * 51)
+            self.assertEqual(s, 200)
+            self.assertNotIn("ergebnis", b)
+            s, e, _ = anfrage(self.port, "/api/ergebnis")
+            self.assertEqual(s, 403)
+            self.assertNotIn("summe", e)
+        finally:
+            os.environ["ERGEBNIS_OFFEN"] = "1"
 
 
 if __name__ == "__main__":

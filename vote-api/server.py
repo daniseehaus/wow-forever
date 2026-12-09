@@ -6,10 +6,11 @@ Kleine API ohne Abhängigkeiten. Die Seite liegt auf GitHub Pages (site/vote/), 
 Jede Person stimmt unter ihrem Charakternamen ab (nur Namen aus NAMEN). Die erste Stimme bindet den Namen an ein Token,
 das nur der Browser der Person kennt. Ändern darf die Stimme nur, wer das Token hat.
 Anonym: Gespeichert wird nur ein Hash des Namens, das Ergebnis nennt nur die Zahl der Abstimmenden.
+Das Ergebnis ist gesperrt, bis ERGEBNIS_OFFEN=1 gesetzt ist. Bis dahin sieht es niemand über die API.
 
 Endpunkte:
   GET  /                    Lebenszeichen für deploy.sh
-  GET  /api/ergebnis        Summe und Anzahl je Farbe, Zahl der Abstimmenden
+  GET  /api/ergebnis        Summe und Anzahl je Farbe, Zahl der Abstimmenden (403, solange gesperrt)
   GET  /api/stimme?name=&token=   eigene Stimme (nur mit passendem Token)
   POST /api/stimme          {"name", "token", "f"}: f sind 51 Ziffern 0 bis 5, 0 = keine Wertung
 """
@@ -38,6 +39,10 @@ WERTE_RE = re.compile(r"^[0-5]{%d}$" % FARBEN)
 
 sperre = threading.Lock()
 anfragen: dict[str, list[float]] = {}
+
+
+def ergebnis_offen() -> bool:
+    return os.environ.get("ERGEBNIS_OFFEN", "0") == "1"
 
 
 def laden() -> dict:
@@ -123,6 +128,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/":
             return self.antwort(200, "wow-vote läuft")
         if url.path == "/api/ergebnis":
+            if not ergebnis_offen():
+                return self.antwort(403, {"fehler": "Ergebnis noch nicht offen"})
             with sperre:
                 return self.antwort(200, ergebnis(laden()))
         if url.path == "/api/stimme":
@@ -171,7 +178,10 @@ class Handler(BaseHTTPRequestHandler):
             eintrag["t"] = int(time.time())
             daten[key] = eintrag
             speichern(daten)
-            return self.antwort(200, {"token": token, "ergebnis": ergebnis(daten)})
+            antwort = {"token": token}
+            if ergebnis_offen():
+                antwort["ergebnis"] = ergebnis(daten)
+            return self.antwort(200, antwort)
 
 
 if __name__ == "__main__":
