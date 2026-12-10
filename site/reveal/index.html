@@ -97,6 +97,34 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go{padding:16px 34px;border-radius:999px;border:0;background:linear-gradient(90deg,#c4501a,#e8812a,#ffc46b);color:#1b0f04;font-weight:700;font-size:20px;box-shadow:0 0 30px #e8812a88}
 .go:disabled{opacity:.6;cursor:wait}
 .layer a{color:var(--gold)}
+/* Schlussbild: Podest, Platz 2 links, 1 in der Mitte und am höchsten, 3 rechts */
+#ende{background:radial-gradient(60% 55% at 50% 45%,#000a,#000e)}
+.podest{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,24px);margin:clamp(14px,3vh,28px) auto 8px}
+.stufe{width:min(26vw,200px);display:flex;flex-direction:column;align-items:center;opacity:0;translate:0 30px;animation:auf .7s cubic-bezier(.2,1.3,.4,1) forwards}
+.stufe.p1{order:2;animation-delay:.9s}.stufe.p2{order:1;animation-delay:.45s}.stufe.p3{order:3;animation-delay:0s}
+@keyframes auf{to{opacity:1;translate:0 0}}
+.stufe img{width:78%;aspect-ratio:3/4;object-fit:cover;object-position:50% 6%;border-radius:12px;border:2px solid #ffffff2a;box-shadow:0 10px 30px #000a}
+.stufe.p1 img{width:92%;border-color:var(--gold);box-shadow:0 0 34px #ffc65c66,0 10px 30px #000a}
+.stufe .na{margin-top:8px;text-align:center;line-height:1.15}
+.stufe .na small{display:block;color:var(--mute);font-size:13px}
+.stufe .na b{font:700 clamp(14px,1.8vw,20px) Cinzel,Georgia,serif}
+.stufe .na span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.stufe .klotz{width:100%;margin-top:10px;display:grid;place-items:center;border-radius:10px 10px 0 0;font:900 clamp(28px,4.5vw,56px)/1 Cinzel,Georgia,serif;color:#1b0f04;
+  background:linear-gradient(#ffd98a,#c98a2a);box-shadow:inset 0 2px 0 #fff6,0 10px 30px #000a}
+.stufe img{max-height:24vh;width:auto!important;max-width:78%}
+.stufe.p1 img{max-width:92%}
+.stufe.p1 .klotz{height:clamp(56px,10vh,120px)}
+.stufe.p2 .klotz{height:clamp(40px,7vh,84px);background:linear-gradient(#eef1f5,#9aa3ad)}
+.stufe.p3 .klotz{height:clamp(28px,4.5vh,56px);background:linear-gradient(#f0b78a,#a5602e)}
+/* Platz 4 bis 6 in einer Reihe unter dem Podest */
+.reihe{display:flex;justify-content:center;gap:clamp(8px,2vw,24px);margin:6px auto 0}
+.klein{width:min(26vw,200px);display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1a;text-align:left;opacity:0;translate:0 20px;animation:auf .6s ease forwards}
+.klein img{width:min(14vw,64px);aspect-ratio:3/4;object-fit:cover;object-position:50% 6%;border-radius:8px}
+.klein .nr{font:900 clamp(20px,2.6vw,30px)/1 Cinzel,Georgia,serif;color:var(--mute)}
+.klein .na{line-height:1.15;min-width:0}.klein .na small{display:block;color:var(--mute);font-size:12px}
+.klein .na b{font:700 clamp(12px,1.4vw,16px) Cinzel,Georgia,serif}.klein .na span{display:block;font-size:12px;color:var(--mute)}
+@media(max-width:600px){.klein{flex-direction:column;text-align:center;gap:4px}.klein .nr{font-size:18px}}
+.gb{font:700 clamp(18px,2.4vw,26px) Cinzel,Georgia,serif!important;color:var(--gold)!important;margin:16px auto 18px!important}
 #ton{position:absolute;right:14px;bottom:14px;z-index:21;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#0008;font-size:18px}
 @media(prefers-reduced-motion:reduce){.spot.l,.spot.r,.schild b{animation:none}}
 </style>
@@ -127,7 +155,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div><h1>Geilbleiber<br>Fashion Week</h1><p>Die Show beginnt nach dem Ende der Abstimmung. Bis dahin: Geil bleiben.</p><a href="../vote/">Noch nicht abgestimmt?</a></div>
 </div>
 <div class="layer" id="ende" hidden>
-  <div><h1 id="endeTitel"></h1><p id="endeText"></p><button class="go" id="nochmal">Nochmal ansehen</button></div>
+  <div><h1>Die Top 6</h1><div class="podest" id="podest"></div><div class="reihe" id="reihe"></div><p class="gb">Geil bleiben!</p><button class="go" id="nochmal">Nochmal ansehen</button></div>
 </div>
 <button id="ton" aria-label="Ton aus" title="Ton an oder aus">🔊</button>
 
@@ -229,7 +257,7 @@ async function show(){
   const folge=[];
   for(const e of plaetze){if(e.platz===3&&daten.flop)folge.push({...daten.flop,flop:true});folge.push(e)}
   let naechstes=vorbereiten(folge[0]);
-  ansage("Die Gilde hat gewählt",`${daten.designs} Wappenröcke · ${daten.personen} Stimmen`);await warte(3200);
+  ansage("Die Gilde hat gewählt");await warte(3200);
   ansage("");await warte(600);
   for(let i=0;i<folge.length;i++){
     const e=folge[i],sieg=!e.flop&&e.platz===1;
@@ -246,9 +274,13 @@ async function show(){
     if(e.flop)await flopLaufen(e,p);else await laufen(e,p,{sieg});
   }
   await warte(2500);blitze(0);
-  const s=daten.plaetze.find(e=>e.platz===1);
-  $("endeTitel").textContent=`${s.grund} · ${s.muster}`;
-  $("endeText").textContent="Der neue Wappenrock der Gilde. Geil bleiben!";
+  const modelName=e=>{const m=mitglieder[e.model]||{};return `<b style="font:inherit;color:${CLS[m.classId]||"var(--ink)"}">${esc(e.model)}</b>`};
+  $("reihe").innerHTML=daten.plaetze.filter(e=>e.platz>3).map((e,i)=>`<div class="klein" style="animation-delay:${1.4+i*.2}s"><span class="nr">${e.platz}</span><img src="${esc(e.thumb)}" alt="">
+      <div class="na"><small>${esc(e.grund)}</small><b>${esc(e.muster)}</b><span>Ø ${komma(e.schnitt)} · ${modelName(e)}</span></div></div>`).join("");
+  $("podest").innerHTML=daten.plaetze.filter(e=>e.platz<=3).map(e=>{const m=mitglieder[e.model]||{};
+    return `<div class="stufe p${e.platz}"><img src="${esc(e.thumb)}" alt="">
+      <div class="na"><small>${esc(e.grund)}</small><b>${esc(e.muster)}</b><span>Ø ${komma(e.schnitt)} · <b style="font:inherit;color:${CLS[m.classId]||"var(--ink)"}">${esc(e.model)}</b></span></div>
+      <div class="klotz">${e.platz}</div></div>`}).join("");
   $("karte").classList.remove("an");$("ende").hidden=false;laeuft=false;
 }
 
