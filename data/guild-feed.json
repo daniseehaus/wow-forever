@@ -469,7 +469,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1796853042000,
+   "lastLogin": 1796939691000,
    "items": {
     "HEAD": 16731,
     "NECK": 19159,
@@ -483,7 +483,7 @@
     "HANDS": 226990,
     "FINGER_1": 260216,
     "FINGER_2": 276396,
-    "TRINKET_1": 19120,
+    "TRINKET_1": 272440,
     "TRINKET_2": 13966,
     "BACK": 18689,
     "MAIN_HAND": 281586,
@@ -503,7 +503,7 @@
     "HANDS": 55,
     "FINGER_1": 62,
     "FINGER_2": 59,
-    "TRINKET_1": 51,
+    "TRINKET_1": 65,
     "TRINKET_2": 63,
     "BACK": 62,
     "MAIN_HAND": 60,
@@ -512,7 +512,7 @@
    },
    "profs": {
     "Mining": 300,
-    "Blacksmithing": 236,
+    "Blacksmithing": 239,
     "Cooking": 259,
     "Fishing": 1,
     "First Aid": 129
@@ -555,7 +555,7 @@
     "HANDS": "Handschützer der Seelenschmiede",
     "FINGER_1": "Ouroborosring",
     "FINGER_2": "Ezras Echtheitssiegel",
-    "TRINKET_1": "Rune des Wachbefehlshabers",
+    "TRINKET_1": "Griffstabilisierer des Verteidigers",
     "TRINKET_2": "Mal der Tyrannei",
     "BACK": "Illusionsumhang",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
@@ -634,7 +634,8 @@
     276396,
     12935,
     19812,
-    16731
+    16731,
+    272440
    ]
   },
   "lokk-eidlöter": {
@@ -7028,6 +7029,19 @@
    "name": "Erforscht die Mondlichtung",
    "desc": "Erforscht die Mondlichtung und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135758.jpg"
+  },
+  {
+   "t": 1796939691000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 272440,
+   "name": "Griffstabilisierer des Verteidigers",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/4620673.jpg",
+   "slot": "Schmuckstück 1",
+   "ilvl": 65,
+   "prev": 51,
+   "prevName": "Rune des Wachbefehlshabers"
   }
  ]
 }
