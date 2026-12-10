@@ -21,7 +21,7 @@ Blizzard aktualisiert ein Profil erst nach dem Logout, häufiger abzufragen brin
 | `site/renders/` | 2D-Renders der Charaktere als WebP, schreibt `fetch.mjs` (mit `sharp`, nicht im Repo) |
 | `site/vote/` | Abstimmung über den Wappenrock: 15 Designs am eigenen 3D-Charakter, Wertung 1 bis 5 und Kommentar, Vorschaubilder in `wappen/` |
 | `site/reveal/` | Modenschau zum Ergebnis der Wappen-Abstimmung, Daten aus `scripts/reveal-daten.py` (`ergebnis.json`, erst zur Bekanntgabe im Repo) |
-| `vote-wappen/` | Eigene Wappenröcke für den 3D-Viewer (Meta-Dateien und Texturen), die Action kopiert sie in den 3D-Spiegel |
+| `vote-wappen/` | Eigene Wappenröcke für den 3D-Viewer (Meta-Dateien und Texturen) und vier Animationsdateien der Show, die das Spiegeln nicht erfasst; die Action kopiert alles in den 3D-Spiegel |
 | `vote-api/`, `docker-compose.yml` | API für die Abstimmung, läuft auf dem Pi (Port 8088, öffentlich über Tailscale Funnel); Tests mit `python3 -m unittest discover vote-api` |
 | `site/sw.js` | Service Worker: hält 3D-Modelldateien und Renders dauerhaft im Browser |
 | `site/sounds/` | Bloodlust-Sound des Schamanen (Wowhead, Datei 568812, als MP3) |
