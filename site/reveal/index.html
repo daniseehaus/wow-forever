@@ -21,9 +21,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 
 /* Bühne */
-#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(90% 60% at 50% 18%,#2a1d33 0%,#120d18 55%,#07060a 100%);transition:filter .8s}
-#stage.dunkel{filter:brightness(.35) saturate(.7)}
-#stage.dunkel .spot.mitte,#stage.dunkel .model,#stage.dunkel .ansage{filter:brightness(2.4)}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(90% 60% at 50% 18%,#2a1d33 0%,#120d18 55%,#07060a 100%)}
+/* Abdunkeln vor Platz 1: eine dunkle Ebene über Bühne und Publikum; Model, Mittelspot und Countdown liegen darüber */
+#nacht{position:absolute;inset:0;z-index:6;background:#000;opacity:0;transition:opacity .8s;pointer-events:none}
+#stage.dunkel #nacht{opacity:.68}
+#stage.dunkel .model,#stage.dunkel .spot.mitte{z-index:7}
 .vorhang{position:absolute;top:0;bottom:0;width:16vw;background:repeating-linear-gradient(90deg,#4a0f1c 0 2.2vw,#2e0812 2.2vw 4.4vw);box-shadow:inset 0 0 40px #000;z-index:1}
 .vorhang.l{left:0;border-right:3px solid #1a0409}.vorhang.r{right:0;border-left:3px solid #1a0409}
 .schild{position:absolute;top:3.5vh;left:50%;translate:-50% 0;text-align:center;z-index:2;white-space:nowrap}
@@ -51,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes blitz{0%{opacity:0;scale:.4}15%{opacity:1;scale:1}100%{opacity:0;scale:1.2}}
 
 /* Models: vorne in voller Größe gerendert, hinten verkleinert */
-.model{position:absolute;left:50%;bottom:var(--vorne);height:var(--h);width:calc(var(--h) * .72);translate:-50% 0;transform-origin:50% 100%;z-index:5;pointer-events:none;opacity:0;transition-property:transform,opacity,filter;transition-timing-function:linear}
+.model{position:absolute;left:50%;bottom:var(--vorne);height:var(--h);width:calc(var(--h) * 1.2);translate:-50% 0;transform-origin:50% 100%;z-index:5;pointer-events:none;opacity:0;transition-property:transform,opacity,filter;transition-timing-function:linear}
 .model.hinten{transform:translateY(calc(var(--vorne) - var(--horizont) + 2vh)) scale(.26);opacity:1}
 .model.mitte{transform:translateY(calc((var(--vorne) - var(--horizont)) * .5)) scale(.6);opacity:1}
 .model.vorne{transform:none;opacity:1}
@@ -89,6 +91,17 @@ button{font:inherit;color:inherit;cursor:pointer}
   .karte img{width:22%}
   .vorhang{width:8vw}
 }
+/* Countdown */
+.ansage.zahl{top:46%}
+.ansage.zahl b{font-size:min(42vh,340px);color:#ffe9c2;text-shadow:0 0 30px #ff9a3c,0 0 80px #ff6a00,0 6px 40px #000;animation:zahl var(--d,1s) cubic-bezier(.2,.9,.3,1) both}
+@keyframes zahl{0%{scale:2.8;opacity:0;filter:blur(10px)}22%{scale:1;opacity:1;filter:none}78%{scale:1.04;opacity:1}100%{scale:.7;opacity:0}}
+.ansage.ring::before{content:"";position:absolute;left:50%;top:50%;width:min(36vh,300px);aspect-ratio:1;border-radius:50%;border:6px solid #ffc65c;translate:-50% -50%;box-shadow:0 0 30px #ff9a3c,inset 0 0 30px #ff9a3c;animation:ring var(--d,1s) ease-out both}
+@keyframes ring{0%{scale:.3;opacity:1}100%{scale:2.4;opacity:0}}
+#stage.wackeln{animation:wackeln .32s}
+@keyframes wackeln{0%,100%{translate:0 0}20%{translate:-8px 4px}40%{translate:7px -5px}60%{translate:-5px 3px}80%{translate:4px -2px}}
+#weiss{position:absolute;inset:0;z-index:11;background:#fff;opacity:0;pointer-events:none}
+#weiss.an{animation:weiss .9s ease-out}
+@keyframes weiss{0%{opacity:.95}100%{opacity:0}}
 .stempel{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:9;font:900 clamp(40px,8vw,110px)/1 Cinzel,Georgia,serif;color:var(--red);border:.08em solid var(--red);padding:.1em .3em;border-radius:.12em;rotate:-14deg;opacity:0;scale:3;pointer-events:none;text-shadow:0 0 20px #0008;transition:opacity .15s,scale .25s cubic-bezier(.2,1.6,.4,1)}
 .stempel.an{opacity:.92;scale:1}
 #konfetti{position:absolute;inset:0;z-index:10;pointer-events:none}
@@ -131,7 +144,19 @@ button{font:inherit;color:inherit;cursor:pointer}
   .klotz b{font-size:clamp(9px,1.4vh,13px)}
   .klotz .mo{font-size:clamp(8px,1.25vh,12px);padding:1px 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
-#ton{position:absolute;right:14px;bottom:14px;z-index:21;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#0008;font-size:18px}
+/* Musik-Knopf: rund, nur Symbol (Equalizer), immer oben rechts */
+#ton{position:absolute;right:16px;top:16px;z-index:21;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffc65c77;padding:0;
+  background:linear-gradient(#2a1f30dd,#140f1add);backdrop-filter:blur(6px);color:var(--gold);box-shadow:0 0 18px #e8812a44;transition:color .2s,border-color .2s,box-shadow .2s}
+#ton:hover{box-shadow:0 0 26px #e8812a88}
+#ton .eq{position:relative;display:flex;align-items:flex-end;gap:2px;height:18px}
+#ton .eq i{width:3px;height:35%;border-radius:2px;background:currentColor}
+#ton.spielt .eq i{animation:eq .8s ease-in-out infinite alternate}
+#ton.spielt .eq i:nth-child(2){animation-delay:-.3s;animation-duration:.65s}#ton.spielt .eq i:nth-child(3){animation-delay:-.55s;animation-duration:.9s}#ton.spielt .eq i:nth-child(4){animation-delay:-.15s;animation-duration:.7s}
+@keyframes eq{from{height:20%}to{height:100%}}
+#ton.aus{color:var(--mute);border-color:#ffffff33;box-shadow:none}
+#ton.aus .eq i{animation:none;height:30%;opacity:.6}
+#ton.aus .eq::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:2px;background:var(--red);rotate:-40deg;border-radius:2px}
+@media(max-width:600px){#ton{right:10px;top:10px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.spot.l,.spot.r,.schild b{animation:none}}
 </style>
 </head>
@@ -148,22 +173,23 @@ button{font:inherit;color:inherit;cursor:pointer}
     <line class="rand" x1="59.4" y1="0" x2="98.5" y2="100" vector-effect="non-scaling-stroke"/></svg></div>
   <div class="spot l"></div><div class="spot r"></div><div class="spot mitte"></div>
   <div class="publikum l"></div><div class="publikum r"></div>
+  <div id="nacht"></div>
   <div class="ansage" id="ansage"><b></b><span></span></div>
   <div class="karte" id="karte"></div>
   <div class="stempel" id="stempel">Abgelehnt</div>
   <canvas id="konfetti"></canvas>
+  <div id="weiss"></div>
 </div>
 
 <div class="layer" id="start" hidden>
-  <div><h1>Geilbleiber<br>Fashion Week</h1><p>Die Gilde hat abgestimmt. Sechs Models zeigen die besten Wappenröcke, Platz 6 bis 1. Ton an!</p>
-  <button class="go" id="go" disabled>Lädt …</button></div>
+  <div><h1>Geilbleiber<br>Fashion Week</h1><p></p><button class="go" id="go" disabled>Lädt …</button></div>
 </div>
 <div class="layer" id="teaser" hidden>
   <div><h1>Geilbleiber<br>Fashion Week</h1><p>Die Show beginnt nach dem Ende der Abstimmung. Bis dahin: Geil bleiben.</p><a href="../vote/">Noch nicht abgestimmt?</a></div>
 </div>
 <div class="layer" id="ende" hidden><p class="gb">Geil bleiben!</p><button class="go" id="nochmal">Nochmal ansehen</button></div>
 <audio id="song" src="song.mp3" preload="auto"></audio>
-<button id="ton" aria-label="Ton aus" title="Ton an oder aus">🔊</button>
+<button id="ton" aria-label="Musik ausschalten" title="Musik an oder aus"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 <script>window.MODEL3D_ROOT="../";</script>
 <script src="../model3d.js"></script>
@@ -184,7 +210,10 @@ let daten=null, mitglieder={}, laeuft=false, gelaufen={};
 let leise=false;
 const song=$("song");
 function musikStart(){try{song.currentTime=0;song.volume=.85;song.muted=leise;song.play().catch(()=>{})}catch(e){}}
-$("ton").addEventListener("click",()=>{leise=!leise;song.muted=leise;$("ton").textContent=leise?"🔇":"🔊";$("ton").setAttribute("aria-label",leise?"Ton an":"Ton aus")});
+$("ton").addEventListener("click",()=>{leise=!leise;song.muted=leise;const t=$("ton");
+  t.classList.toggle("aus",leise);t.setAttribute("aria-label",leise?"Musik einschalten":"Musik ausschalten")});
+song.addEventListener("play",()=>$("ton").classList.add("spielt"));
+for(const ev of ["pause","ended"])song.addEventListener(ev,()=>$("ton").classList.remove("spielt"));
 
 /* Blitzlicht aus dem Publikum */
 let blitzTimer=0;
@@ -224,7 +253,7 @@ async function laufen(e,p,{sieg=false}={}){
   setze(p.box,"vorne",4600);await warte(4600);
   Model3D.play(p.viewer,POSE[e.platz]||"EmoteCheer");blitze(sieg?5:2);karte(e);
   if(sieg){konfetti()}
-  await warte(sieg?5200:3600);
+  await warte(sieg?7200:5600);
   gelaufen[e.platz]=p;
   if(sieg){Model3D.play(p.viewer,"EmoteDance");return}
   $("karte").classList.remove("an");blitze(0);
@@ -241,6 +270,23 @@ async function flopLaufen(e,p){
   setze(p.box,"falltuer",900);await warte(1000);weg(p);
   $("stempel").classList.remove("an");$("karte").classList.remove("an");await warte(700);
 }
+
+/* Countdown vor Platz 1: 3, 2, 1 groß mit Ring, Blitzlicht und Wackeln, zum Schluss ein weißer Blitz */
+async function countdown(){
+  const a=$("ansage"),b=a.querySelector("b"),st=$("stage");
+  a.querySelector("span").textContent="";a.classList.add("zahl","an");
+  for(const n of ["3","2","1"]){
+    b.textContent=n;b.style.animation="none";a.classList.remove("ring");void b.offsetWidth;
+    a.style.setProperty("--d",zeit(1000)+"ms");b.style.animation="";a.classList.add("ring");
+    st.classList.remove("wackeln");void st.offsetWidth;st.classList.add("wackeln");
+    for(let i=0;i<(n==="1"?6:3);i++)setTimeout(einBlitz,i*zeit(90));
+    await warte(1000);
+  }
+  a.classList.remove("an","zahl","ring");b.textContent="";st.classList.remove("wackeln");
+  $("weiss").classList.remove("an");void $("weiss").offsetWidth;$("weiss").classList.add("an");
+}
+function einBlitz(){const b=document.createElement("div");b.className="blitz";const links=Math.random()<.5;
+  b.style.left=(links?Math.random()*30:70+Math.random()*30)+"vw";b.style.bottom=(2+Math.random()*30)+"vh";$("stage").append(b);setTimeout(()=>b.remove(),400)}
 
 /* Konfetti in den Farben der Grundfarben und Gold */
 function konfetti(){
@@ -267,7 +313,7 @@ async function show(){
     const e=folge[i],sieg=!e.flop&&e.platz===1;
     const jetzt=naechstes;naechstes=i+1<folge.length?jetzt.then(()=>vorbereiten(folge[i+1])):null;
     if(sieg){
-      $("stage").classList.add("dunkel");ansage("Und der Wappenrock der Geilbleiber ist …");await warte(3800);ansage("");
+      $("stage").classList.add("dunkel");await warte(600);await countdown();
     }else if(e.flop){
       ansage("Moment …","Wer hat sich denn hier reingeschlichen?");await warte(2200);ansage("");
     }else{
@@ -289,7 +335,8 @@ function aufstellung(){
   const b=Math.min(hoch?15.5:14,94/n);                     // Breite einer Stufe in vw
   const stufen=hoch?[38,33,28,23,18,13]:[35,30.5,26,21.5,17,12.5];
   const box=document.querySelector(".model")?.offsetWidth||300;
-  const s=Math.min(hoch?.5:.44,(b/100*innerWidth*.98)/box);
+  // Die Figur selbst ist etwa 40 % so breit wie ihre Bühne, der Rest ist Platz für Arme und Gesten
+  const s=Math.min(hoch?.5:.44,(b/100*innerWidth*.95)/(box*.4));
   const pos={breite:b};
   for(let i=0;i<n;i++)pos[i+1]={x:(i-(n-1)/2)*b,t:stufen[i],s};
   return pos;
@@ -305,7 +352,7 @@ async function schluss(){
     const m=mitglieder[e.model]||{},k=document.createElement("div");
     k.className=`klotz p${e.platz} schluss`;
     k.style.cssText=`left:calc(50% + ${q.x}vw);width:calc(${pos.breite}vw - 6px);height:${q.t}vh;transition-delay:${(e.platz-1)*90}ms`;
-    k.innerHTML=`<span class="nr">${e.platz}</span><small>${esc(e.grund)}</small><b>${esc(e.muster)}</b><span class="mo" style="color:${CLS[m.classId]||"var(--ink)"}">${esc(e.model)}</span>`;
+    k.innerHTML=`<span class="nr">${e.platz}</span><b>${esc(e.grund)} ${esc(e.muster)}</b><span class="mo" style="color:${CLS[m.classId]||"var(--ink)"}">${esc(e.model)}</span>`;
     st.append(k);
     if(p){p.box.classList.remove("hinten","mitte","vorne","ab","parken");p.box.style.transitionDuration=zeit(1600)+"ms";
       p.box.style.transform=`translate(${q.x}vw,calc(var(--vorne) - ${q.t}vh)) scale(${q.s})`;p.box.classList.add("final");
