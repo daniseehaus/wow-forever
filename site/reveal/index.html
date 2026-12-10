@@ -56,6 +56,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .model.mitte{transform:translateY(calc((var(--vorne) - var(--horizont)) * .5)) scale(.6);opacity:1}
 .model.vorne{transform:none;opacity:1}
 .model.ab{transform:translateX(48vw) scale(.8);opacity:0}
+/* Nach dem Auftritt wartet das Model unsichtbar neben der Bühne (zeichnet dort nicht) auf die Schlussszene */
+.model.parken{transform:translateX(150vw) scale(.5);opacity:0}
+.model.final{opacity:1;transition-timing-function:cubic-bezier(.25,.8,.35,1)}
 .model.falltuer{transform:translateY(30vh) scale(.5) rotate(-24deg);opacity:0;transition-timing-function:cubic-bezier(.5,0,1,.6)}
 .model>div{position:absolute;inset:0}
 .model::after{content:"";position:absolute;left:12%;right:12%;bottom:-1%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#000c,transparent)}
@@ -97,34 +100,43 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go{padding:16px 34px;border-radius:999px;border:0;background:linear-gradient(90deg,#c4501a,#e8812a,#ffc46b);color:#1b0f04;font-weight:700;font-size:20px;box-shadow:0 0 30px #e8812a88}
 .go:disabled{opacity:.6;cursor:wait}
 .layer a{color:var(--gold)}
-/* Schlussbild: Podest, Platz 2 links, 1 in der Mitte und am höchsten, 3 rechts */
-#ende{background:radial-gradient(60% 55% at 50% 45%,#000a,#000e)}
-.podest{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,24px);margin:clamp(14px,3vh,28px) auto 8px}
-.stufe{width:min(26vw,200px);display:flex;flex-direction:column;align-items:center;opacity:0;translate:0 30px;animation:auf .7s cubic-bezier(.2,1.3,.4,1) forwards}
-.stufe.p1{order:2;animation-delay:.9s}.stufe.p2{order:1;animation-delay:.45s}.stufe.p3{order:3;animation-delay:0s}
-@keyframes auf{to{opacity:1;translate:0 0}}
-.stufe img{width:78%;aspect-ratio:3/4;object-fit:cover;object-position:50% 6%;border-radius:12px;border:2px solid #ffffff2a;box-shadow:0 10px 30px #000a}
-.stufe.p1 img{width:92%;border-color:var(--gold);box-shadow:0 0 34px #ffc65c66,0 10px 30px #000a}
-.stufe .na{margin-top:8px;text-align:center;line-height:1.15}
-.stufe .na small{display:block;color:var(--mute);font-size:13px}
-.stufe .na b{font:700 clamp(14px,1.8vw,20px) Cinzel,Georgia,serif}
-.stufe .na span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.stufe .klotz{width:100%;margin-top:10px;display:grid;place-items:center;border-radius:10px 10px 0 0;font:900 clamp(28px,4.5vw,56px)/1 Cinzel,Georgia,serif;color:#1b0f04;
-  background:linear-gradient(#ffd98a,#c98a2a);box-shadow:inset 0 2px 0 #fff6,0 10px 30px #000a}
-.stufe img{max-height:24vh;width:auto!important;max-width:78%}
-.stufe.p1 img{max-width:92%}
-.stufe.p1 .klotz{height:clamp(56px,10vh,120px)}
-.stufe.p2 .klotz{height:clamp(40px,7vh,84px);background:linear-gradient(#eef1f5,#9aa3ad)}
-.stufe.p3 .klotz{height:clamp(28px,4.5vh,56px);background:linear-gradient(#f0b78a,#a5602e)}
-/* Platz 4 bis 6 in einer Reihe unter dem Podest */
-.reihe{display:flex;justify-content:center;gap:clamp(8px,2vw,24px);margin:6px auto 0}
-.klein{width:min(26vw,200px);display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1a;text-align:left;opacity:0;translate:0 20px;animation:auf .6s ease forwards}
-.klein img{width:min(14vw,64px);aspect-ratio:3/4;object-fit:cover;object-position:50% 6%;border-radius:8px}
-.klein .nr{font:900 clamp(20px,2.6vw,30px)/1 Cinzel,Georgia,serif;color:var(--mute)}
-.klein .na{line-height:1.15;min-width:0}.klein .na small{display:block;color:var(--mute);font-size:12px}
-.klein .na b{font:700 clamp(12px,1.4vw,16px) Cinzel,Georgia,serif}.klein .na span{display:block;font-size:12px;color:var(--mute)}
-@media(max-width:600px){.klein{flex-direction:column;text-align:center;gap:4px}.klein .nr{font-size:18px}}
-.gb{font:700 clamp(18px,2.4vw,26px) Cinzel,Georgia,serif!important;color:var(--gold)!important;margin:16px auto 18px!important}
+/* Schlussszene: eine Treppe von links (Platz 1, oben) nach rechts (Platz 6, unten), Namen auf den Stufen */
+.klotz{position:absolute;bottom:0;z-index:4;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.5vh 4px 0;border-radius:8px 8px 0 0;text-align:center;overflow:hidden;
+  background:linear-gradient(#3b3346,#1d1824);border-top:3px solid #ffc65c88;box-shadow:inset 0 2px 0 #ffffff22,0 0 30px #000a;opacity:0;translate:-50% 40px;transition:opacity .6s,translate .6s cubic-bezier(.2,1.2,.4,1)}
+.klotz.p1{background:linear-gradient(#ffd98a,#b77a22);border-top-color:#fff3}
+.klotz.p2{background:linear-gradient(#eef1f5,#8d96a1);border-top-color:#fff3}
+.klotz.p3{background:linear-gradient(#f0b78a,#94531f);border-top-color:#fff3}
+.klotz .nr{font:900 clamp(20px,4vh,44px)/1 Cinzel,Georgia,serif;color:#ffc65c}
+.klotz.p1 .nr,.klotz.p2 .nr,.klotz.p3 .nr{color:#1b0f04}
+.klotz small{font-size:clamp(9px,1.3vh,13px);opacity:.75;line-height:1.1}
+.klotz b{font:700 clamp(10px,1.7vh,16px)/1.1 Cinzel,Georgia,serif;hyphens:auto;-webkit-hyphens:auto;max-width:100%}
+.klotz.p1,.klotz.p2,.klotz.p3{color:#1b0f04}
+.klotz .mo{font:700 clamp(10px,1.6vh,15px)/1.1 Cinzel,Georgia,serif;padding:1px 6px;border-radius:6px;background:#0009;margin-top:2px}
+.klotz.an{opacity:1;translate:-50% 0}
+/* Hintergrund der Schlussszene: Laufsteg und Publikum weg, Strahlenkranz in Gold */
+.strahlen{position:absolute;left:50%;top:42%;width:160vmax;height:160vmax;translate:-50% -50%;z-index:1;opacity:0;transition:opacity 1.2s;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,#ffc65c22 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 75%);mask:radial-gradient(closest-side,#000 20%,transparent 75%);animation:dreh 60s linear infinite}
+.strahlen::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(closest-side,#ffb45c44,transparent)}
+@keyframes dreh{to{rotate:360deg}}
+#stage .steg,#stage .publikum,#stage .spot.l,#stage .spot.r{transition:opacity 1s}
+#stage.finale .steg,#stage.finale .publikum{opacity:0}
+#stage.finale .spot.l,#stage.finale .spot.r{opacity:.25}
+#stage.finale .strahlen{opacity:1}
+.ansage.oben{top:22%}
+#ende{inset:calc(4vh + clamp(26px,5.4vw,64px) + 30px) 0 auto 0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#ende .go{pointer-events:auto;padding:10px 24px;font-size:16px}
+.gb{margin:0;font:700 clamp(18px,2.6vh,26px) Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 2px 12px #000}
+#musik{position:absolute;left:12px;bottom:12px;z-index:21;width:200px;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 8px 30px #000a;border:1px solid #ffffff22}
+#musik iframe{display:block;width:200px;height:200px}
+#musik span{display:block;padding:4px 8px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Hochformat: Der Player (mindestens 200 × 200) bekommt einen Streifen unten, die Bühne endet darüber */
+@media(max-aspect-ratio:1/1){
+  #stage{bottom:212px}
+  #musik{left:50%;translate:-50% 0;bottom:6px}
+  .klotz small{display:none}
+  .klotz b{font-size:clamp(9px,1.4vh,13px)}
+  .klotz .mo{font-size:clamp(8px,1.25vh,12px);padding:1px 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
 #ton{position:absolute;right:14px;bottom:14px;z-index:21;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#0008;font-size:18px}
 @media(prefers-reduced-motion:reduce){.spot.l,.spot.r,.schild b{animation:none}}
 </style>
@@ -133,6 +145,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="stage">
   <div class="vorhang l"></div><div class="vorhang r"></div>
   <div class="schild"><b>Geilbleiber</b><span>Fashion Week · Wappenrock</span></div>
+  <div class="strahlen"></div>
   <div class="steg"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="boden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17121c"/><stop offset=".6" stop-color="#2c2333"/><stop offset="1" stop-color="#43354a"/></linearGradient></defs>
     <polygon points="40,0 60,0 100,100 0,100" fill="url(#boden)"/>
@@ -154,9 +167,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="layer" id="teaser" hidden>
   <div><h1>Geilbleiber<br>Fashion Week</h1><p>Die Show beginnt nach dem Ende der Abstimmung. Bis dahin: Geil bleiben.</p><a href="../vote/">Noch nicht abgestimmt?</a></div>
 </div>
-<div class="layer" id="ende" hidden>
-  <div><h1>Die Top 6</h1><div class="podest" id="podest"></div><div class="reihe" id="reihe"></div><p class="gb">Geil bleiben!</p><button class="go" id="nochmal">Nochmal ansehen</button></div>
-</div>
+<div class="layer" id="ende" hidden><p class="gb">Geil bleiben!</p><button class="go" id="nochmal">Nochmal ansehen</button></div>
+<div id="musik" hidden><div id="yt"></div><span>♪ Right Said Fred · I'm Too Sexy</span></div>
 <button id="ton" aria-label="Ton aus" title="Ton an oder aus">🔊</button>
 
 <script>window.MODEL3D_ROOT="../";</script>
@@ -172,24 +184,24 @@ const zeit=t=>t/TEMPO, warte=t=>new Promise(r=>setTimeout(r,zeit(t)));
 const komma=x=>x.toFixed(2).replace(".",",");
 /* Pose je Platz vorne am Steg */
 const POSE={6:"EmoteBow",5:"EmoteKiss",4:"EmoteLaugh",3:"EmoteRoar",2:"EmoteFlex",1:"EmoteCheer"};
-let daten=null, mitglieder={}, laeuft=false;
+let daten=null, mitglieder={}, laeuft=false, gelaufen={};
 
-/* Ton: alles synthetisch über WebAudio, keine Dateien */
-let ac=null, leise=false;
-function rauschen(dauer){const b=ac.createBuffer(1,ac.sampleRate*dauer,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=b;return s}
-function knips(){if(!ac||leise)return;const s=rauschen(.05),f=ac.createBiquadFilter(),g=ac.createGain();f.type="highpass";f.frequency.value=2500;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.05);s.connect(f).connect(g).connect(ac.destination);s.start()}
-function wumms(){if(!ac||leise)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(38,t+.45);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start();o.stop(t+.5)}
-function wirbel(dauer){if(!ac||leise)return;const t0=ac.currentTime;for(let t=0;t<dauer;t+=.045){const s=rauschen(.04),f=ac.createBiquadFilter(),g=ac.createGain();f.type="bandpass";f.frequency.value=1800;const v=.04+.22*(t/dauer);g.gain.setValueAtTime(v,t0+t);g.gain.exponentialRampToValueAtTime(.001,t0+t+.04);s.connect(f).connect(g).connect(ac.destination);s.start(t0+t)}}
-function tusch(){if(!ac||leise)return;const t=ac.currentTime,s=rauschen(1.6),f=ac.createBiquadFilter(),g=ac.createGain();f.type="highpass";f.frequency.value=4000;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);s.connect(f).connect(g).connect(ac.destination);s.start();
-  for(const hz of [261.6,329.6,392,523.3]){const o=ac.createOscillator(),og=ac.createGain();o.type="triangle";o.frequency.value=hz;og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.12,t+.03);og.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+1.5)}}
-$("ton").addEventListener("click",()=>{leise=!leise;$("ton").textContent=leise?"🔇":"🔊";$("ton").setAttribute("aria-label",leise?"Ton an":"Ton aus")});
+/* Musik: offizielles Video der Band über den YouTube-Player (sichtbar, mindestens 200 × 200 px nach den YouTube-Bedingungen).
+   Die Seite enthält keine Musikdatei. Startet mit dem Knopf „Show starten“. */
+const VIDEO="u49L-Nu0gGo"; // Right Said Fred – I'm Too Sexy (Kanal Right Said Fred)
+let yt=null, ytBereit=false, leise=false;
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player("yt",{width:200,height:200,videoId:VIDEO,
+  playerVars:{playsinline:1,rel:0,controls:1},events:{onReady:()=>{ytBereit=true}}})};
+function musikLaden(){const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.append(sc)}
+function musikStart(){try{if(!ytBereit)return;yt.seekTo(0,true);leise?yt.mute():yt.unMute();yt.setVolume(85);yt.playVideo()}catch(e){}}
+$("ton").addEventListener("click",()=>{leise=!leise;try{leise?yt?.mute():yt?.unMute()}catch(e){}$("ton").textContent=leise?"🔇":"🔊";$("ton").setAttribute("aria-label",leise?"Ton an":"Ton aus")});
 
 /* Blitzlicht aus dem Publikum */
 let blitzTimer=0;
 function blitze(rate){clearInterval(blitzTimer);if(!rate)return;blitzTimer=setInterval(()=>{for(let i=0;i<rate;i++){if(Math.random()<.5)continue;
   const b=document.createElement("div");b.className="blitz";const links=Math.random()<.5;
   b.style.left=(links?Math.random()*24:76+Math.random()*24)+"vw";b.style.bottom=(2+Math.random()*12)+"vh";
-  $("stage").append(b);knips();setTimeout(()=>b.remove(),400)}},zeit(260))}
+  $("stage").append(b);setTimeout(()=>b.remove(),400)}},zeit(260))}
 
 function ansage(gross,klein=""){const a=$("ansage");a.querySelector("b").textContent=gross;a.querySelector("span").textContent=klein;a.classList.toggle("an",!!gross)}
 
@@ -213,26 +225,27 @@ function vorbereiten(e){
   const items=(m.model.items||[]).filter(i=>i[0]!==19);items.push([19,e.display]);
   return Model3D.mount(inner,{...m.model,items},"live",{}).then(viewer=>({box,viewer})).catch(()=>({box,viewer:null}));
 }
-function setze(box,klasse,dauer){box.style.transitionDuration=zeit(dauer)+"ms";box.classList.remove("hinten","mitte","vorne","ab","falltuer");box.classList.add(klasse)}
+function setze(box,klasse,dauer){box.style.transitionDuration=zeit(dauer)+"ms";box.classList.remove("hinten","mitte","vorne","ab","parken","final","falltuer");box.classList.add(klasse)}
 function weg(p){Model3D.destroy(p.viewer);p.box.remove()}
 
 async function laufen(e,p,{sieg=false}={}){
   p.box.style.transitionDuration="0ms";p.box.classList.add("hinten");p.box.getBoundingClientRect();
   Model3D.play(p.viewer,"Walk");blitze(sieg?3:1);
   setze(p.box,"vorne",4600);await warte(4600);
-  Model3D.play(p.viewer,POSE[e.platz]||"EmoteCheer");blitze(sieg?5:2);wumms();karte(e);
-  if(sieg){tusch();konfetti()}
+  Model3D.play(p.viewer,POSE[e.platz]||"EmoteCheer");blitze(sieg?5:2);karte(e);
+  if(sieg){konfetti()}
   await warte(sieg?5200:3600);
+  gelaufen[e.platz]=p;
   if(sieg){Model3D.play(p.viewer,"EmoteDance");return}
   $("karte").classList.remove("an");blitze(0);
-  Model3D.play(p.viewer,"Walk");setze(p.box,"ab",1300);await warte(1300);weg(p);
+  Model3D.play(p.viewer,"Walk");setze(p.box,"ab",1300);await warte(1300);setze(p.box,"parken",0);
 }
 
 async function flopLaufen(e,p){
   p.box.style.transitionDuration="0ms";p.box.classList.add("hinten");p.box.getBoundingClientRect();
   Model3D.play(p.viewer,"Walk");
   setze(p.box,"mitte",2600);await warte(2600);
-  Model3D.play(p.viewer,"EmoteCry");$("stempel").classList.add("an");wumms();
+  Model3D.play(p.viewer,"EmoteCry");$("stempel").classList.add("an");
   karte(e,true);
   await warte(2600);
   setze(p.box,"falltuer",900);await warte(1000);weg(p);
@@ -250,8 +263,9 @@ function konfetti(){
     if(t<ende)requestAnimationFrame(bild);else x.clearRect(0,0,cv.width,cv.height)})(performance.now());
 }
 
-/* Ablauf: Intro, Platz 6 bis 4, Gag mit dem letzten Platz, Platz 3 und 2, Trommelwirbel, Platz 1 */
+/* Ablauf: Intro, Platz 6 bis 4, Gag mit dem letzten Platz, Platz 3 und 2, Spannungspause, Platz 1, Schlussszene */
 async function show(){
+  if(laeuft)return;
   laeuft=true;$("start").hidden=true;$("ende").hidden=true;
   const plaetze=[...daten.plaetze].sort((a,b)=>b.platz-a.platz);
   const folge=[];
@@ -263,34 +277,74 @@ async function show(){
     const e=folge[i],sieg=!e.flop&&e.platz===1;
     const jetzt=naechstes;naechstes=i+1<folge.length?jetzt.then(()=>vorbereiten(folge[i+1])):null;
     if(sieg){
-      $("stage").classList.add("dunkel");ansage("Und der Wappenrock der Geilbleiber ist …");wirbel(zeit(3800)/1000);await warte(3800);ansage("");
+      $("stage").classList.add("dunkel");ansage("Und der Wappenrock der Geilbleiber ist …");await warte(3800);ansage("");
     }else if(e.flop){
       ansage("Moment …","Wer hat sich denn hier reingeschlichen?");await warte(2200);ansage("");
     }else{
-      ansage(`Platz ${e.platz}`);wumms();await warte(1400);ansage("");
+      ansage(`Platz ${e.platz}`);await warte(1400);ansage("");
     }
     const p=await jetzt;
     if(sieg)$("stage").classList.remove("dunkel");
     if(e.flop)await flopLaufen(e,p);else await laufen(e,p,{sieg});
   }
-  await warte(2500);blitze(0);
-  const modelName=e=>{const m=mitglieder[e.model]||{};return `<b style="font:inherit;color:${CLS[m.classId]||"var(--ink)"}">${esc(e.model)}</b>`};
-  $("reihe").innerHTML=daten.plaetze.filter(e=>e.platz>3).map((e,i)=>`<div class="klein" style="animation-delay:${1.4+i*.2}s"><span class="nr">${e.platz}</span><img src="${esc(e.thumb)}" alt="">
-      <div class="na"><small>${esc(e.grund)}</small><b>${esc(e.muster)}</b><span>Ø ${komma(e.schnitt)} · ${modelName(e)}</span></div></div>`).join("");
-  $("podest").innerHTML=daten.plaetze.filter(e=>e.platz<=3).map(e=>{const m=mitglieder[e.model]||{};
-    return `<div class="stufe p${e.platz}"><img src="${esc(e.thumb)}" alt="">
-      <div class="na"><small>${esc(e.grund)}</small><b>${esc(e.muster)}</b><span>Ø ${komma(e.schnitt)} · <b style="font:inherit;color:${CLS[m.classId]||"var(--ink)"}">${esc(e.model)}</b></span></div>
-      <div class="klotz">${e.platz}</div></div>`}).join("");
-  $("karte").classList.remove("an");$("ende").hidden=false;laeuft=false;
+  await warte(3000);
+  await schluss();
+  laeuft=false;
 }
 
-$("go").addEventListener("click",()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}show()});
-$("nochmal").addEventListener("click",()=>{document.querySelectorAll(".model").forEach(b=>b.remove());$("karte").classList.remove("an");show()});
+/* Schlussszene: alle sechs kommen zurück auf eine Treppe, links Platz 1 (höchste Stufe), rechts Platz 6.
+   x in vw zur Mitte, t Oberkante der Stufe in vh über dem Boden, s Größe des Models. */
+function aufstellung(){
+  const hoch=innerHeight>innerWidth*1.1, n=6;
+  const b=Math.min(hoch?15.5:14,94/n);                     // Breite einer Stufe in vw
+  const stufen=hoch?[38,33,28,23,18,13]:[35,30.5,26,21.5,17,12.5];
+  const box=document.querySelector(".model")?.offsetWidth||300;
+  const s=Math.min(hoch?.5:.44,(b/100*innerWidth*.98)/box);
+  const pos={breite:b};
+  for(let i=0;i<n;i++)pos[i+1]={x:(i-(n-1)/2)*b,t:stufen[i],s};
+  return pos;
+}
+async function schluss(){
+  const st=$("stage"),pos=aufstellung();
+  $("karte").classList.remove("an");blitze(0);
+  st.classList.add("finale");
+  ansage("Die Top 6");$("ansage").classList.add("oben");
+  const posen={1:"EmoteDance",2:"EmoteCheer",3:"EmoteApplaud",4:"EmoteFlex",5:"EmoteCheer",6:"EmoteApplaud"};
+  for(const e of [...daten.plaetze].sort((a,b)=>a.platz-b.platz)){
+    const q=pos[e.platz],p=gelaufen[e.platz];if(!q)continue;
+    const m=mitglieder[e.model]||{},k=document.createElement("div");
+    k.className=`klotz p${e.platz} schluss`;
+    k.style.cssText=`left:calc(50% + ${q.x}vw);width:calc(${pos.breite}vw - 6px);height:${q.t}vh;transition-delay:${(e.platz-1)*90}ms`;
+    k.innerHTML=`<span class="nr">${e.platz}</span><small>${esc(e.grund)}</small><b>${esc(e.muster)}</b><span class="mo" style="color:${CLS[m.classId]||"var(--ink)"}">${esc(e.model)}</span>`;
+    st.append(k);
+    if(p){p.box.classList.remove("hinten","mitte","vorne","ab","parken");p.box.style.transitionDuration=zeit(1600)+"ms";
+      p.box.style.transform=`translate(${q.x}vw,calc(var(--vorne) - ${q.t}vh)) scale(${q.s})`;p.box.classList.add("final");
+      Model3D.play(p.viewer,"Walk")}
+  }
+  await warte(300);document.querySelectorAll(".schluss").forEach(x=>x.classList.add("an"));
+  await warte(1500);
+  for(const e of daten.plaetze){const p=gelaufen[e.platz];if(p)Model3D.play(p.viewer,posen[e.platz]||"EmoteCheer")}
+  konfetti();blitze(3);
+  await warte(2400);ansage("");$("ansage").classList.remove("oben");
+  $("ende").hidden=false;
+  await warte(4000);blitze(0);
+}
+
+function aufraeumen(){
+  $("stage").classList.remove("finale");
+  for(const k in gelaufen)weg(gelaufen[k]);gelaufen={};
+  document.querySelectorAll(".model,.schluss").forEach(b=>b.remove());
+  $("karte").classList.remove("an");blitze(0);
+}
+
+$("go").addEventListener("click",()=>{musikStart();show()});
+$("nochmal").addEventListener("click",()=>{aufraeumen();musikStart();show()});
 
 async function start(){
   try{const g=await (await fetch("../guild.json",{cache:"no-store"})).json();for(const m of g.members)mitglieder[m.name]=m}catch(e){}
   try{const r=await fetch("ergebnis.json",{cache:"no-store"});if(r.ok)daten=await r.json()}catch(e){}
   if(!daten?.plaetze?.length){$("teaser").hidden=false;return}
+  musikLaden();$("musik").hidden=false;
   $("start").hidden=false;$("go").disabled=false;$("go").textContent="Show starten";
 }
 start();
