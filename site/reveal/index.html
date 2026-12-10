@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geilbleiber Fashion Week</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Bekanntgabe der Wappen-Abstimmung als Modenschau: Platz 6 bis 1 laufen über den Laufsteg, dazu ein Gag mit dem letzten Platz.
+   Die Daten kommen aus ergebnis.json (scripts/reveal-daten.py), ohne die Datei zeigt die Seite nur den Teaser. */
+:root{color-scheme:dark;--ink:#f3ead8;--mute:#a59c88;--gold:#ffc65c;--glow:#e8812a;--red:#ff4d5e;
+  --h:min(62vh,600px);   /* Höhe eines Models vorne */
+  --vorne:3vh;           /* Fußpunkt vorne über dem unteren Rand */
+  --horizont:60vh;       /* hinteres Ende des Laufstegs über dem unteren Rand */
+  --steg:min(58vw,760px) /* Breite des Laufstegs vorne */}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#07060a;color:var(--ink);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+
+/* Bühne */
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(90% 60% at 50% 18%,#2a1d33 0%,#120d18 55%,#07060a 100%);transition:filter .8s}
+#stage.dunkel{filter:brightness(.35) saturate(.7)}
+#stage.dunkel .spot.mitte,#stage.dunkel .model,#stage.dunkel .ansage{filter:brightness(2.4)}
+.vorhang{position:absolute;top:0;bottom:0;width:16vw;background:repeating-linear-gradient(90deg,#4a0f1c 0 2.2vw,#2e0812 2.2vw 4.4vw);box-shadow:inset 0 0 40px #000;z-index:1}
+.vorhang.l{left:0;border-right:3px solid #1a0409}.vorhang.r{right:0;border-left:3px solid #1a0409}
+.schild{position:absolute;top:3.5vh;left:50%;translate:-50% 0;text-align:center;z-index:2;white-space:nowrap}
+.schild b{display:block;font:900 clamp(26px,5.4vw,64px)/1 Cinzel,Georgia,serif;letter-spacing:.06em;color:#ffe9c2;text-shadow:0 0 8px #ff9a3c,0 0 22px #ff6a00,0 0 48px #ff4d00;animation:neon 4s infinite}
+.schild span{display:block;margin-top:6px;font:600 clamp(12px,1.6vw,18px) Cinzel,Georgia,serif;letter-spacing:.35em;color:var(--gold);opacity:.85}
+@keyframes neon{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+
+/* Laufsteg als Trapez: hinten schmal am Horizont, vorne breit; Lichterketten an den Kanten (SVG) */
+.steg{position:absolute;left:50%;bottom:0;width:var(--steg);height:var(--horizont);translate:-50% 0;z-index:2;overflow:visible}
+.steg svg{width:100%;height:100%;display:block;overflow:visible}
+.steg .rand{stroke:#ffcf7a;stroke-width:3;stroke-dasharray:2 14;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffae42)}
+/* Scheinwerfer */
+.spot{position:absolute;top:-10vh;width:34vw;height:120vh;background:linear-gradient(#fff6d6aa,#fff2c522 60%,transparent);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(6px);opacity:.45;z-index:3;pointer-events:none;transform-origin:50% 0}
+.spot.l{left:8vw;animation:schwenk 7s ease-in-out infinite alternate}
+.spot.r{right:8vw;animation:schwenk 8s ease-in-out infinite alternate-reverse}
+.spot.mitte{left:50%;translate:-50% 0;width:40vw;opacity:0;transition:opacity .6s;animation:none}
+#stage.dunkel .spot.mitte{opacity:.7}
+#stage.dunkel .spot.l,#stage.dunkel .spot.r{opacity:0}
+@keyframes schwenk{from{rotate:-14deg}to{rotate:16deg}}
+
+/* Publikum mit Blitzlicht */
+.publikum{position:absolute;bottom:0;height:16vh;width:30vw;z-index:6;background:radial-gradient(circle at 10% 70%,#000 0 2.6vh,transparent 2.7vh),radial-gradient(circle at 30% 80%,#000 0 3vh,transparent 3.1vh),radial-gradient(circle at 52% 65%,#000 0 2.4vh,transparent 2.5vh),radial-gradient(circle at 72% 82%,#000 0 3.2vh,transparent 3.3vh),radial-gradient(circle at 90% 70%,#000 0 2.7vh,transparent 2.8vh),linear-gradient(transparent 70%,#000 70%)}
+.publikum.l{left:0}.publikum.r{right:0}
+.blitz{position:absolute;width:16vh;height:16vh;border-radius:50%;background:radial-gradient(#fff 0 6%,#fffbe6aa 14%,transparent 60%);z-index:7;pointer-events:none;animation:blitz .35s ease-out forwards}
+@keyframes blitz{0%{opacity:0;scale:.4}15%{opacity:1;scale:1}100%{opacity:0;scale:1.2}}
+
+/* Models: vorne in voller Größe gerendert, hinten verkleinert */
+.model{position:absolute;left:50%;bottom:var(--vorne);height:var(--h);width:calc(var(--h) * .72);translate:-50% 0;transform-origin:50% 100%;z-index:5;pointer-events:none;opacity:0;transition-property:transform,opacity,filter;transition-timing-function:linear}
+.model.hinten{transform:translateY(calc(var(--vorne) - var(--horizont) + 2vh)) scale(.26);opacity:1}
+.model.mitte{transform:translateY(calc((var(--vorne) - var(--horizont)) * .5)) scale(.6);opacity:1}
+.model.vorne{transform:none;opacity:1}
+.model.ab{transform:translateX(48vw) scale(.8);opacity:0}
+.model.falltuer{transform:translateY(30vh) scale(.5) rotate(-24deg);opacity:0;transition-timing-function:cubic-bezier(.5,0,1,.6)}
+.model>div{position:absolute;inset:0}
+.model::after{content:"";position:absolute;left:12%;right:12%;bottom:-1%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#000c,transparent)}
+
+/* Ansagen und Karten */
+.ansage{position:absolute;left:50%;top:40%;translate:-50% -50%;width:min(92vw,900px);text-align:center;z-index:8;pointer-events:none;opacity:0;transition:opacity .5s,scale .5s;scale:.92}
+.ansage.an{opacity:1;scale:1}
+.ansage b{display:block;font:900 clamp(34px,7vw,96px)/1 Cinzel,Georgia,serif;color:#fff;text-shadow:0 4px 30px #000,0 0 20px #ff8a2a99}
+.ansage span{display:block;margin-top:10px;font:600 clamp(16px,2.4vw,28px) Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 2px 12px #000}
+.karte{position:absolute;right:max(3vw,16px);top:50%;translate:30px -50%;width:min(300px,34vw);padding:16px;border-radius:16px;z-index:8;opacity:0;transition:opacity .45s,translate .45s;
+  background:linear-gradient(160deg,#2a1f30ee,#140f1aee);border:1px solid #ffffff22;box-shadow:0 20px 60px #000a}
+.karte.an{opacity:1;translate:0 -50%}
+.karte .pl{font:900 clamp(30px,4vw,48px)/1 Cinzel,Georgia,serif;color:var(--gold)}
+.karte .pl small{font-size:.45em;letter-spacing:.2em;color:var(--mute);display:block;margin-bottom:2px}
+.karte img{float:right;width:30%;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;border-radius:8px;margin:0 0 6px 10px;border:1px solid #ffffff22}
+.karte .gr{margin-top:8px;color:var(--mute);font-size:14px}
+.karte .mu{font:700 clamp(18px,2vw,24px)/1.15 Cinzel,Georgia,serif}
+.karte .wert{margin-top:8px;font-size:15px}.karte .wert b{font-size:22px;color:var(--gold)}
+.karte .mo{clear:both;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff1a;font-size:15px}
+.karte .mo b{font-family:Cinzel,Georgia,serif;font-size:18px}
+.karte .fan{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#ffc65c22;color:var(--gold);font-size:12px}
+.karte.flop .pl{color:var(--red)}
+/* Hochformat: Karte oben unter dem Schild, Laufsteg breiter */
+@media(max-aspect-ratio:1/1){
+  :root{--h:min(54vh,540px);--horizont:56vh;--steg:94vw}
+  .karte{right:50%;top:calc(4vh + clamp(26px,5.4vw,64px) + 34px);translate:50% -16px;width:min(92vw,420px);padding:12px 14px}
+  .karte.an{translate:50% 0}
+  .karte img{width:22%}
+  .vorhang{width:8vw}
+}
+.stempel{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:9;font:900 clamp(40px,8vw,110px)/1 Cinzel,Georgia,serif;color:var(--red);border:.08em solid var(--red);padding:.1em .3em;border-radius:.12em;rotate:-14deg;opacity:0;scale:3;pointer-events:none;text-shadow:0 0 20px #0008;transition:opacity .15s,scale .25s cubic-bezier(.2,1.6,.4,1)}
+.stempel.an{opacity:.92;scale:1}
+#konfetti{position:absolute;inset:0;z-index:10;pointer-events:none}
+
+/* Start, Teaser, Ende */
+.layer{position:absolute;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 50%,#0008,#000c)}
+.layer h1{margin:0;font:900 clamp(30px,6vw,72px)/1.05 Cinzel,Georgia,serif;color:#ffe9c2;text-shadow:0 0 18px #ff6a00}
+.layer p{color:var(--mute);margin:12px auto 22px;max-width:520px;font-size:17px}
+.go{padding:16px 34px;border-radius:999px;border:0;background:linear-gradient(90deg,#c4501a,#e8812a,#ffc46b);color:#1b0f04;font-weight:700;font-size:20px;box-shadow:0 0 30px #e8812a88}
+.go:disabled{opacity:.6;cursor:wait}
+.layer a{color:var(--gold)}
+#ton{position:absolute;right:14px;bottom:14px;z-index:21;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#0008;font-size:18px}
+@media(prefers-reduced-motion:reduce){.spot.l,.spot.r,.schild b{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="vorhang l"></div><div class="vorhang r"></div>
+  <div class="schild"><b>Geilbleiber</b><span>Fashion Week · Wappenrock</span></div>
+  <div class="steg"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="boden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17121c"/><stop offset=".6" stop-color="#2c2333"/><stop offset="1" stop-color="#43354a"/></linearGradient></defs>
+    <polygon points="40,0 60,0 100,100 0,100" fill="url(#boden)"/>
+    <line x1="50" y1="0" x2="50" y2="100" stroke="#ffffff14" stroke-width=".4" vector-effect="non-scaling-stroke"/>
+    <line class="rand" x1="40.6" y1="0" x2="1.5" y2="100" vector-effect="non-scaling-stroke"/>
+    <line class="rand" x1="59.4" y1="0" x2="98.5" y2="100" vector-effect="non-scaling-stroke"/></svg></div>
+  <div class="spot l"></div><div class="spot r"></div><div class="spot mitte"></div>
+  <div class="publikum l"></div><div class="publikum r"></div>
+  <div class="ansage" id="ansage"><b></b><span></span></div>
+  <div class="karte" id="karte"></div>
+  <div class="stempel" id="stempel">Abgelehnt</div>
+  <canvas id="konfetti"></canvas>
+</div>
+
+<div class="layer" id="start" hidden>
+  <div><h1>Geilbleiber<br>Fashion Week</h1><p>Die Gilde hat abgestimmt. Sechs Models zeigen die besten Wappenröcke, Platz 6 bis 1. Ton an!</p>
+  <button class="go" id="go" disabled>Lädt …</button></div>
+</div>
+<div class="layer" id="teaser" hidden>
+  <div><h1>Geilbleiber<br>Fashion Week</h1><p>Die Show beginnt nach dem Ende der Abstimmung. Bis dahin: Geil bleiben.</p><a href="../vote/">Noch nicht abgestimmt?</a></div>
+</div>
+<div class="layer" id="ende" hidden>
+  <div><h1 id="endeTitel"></h1><p id="endeText"></p><button class="go" id="nochmal">Nochmal ansehen</button></div>
+</div>
+<button id="ton" aria-label="Ton aus" title="Ton an oder aus">🔊</button>
+
+<script>window.MODEL3D_ROOT="../";</script>
+<script src="../model3d.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const CLS={1:"#C69B6D",2:"#F48CBA",3:"#AAD372",4:"#FFF468",5:"#F0F0FF",7:"#2E8FFF",8:"#3FC7EB",9:"#8788EE",11:"#FF7C0A"};
+/* ?tempo=3 spielt die Show dreimal so schnell (zum Prüfen) */
+const TEMPO=Math.max(.25,+(new URLSearchParams(location.search).get("tempo")||1));
+const zeit=t=>t/TEMPO, warte=t=>new Promise(r=>setTimeout(r,zeit(t)));
+const komma=x=>x.toFixed(2).replace(".",",");
+/* Pose je Platz vorne am Steg */
+const POSE={6:"EmoteBow",5:"EmoteKiss",4:"EmoteLaugh",3:"EmoteRoar",2:"EmoteFlex",1:"EmoteCheer"};
+let daten=null, mitglieder={}, laeuft=false;
+
+/* Ton: alles synthetisch über WebAudio, keine Dateien */
+let ac=null, leise=false;
+function rauschen(dauer){const b=ac.createBuffer(1,ac.sampleRate*dauer,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=b;return s}
+function knips(){if(!ac||leise)return;const s=rauschen(.05),f=ac.createBiquadFilter(),g=ac.createGain();f.type="highpass";f.frequency.value=2500;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.05);s.connect(f).connect(g).connect(ac.destination);s.start()}
+function wumms(){if(!ac||leise)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(38,t+.45);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start();o.stop(t+.5)}
+function wirbel(dauer){if(!ac||leise)return;const t0=ac.currentTime;for(let t=0;t<dauer;t+=.045){const s=rauschen(.04),f=ac.createBiquadFilter(),g=ac.createGain();f.type="bandpass";f.frequency.value=1800;const v=.04+.22*(t/dauer);g.gain.setValueAtTime(v,t0+t);g.gain.exponentialRampToValueAtTime(.001,t0+t+.04);s.connect(f).connect(g).connect(ac.destination);s.start(t0+t)}}
+function tusch(){if(!ac||leise)return;const t=ac.currentTime,s=rauschen(1.6),f=ac.createBiquadFilter(),g=ac.createGain();f.type="highpass";f.frequency.value=4000;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);s.connect(f).connect(g).connect(ac.destination);s.start();
+  for(const hz of [261.6,329.6,392,523.3]){const o=ac.createOscillator(),og=ac.createGain();o.type="triangle";o.frequency.value=hz;og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.12,t+.03);og.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+1.5)}}
+$("ton").addEventListener("click",()=>{leise=!leise;$("ton").textContent=leise?"🔇":"🔊";$("ton").setAttribute("aria-label",leise?"Ton an":"Ton aus")});
+
+/* Blitzlicht aus dem Publikum */
+let blitzTimer=0;
+function blitze(rate){clearInterval(blitzTimer);if(!rate)return;blitzTimer=setInterval(()=>{for(let i=0;i<rate;i++){if(Math.random()<.5)continue;
+  const b=document.createElement("div");b.className="blitz";const links=Math.random()<.5;
+  b.style.left=(links?Math.random()*24:76+Math.random()*24)+"vw";b.style.bottom=(2+Math.random()*12)+"vh";
+  $("stage").append(b);knips();setTimeout(()=>b.remove(),400)}},zeit(260))}
+
+function ansage(gross,klein=""){const a=$("ansage");a.querySelector("b").textContent=gross;a.querySelector("span").textContent=klein;a.classList.toggle("an",!!gross)}
+
+function karte(e,flop){
+  const m=mitglieder[e.model]||{}, c=CLS[m.classId]||"var(--ink)";
+  $("karte").className="karte"+(flop?" flop":"");
+  $("karte").innerHTML=`<div class="pl"><small>${flop?"Letzter Platz":"Platz"}</small>${e.platz}</div>
+    <img src="${esc(e.thumb)}" alt="">
+    <div class="gr">${esc(e.grund)}</div><div class="mu">${esc(e.muster)}</div>
+    <div class="wert"><b>Ø ${komma(e.schnitt)}</b> · ${e.stimmen} ${e.stimmen===1?"Stimme":"Stimmen"}</div>
+    <div class="mo">Model: <b style="color:${c}">${esc(e.model)}</b>${e.fan?`<span class="fan">größter Fan</span>`:""}</div>`;
+  requestAnimationFrame(()=>$("karte").classList.add("an"));
+}
+
+/* Ein Model vorbereiten: Viewer unsichtbar hinten aufbauen, Wappenrock tauschen */
+function vorbereiten(e){
+  const m=mitglieder[e.model];
+  const box=document.createElement("div");box.className="model";$("stage").append(box);
+  const inner=document.createElement("div");box.append(inner);
+  if(!m?.model||!Model3D.supported())return Promise.resolve({box,viewer:null});
+  const items=(m.model.items||[]).filter(i=>i[0]!==19);items.push([19,e.display]);
+  return Model3D.mount(inner,{...m.model,items},"live",{}).then(viewer=>({box,viewer})).catch(()=>({box,viewer:null}));
+}
+function setze(box,klasse,dauer){box.style.transitionDuration=zeit(dauer)+"ms";box.classList.remove("hinten","mitte","vorne","ab","falltuer");box.classList.add(klasse)}
+function weg(p){Model3D.destroy(p.viewer);p.box.remove()}
+
+async function laufen(e,p,{sieg=false}={}){
+  p.box.style.transitionDuration="0ms";p.box.classList.add("hinten");p.box.getBoundingClientRect();
+  Model3D.play(p.viewer,"Walk");blitze(sieg?3:1);
+  setze(p.box,"vorne",4600);await warte(4600);
+  Model3D.play(p.viewer,POSE[e.platz]||"EmoteCheer");blitze(sieg?5:2);wumms();karte(e);
+  if(sieg){tusch();konfetti()}
+  await warte(sieg?5200:3600);
+  if(sieg){Model3D.play(p.viewer,"EmoteDance");return}
+  $("karte").classList.remove("an");blitze(0);
+  Model3D.play(p.viewer,"Walk");setze(p.box,"ab",1300);await warte(1300);weg(p);
+}
+
+async function flopLaufen(e,p){
+  p.box.style.transitionDuration="0ms";p.box.classList.add("hinten");p.box.getBoundingClientRect();
+  Model3D.play(p.viewer,"Walk");
+  setze(p.box,"mitte",2600);await warte(2600);
+  Model3D.play(p.viewer,"EmoteCry");$("stempel").classList.add("an");wumms();
+  karte(e,true);
+  await warte(2600);
+  setze(p.box,"falltuer",900);await warte(1000);weg(p);
+  $("stempel").classList.remove("an");$("karte").classList.remove("an");await warte(700);
+}
+
+/* Konfetti in den Farben der Grundfarben und Gold */
+function konfetti(){
+  const cv=$("konfetti"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const farben=["#ffc65c","#ffe9c2","#006391","#9e0036","#3fc7eb","#ffffff","#e8812a"];
+  const teile=Array.from({length:220},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,w:6+Math.random()*7,h:3+Math.random()*4,f:farben[Math.random()*farben.length|0]}));
+  const ende=performance.now()+zeit(7000);
+  (function bild(t){x.clearRect(0,0,cv.width,cv.height);for(const p of teile){p.x+=p.vx;p.y+=p.vy*TEMPO**.5;p.r+=p.vr;p.vx+=(Math.random()-.5)*.1;
+    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.f;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+    if(t<ende)requestAnimationFrame(bild);else x.clearRect(0,0,cv.width,cv.height)})(performance.now());
+}
+
+/* Ablauf: Intro, Platz 6 bis 4, Gag mit dem letzten Platz, Platz 3 und 2, Trommelwirbel, Platz 1 */
+async function show(){
+  laeuft=true;$("start").hidden=true;$("ende").hidden=true;
+  const plaetze=[...daten.plaetze].sort((a,b)=>b.platz-a.platz);
+  const folge=[];
+  for(const e of plaetze){if(e.platz===3&&daten.flop)folge.push({...daten.flop,flop:true});folge.push(e)}
+  let naechstes=vorbereiten(folge[0]);
+  ansage("Die Gilde hat gewählt",`${daten.designs} Wappenröcke · ${daten.personen} Stimmen`);await warte(3200);
+  ansage("");await warte(600);
+  for(let i=0;i<folge.length;i++){
+    const e=folge[i],sieg=!e.flop&&e.platz===1;
+    const jetzt=naechstes;naechstes=i+1<folge.length?jetzt.then(()=>vorbereiten(folge[i+1])):null;
+    if(sieg){
+      $("stage").classList.add("dunkel");ansage("Und der Wappenrock der Geilbleiber ist …");wirbel(zeit(3800)/1000);await warte(3800);ansage("");
+    }else if(e.flop){
+      ansage("Moment …","Wer hat sich denn hier reingeschlichen?");await warte(2200);ansage("");
+    }else{
+      ansage(`Platz ${e.platz}`);wumms();await warte(1400);ansage("");
+    }
+    const p=await jetzt;
+    if(sieg)$("stage").classList.remove("dunkel");
+    if(e.flop)await flopLaufen(e,p);else await laufen(e,p,{sieg});
+  }
+  await warte(2500);blitze(0);
+  const s=daten.plaetze.find(e=>e.platz===1);
+  $("endeTitel").textContent=`${s.grund} · ${s.muster}`;
+  $("endeText").textContent="Der neue Wappenrock der Gilde. Geil bleiben!";
+  $("karte").classList.remove("an");$("ende").hidden=false;laeuft=false;
+}
+
+$("go").addEventListener("click",()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}show()});
+$("nochmal").addEventListener("click",()=>{document.querySelectorAll(".model").forEach(b=>b.remove());$("karte").classList.remove("an");show()});
+
+async function start(){
+  try{const g=await (await fetch("../guild.json",{cache:"no-store"})).json();for(const m of g.members)mitglieder[m.name]=m}catch(e){}
+  try{const r=await fetch("ergebnis.json",{cache:"no-store"});if(r.ok)daten=await r.json()}catch(e){}
+  if(!daten?.plaetze?.length){$("teaser").hidden=false;return}
+  $("start").hidden=false;$("go").disabled=false;$("go").textContent="Show starten";
+}
+start();
+}
+</script>
+</body>
+</html>

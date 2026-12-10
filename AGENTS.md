@@ -17,6 +17,7 @@ Node.js-Skripte, GitHub Action, GitHub Pages, Battle.net API.
 | Talente bauen | `npm run build-talents` (Forever-Bäume aus der Battle.net API, braucht `.env`) |
 | Icons bauen | `npm run build-icons` |
 | Testen | Seite: keine automatischen Tests, Prüfung von Hand: siehe `## Prüfung`. Abstimmungs-API: `python3 -m unittest discover vote-api` |
+| Show zum Ergebnis | `python3 scripts/reveal-daten.py <wappen.json>` schreibt `site/reveal/ergebnis.json` (nicht versioniert). Zur Bekanntgabe: `git add -f site/reveal/ergebnis.json`, committen, pushen. Test schneller mit `site/reveal/?tempo=3` |
 | Abstimmung lokal | `env DATEN=/tmp/wow-vote NAMEN=Heili,Zukk ERGEBNIS_OFFEN=1 ERGEBNIS_DETAILS=1 python3 vote-api/server.py`, Seite `site/vote/?api=http://localhost:8088`. Die Seite braucht den 3D-Spiegel unter `site/modelviewer/live/` samt `vote-wappen/` (lokal nur nach `node scripts/mirror-models.mjs`) |
 
 ## Prüfung
@@ -45,6 +46,7 @@ Noch keine.
 
 Datum und Entscheidung, je eine Zeile. Neueste oben.
 
+- 2026-12-10: Das Ergebnis der Wappen-Abstimmung zeigt eine Modenschau unter `/reveal/`: Platz 6 bis 1 laufen über einen Laufsteg, dazwischen der letzte Platz als Gag (Stempel „Abgelehnt“, Falltür). Jeden Platz trägt die Person, die ihn am höchsten gewertet hat (verteilt von Platz 1 abwärts, jede Person einmal), den letzten Platz die übrige Person. Damit ist die Abstimmung zur Bekanntgabe teilweise nicht mehr anonym, so gewünscht. Bis dahin zeigt die Seite nur einen Teaser, weil `ergebnis.json` erst zur Bekanntgabe ins Repo kommt.
 - 2026-12-09: Zweite Runde der Wappen-Abstimmung unter `/vote/`: 15 feste Wappenröcke, je 5 für die drei besten Grundfarben (Deep ocean, Crimson, Charcoal). Fackel und Rand haben dieselbe Farbe, Randmuster nur Naht (Stitched) oder Runen (Runic). Jede Person wählt ihren Charakter, sieht jedes Design am eigenen 3D-Modell, wertet 1 bis 5 und kann je Design einen Kommentar schreiben (höchstens 280 Zeichen). Die Farbseite ist entfernt, ihre Stimmen bleiben unberührt in `stimmen.json`, die neue Runde nutzt `wappen.json`. Kommentare nennt das Ergebnis nur mit `ERGEBNIS_DETAILS=1`, ohne Namen.
 - 2026-12-09: Das Ergebnis der Abstimmung bleibt bis zum Ende geheim. Die Seite zeigt den Knopf „Ergebnis“ nur mit `?ergebnis`, die API gibt das Ergebnis erst mit `ERGEBNIS_OFFEN: "1"` in `docker-compose.yml` frei. Zum Ansehen: `stimmen.json` vom Pi kopieren und lokal mit `ERGEBNIS_OFFEN=1` starten. `ERGEBNIS_DETAILS=1` zeigt dazu die Wertung jeder Person als Spalte P1, P2, … ohne Namen, sortiert nach Inhalt.
 - 2026-12-08: Die Kachel „Quests“ der Session zählt jede Quest einmal, auch wenn mehrere Spieler sie abgeschlossen haben. Kachel und Zeilen je Spieler zählen nach Zone und Titel: Schritte einer Questreihe (Elixier der Pein 517 und 524) zählen als eine Quest. Session vom 7.12.: Kachel 16 statt 88, Wladimir 14 statt 20.

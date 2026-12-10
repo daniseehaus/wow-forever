@@ -12,3 +12,6 @@ site/feed.json
 site/guild.json
 site/guild-feed.json
 site/quest-log.json
+
+# Ergebnis der Wappen-Abstimmung: erst zur Bekanntgabe committen (git add -f)
+site/reveal/ergebnis.json

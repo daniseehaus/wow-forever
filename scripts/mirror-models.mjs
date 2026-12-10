@@ -37,7 +37,9 @@ const HEADERS = {
   'Accept-Encoding': 'gzip, deflate, br',
 };
 // Diese Animationen bietet die Seite an. Der Viewer lädt manche davon erst beim Abspielen.
-const ANIMATIONS = ['Stand', 'EmoteWave', 'EmoteCheer', 'EmoteDance', 'EmoteLaugh', 'EmoteRoar', 'Run'];
+// Gehen bis Applaus braucht die Show der Wappen-Abstimmung (site/reveal/).
+const ANIMATIONS = ['Stand', 'EmoteWave', 'EmoteCheer', 'EmoteDance', 'EmoteLaugh', 'EmoteRoar', 'Run',
+  'Walk', 'EmoteFlex', 'EmoteKiss', 'EmoteBow', 'EmoteCry', 'EmoteApplaud'];
 const MANIFEST = new URL('.model-cache/manifest.json', root);
 // Erhöhen, wenn sich die Schnappschüsse ändern sollen. Ändert den 3D-Stand und erzwingt ein neues Spiegeln.
 const SNAP_VERSION = 1;
