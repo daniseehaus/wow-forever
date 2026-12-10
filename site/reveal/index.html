@@ -126,13 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ende{inset:calc(4vh + clamp(26px,5.4vw,64px) + 30px) 0 auto 0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 #ende .go{pointer-events:auto;padding:10px 24px;font-size:16px}
 .gb{margin:0;font:700 clamp(18px,2.6vh,26px) Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 2px 12px #000}
-#musik{position:absolute;left:12px;bottom:12px;z-index:21;width:200px;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 8px 30px #000a;border:1px solid #ffffff22}
-#musik iframe{display:block;width:200px;height:200px}
-#musik span{display:block;padding:4px 8px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Hochformat: Der Player (mindestens 200 × 200) bekommt einen Streifen unten, die Bühne endet darüber */
 @media(max-aspect-ratio:1/1){
-  #stage{bottom:212px}
-  #musik{left:50%;translate:-50% 0;bottom:6px}
   .klotz small{display:none}
   .klotz b{font-size:clamp(9px,1.4vh,13px)}
   .klotz .mo{font-size:clamp(8px,1.25vh,12px);padding:1px 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -168,7 +162,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div><h1>Geilbleiber<br>Fashion Week</h1><p>Die Show beginnt nach dem Ende der Abstimmung. Bis dahin: Geil bleiben.</p><a href="../vote/">Noch nicht abgestimmt?</a></div>
 </div>
 <div class="layer" id="ende" hidden><p class="gb">Geil bleiben!</p><button class="go" id="nochmal">Nochmal ansehen</button></div>
-<div id="musik" hidden><div id="yt"></div><span>♪ Right Said Fred · I'm Too Sexy</span></div>
+<audio id="song" src="song.mp3" preload="auto"></audio>
 <button id="ton" aria-label="Ton aus" title="Ton an oder aus">🔊</button>
 
 <script>window.MODEL3D_ROOT="../";</script>
@@ -186,15 +180,11 @@ const komma=x=>x.toFixed(2).replace(".",",");
 const POSE={6:"EmoteBow",5:"EmoteKiss",4:"EmoteLaugh",3:"EmoteRoar",2:"EmoteFlex",1:"EmoteCheer"};
 let daten=null, mitglieder={}, laeuft=false, gelaufen={};
 
-/* Musik: offizielles Video der Band über den YouTube-Player (sichtbar, mindestens 200 × 200 px nach den YouTube-Bedingungen).
-   Die Seite enthält keine Musikdatei. Startet mit dem Knopf „Show starten“. */
-const VIDEO="u49L-Nu0gGo"; // Right Said Fred – I'm Too Sexy (Kanal Right Said Fred)
-let yt=null, ytBereit=false, leise=false;
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player("yt",{width:200,height:200,videoId:VIDEO,
-  playerVars:{playsinline:1,rel:0,controls:1},events:{onReady:()=>{ytBereit=true}}})};
-function musikLaden(){const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.append(sc)}
-function musikStart(){try{if(!ytBereit)return;yt.seekTo(0,true);leise?yt.mute():yt.unMute();yt.setVolume(85);yt.playVideo()}catch(e){}}
-$("ton").addEventListener("click",()=>{leise=!leise;try{leise?yt?.mute():yt?.unMute()}catch(e){}$("ton").textContent=leise?"🔇":"🔊";$("ton").setAttribute("aria-label",leise?"Ton an":"Ton aus")});
+/* Musik: eigenes Lied (song.mp3) im Hintergrund, startet mit dem Knopf „Show starten“ */
+let leise=false;
+const song=$("song");
+function musikStart(){try{song.currentTime=0;song.volume=.85;song.muted=leise;song.play().catch(()=>{})}catch(e){}}
+$("ton").addEventListener("click",()=>{leise=!leise;song.muted=leise;$("ton").textContent=leise?"🔇":"🔊";$("ton").setAttribute("aria-label",leise?"Ton an":"Ton aus")});
 
 /* Blitzlicht aus dem Publikum */
 let blitzTimer=0;
@@ -344,7 +334,6 @@ async function start(){
   try{const g=await (await fetch("../guild.json",{cache:"no-store"})).json();for(const m of g.members)mitglieder[m.name]=m}catch(e){}
   try{const r=await fetch("ergebnis.json",{cache:"no-store"});if(r.ok)daten=await r.json()}catch(e){}
   if(!daten?.plaetze?.length){$("teaser").hidden=false;return}
-  musikLaden();$("musik").hidden=false;
   $("start").hidden=false;$("go").disabled=false;$("go").textContent="Show starten";
 }
 start();
