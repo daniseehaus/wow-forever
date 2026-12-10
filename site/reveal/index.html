@@ -53,7 +53,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes blitz{0%{opacity:0;scale:.4}15%{opacity:1;scale:1}100%{opacity:0;scale:1.2}}
 
 /* Models: vorne in voller Größe gerendert, hinten verkleinert */
-.model{position:absolute;left:50%;bottom:var(--vorne);height:var(--h);width:calc(var(--h) * 1.2);translate:-50% 0;transform-origin:50% 100%;z-index:5;pointer-events:none;opacity:0;transition-property:transform,opacity,filter;transition-timing-function:linear}
+/* Jede Figur ist herausgezoomt (Kamera 1,3-mal weiter weg, ZOOM im Skript), ihre Bühne im selben Maß größer:
+   gleich große Figur mit Luft nach oben und zur Seite. --luft: Abstand der Füße zum unteren Rand der Bühne. */
+.model{--zoom:1.3;--luft:.15;position:absolute;left:50%;bottom:calc(var(--vorne) - var(--h) * var(--luft));height:calc(var(--h) * var(--zoom));width:calc(var(--h) * 1.2 * var(--zoom));translate:-50% 0;transform-origin:50% calc(100% - var(--h) * var(--luft));z-index:5;pointer-events:none;opacity:0;transition-property:transform,opacity,filter;transition-timing-function:linear}
 .model.hinten{transform:translateY(calc(var(--vorne) - var(--horizont) + 2vh)) scale(.26);opacity:1}
 .model.mitte{transform:translateY(calc((var(--vorne) - var(--horizont)) * .5)) scale(.6);opacity:1}
 .model.vorne{transform:none;opacity:1}
@@ -63,12 +65,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .model.final{opacity:1;transition-timing-function:cubic-bezier(.25,.8,.35,1)}
 .model.falltuer{transform:translateY(30vh) scale(.5) rotate(-24deg);opacity:0;transition-timing-function:cubic-bezier(.5,0,1,.6)}
 .model>div{position:absolute;inset:0}
-.model::after{content:"";position:absolute;left:12%;right:12%;bottom:-1%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#000c,transparent)}
+.model::after{content:"";position:absolute;left:30%;right:30%;bottom:calc(var(--h) * (var(--luft) - .025));height:calc(var(--h) * .05);border-radius:50%;background:radial-gradient(closest-side,#000c,transparent)}
 
 /* Ansagen und Karten */
 .ansage{position:absolute;left:50%;top:40%;translate:-50% -50%;width:min(92vw,900px);text-align:center;z-index:8;pointer-events:none;opacity:0;transition:opacity .5s,scale .5s;scale:.92}
 .ansage.an{opacity:1;scale:1}
 .ansage b{display:block;font:900 clamp(34px,7vw,96px)/1 Cinzel,Georgia,serif;color:#fff;text-shadow:0 4px 30px #000,0 0 20px #ff8a2a99}
+.ansage.satz b{font-size:clamp(26px,4.6vw,64px);line-height:1.15}
+.ansage.satz em{font-style:normal;color:var(--red);text-shadow:0 0 18px #ff4d5e99,0 4px 30px #000}
 .ansage span{display:block;margin-top:10px;font:600 clamp(16px,2.4vw,28px) Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 2px 12px #000}
 .karte{position:absolute;right:max(3vw,16px);top:50%;translate:30px -50%;width:min(300px,34vw);padding:16px;border-radius:16px;z-index:8;opacity:0;transition:opacity .45s,translate .45s;
   background:linear-gradient(160deg,#2a1f30ee,#140f1aee);border:1px solid #ffffff22;box-shadow:0 20px 60px #000a}
@@ -203,6 +207,7 @@ const TEMPO=Math.max(.25,+(new URLSearchParams(location.search).get("tempo")||1)
 const zeit=t=>t/TEMPO, warte=t=>new Promise(r=>setTimeout(r,zeit(t)));
 const komma=x=>x.toFixed(2).replace(".",",");
 /* Pose je Platz vorne am Steg */
+const ZOOM=1.3; // wie --zoom im CSS
 const POSE={6:"EmoteBow",5:"EmoteKiss",4:"EmoteLaugh",3:"EmoteRoar",2:"EmoteFlex",1:"EmoteCheer"};
 let daten=null, mitglieder={}, laeuft=false, gelaufen={};
 
@@ -222,6 +227,10 @@ function blitze(rate){clearInterval(blitzTimer);if(!rate)return;blitzTimer=setIn
   b.style.left=(links?Math.random()*24:76+Math.random()*24)+"vw";b.style.bottom=(2+Math.random()*12)+"vh";
   $("stage").append(b);setTimeout(()=>b.remove(),400)}},zeit(260))}
 
+/* Volk im Akkusativ, für Frauen die weibliche Form: diesen Untoten, diesen Orc, diese Trollin */
+function volk(r,weiblich){r=String(r||"Gast");
+  if(weiblich){const f={Orc:"Orcin",Troll:"Trollin",Tauren:"Taurin",Untoter:"Untote",Himmelsgeborener:"Himmelsgeborene",Goblin:"Goblin",Blutelf:"Blutelfe"};return f[r]||r}
+  return r.endsWith("er")?r.slice(0,-2)+"en":r==="Blutelf"?"Blutelfen":r}
 function ansage(gross,klein=""){const a=$("ansage");a.querySelector("b").textContent=gross;a.querySelector("span").textContent=klein;a.classList.toggle("an",!!gross)}
 
 function karte(e,flop){
@@ -242,7 +251,7 @@ function vorbereiten(e){
   const inner=document.createElement("div");box.append(inner);
   if(!m?.model||!Model3D.supported())return Promise.resolve({box,viewer:null});
   const items=(m.model.items||[]).filter(i=>i[0]!==19);items.push([19,e.display]);
-  return Model3D.mount(inner,{...m.model,items},"live",{}).then(viewer=>({box,viewer})).catch(()=>({box,viewer:null}));
+  return Model3D.mount(inner,{...m.model,items},"live",{}).then(viewer=>{try{viewer.renderer.distance*=ZOOM}catch(e){}return{box,viewer}}).catch(()=>({box,viewer:null}));
 }
 function setze(box,klasse,dauer){box.style.transitionDuration=zeit(dauer)+"ms";box.classList.remove("hinten","mitte","vorne","ab","parken","final","falltuer");box.classList.add(klasse)}
 function weg(p){Model3D.destroy(p.viewer);p.box.remove()}
@@ -266,9 +275,15 @@ async function flopLaufen(e,p){
   setze(p.box,"mitte",2600);await warte(2600);
   Model3D.play(p.viewer,"EmoteCry");$("stempel").classList.add("an");
   karte(e,true);
-  await warte(2600);
+  await warte(1200);
+  $("stempel").classList.remove("an");
+  const m=mitglieder[e.model]||{}, w=m.gender==="FEMALE"||m.model?.gender===1;
+  $("ansage").classList.add("satz");
+  $("ansage").querySelector("b").innerHTML=`Security, entfernen Sie ${w?"diese":"diesen"} <em>${esc(volk(m.race,w))}</em>!`;
+  $("ansage").querySelector("span").textContent="";$("ansage").classList.add("an");
+  await warte(2800);
   setze(p.box,"falltuer",900);await warte(1000);weg(p);
-  $("stempel").classList.remove("an");$("karte").classList.remove("an");await warte(700);
+  ansage("");$("ansage").classList.remove("satz");$("karte").classList.remove("an");await warte(700);
 }
 
 /* Countdown vor Platz 1: 3, 2, 1 groß mit Ring, Blitzlicht und Wackeln, zum Schluss ein weißer Blitz */
@@ -315,7 +330,7 @@ async function show(){
     if(sieg){
       $("stage").classList.add("dunkel");await warte(600);await countdown();
     }else if(e.flop){
-      ansage("Moment …","Wer hat sich denn hier reingeschlichen?");await warte(2200);ansage("");
+      await warte(800);
     }else{
       ansage(`Platz ${e.platz}`);await warte(1400);ansage("");
     }
@@ -336,7 +351,7 @@ function aufstellung(){
   const stufen=hoch?[38,33,28,23,18,13]:[35,30.5,26,21.5,17,12.5];
   const box=document.querySelector(".model")?.offsetWidth||300;
   // Die Figur selbst ist etwa 40 % so breit wie ihre Bühne, der Rest ist Platz für Arme und Gesten
-  const s=Math.min(hoch?.5:.44,(b/100*innerWidth*.95)/(box*.4));
+  const s=Math.min(hoch?.5:.44,(b/100*innerWidth*.95)/(box*.4/ZOOM));
   const pos={breite:b};
   for(let i=0;i<n;i++)pos[i+1]={x:(i-(n-1)/2)*b,t:stufen[i],s};
   return pos;
