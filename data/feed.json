@@ -164,7 +164,7 @@
   },
   "wladimir-klatschko": {
    "level": 31,
-   "lastLogin": 1796681694000,
+   "lastLogin": 1796862362000,
    "items": {
     "HEAD": 7048,
     "SHOULDER": 279842,
@@ -178,8 +178,7 @@
     "FINGER_1": 273032,
     "FINGER_2": 17694,
     "BACK": 3582,
-    "MAIN_HAND": 16886,
-    "OFF_HAND": 7002,
+    "MAIN_HAND": 271766,
     "RANGED": 3041,
     "AMMO": 2516
    },
@@ -196,8 +195,7 @@
     "FINGER_1": 31,
     "FINGER_2": 28,
     "BACK": 18,
-    "MAIN_HAND": 32,
-    "OFF_HAND": 29,
+    "MAIN_HAND": 33,
     "RANGED": 31,
     "AMMO": 5
    },
@@ -214,8 +212,7 @@
     "FINGER_1": "Siegelring des Knochenbinders",
     "FINGER_2": "Band der Faust",
     "BACK": "Säurefester Umhang",
-    "MAIN_HAND": "Gesetzlosensäbel",
-    "OFF_HAND": "Arktischer Rundschild",
+    "MAIN_HAND": "Wuchthammer",
     "RANGED": "Donnerbüchse \"Magierauge\"",
     "AMMO": "Leichtes Geschoss"
    },
@@ -260,8 +257,8 @@
     3041
    ],
    "profs": {
-    "Mining": 136,
-    "Blacksmithing": 97,
+    "Mining": 149,
+    "Blacksmithing": 110,
     "Cooking": 3,
     "First Aid": 1
    },
