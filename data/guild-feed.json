@@ -644,7 +644,7 @@
    "classId": 2,
    "rank": 1,
    "level": 53,
-   "lastLogin": 1796851721000,
+   "lastLogin": 1796899564000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -657,7 +657,7 @@
     "WRIST": 281301,
     "HANDS": 276733,
     "FINGER_1": 11118,
-    "FINGER_2": 11987,
+    "FINGER_2": 17768,
     "TRINKET_1": 276744,
     "TRINKET_2": 270225,
     "BACK": 19121,
@@ -676,7 +676,7 @@
     "WRIST": 49,
     "HANDS": 52,
     "FINGER_1": 47,
-    "FINGER_2": 43,
+    "FINGER_2": 49,
     "TRINKET_1": 55,
     "TRINKET_2": 51,
     "BACK": 51,
@@ -701,7 +701,8 @@
     62013,
     62031,
     62006,
-    61998
+    61998,
+    855
    ],
    "names": {
     "HEAD": "Mugthols Helm",
@@ -715,7 +716,7 @@
     "WRIST": "Opferfesseln",
     "HANDS": "Handschutz der Kontrolle",
     "FINGER_1": "Archaedischer Stein des Kanalisierers",
-    "FINGER_2": "Iridiumreif der Bestie",
+    "FINGER_2": "Ring der Waldsaat",
     "TRINKET_1": "Zarlas Knabberbeutel",
     "TRINKET_2": "Juwel des Wachbefehlshabers",
     "BACK": "Umhang des tiefen Waldlands",
@@ -780,7 +781,8 @@
     276744,
     270225,
     19121,
-    281301
+    281301,
+    17768
    ]
   },
   "wladimir-klatschko": {
@@ -7017,6 +7019,15 @@
    "ilvl": 62,
    "prev": 55,
    "prevName": "Kopfschutz des Großknechts"
+  },
+  {
+   "t": 1796898261000,
+   "key": "lokk-eidlöter",
+   "type": "achievement",
+   "id": 855,
+   "name": "Erforscht die Mondlichtung",
+   "desc": "Erforscht die Mondlichtung und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135758.jpg"
   }
  ]
 }
