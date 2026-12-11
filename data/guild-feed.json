@@ -894,7 +894,7 @@
    "classId": 9,
    "rank": 1,
    "level": 53,
-   "lastLogin": 1797010642000,
+   "lastLogin": 1797022156000,
    "items": {
     "HEAD": 10041,
     "NECK": 279833,
@@ -955,7 +955,8 @@
     62013,
     62018,
     62029,
-    855
+    855,
+    62006
    ],
    "names": {
     "HEAD": "Traumzwirnreif",
