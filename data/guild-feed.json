@@ -893,16 +893,16 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 52,
-   "lastLogin": 1797002944000,
+   "level": 53,
+   "lastLogin": 1797010642000,
    "items": {
     "HEAD": 10041,
-    "NECK": 7722,
+    "NECK": 279833,
     "SHOULDER": 7684,
     "SHIRT": 270334,
     "CHEST": 10021,
     "WAIST": 273039,
-    "LEGS": 7062,
+    "LEGS": 279826,
     "FEET": 20641,
     "WRIST": 11469,
     "HANDS": 10018,
@@ -917,12 +917,12 @@
    },
    "ilvls": {
     "HEAD": 50,
-    "NECK": 44,
+    "NECK": 55,
     "SHOULDER": 35,
     "SHIRT": 1,
     "CHEST": 45,
     "WAIST": 34,
-    "LEGS": 39,
+    "LEGS": 55,
     "FEET": 45,
     "WRIST": 47,
     "HANDS": 45,
@@ -937,8 +937,8 @@
    },
    "profs": {
     "Tailoring": 230,
-    "Herbalism": 291,
-    "Cooking": 291,
+    "Herbalism": 293,
+    "Cooking": 300,
     "Fishing": 213,
     "First Aid": 136
    },
@@ -959,12 +959,12 @@
    ],
    "names": {
     "HEAD": "Traumzwirnreif",
-    "NECK": "Triunen-Amulett",
+    "NECK": "Schnallengürtel des Kuriers",
     "SHOULDER": "Blutmagier-Mantel",
     "SHIRT": "Schweißbeflecktes Hemd",
     "CHEST": "Traumzwirnweste",
     "WAIST": "Seuchenblattseil",
-    "LEGS": "Purpurrote Seidenpantalons",
+    "LEGS": "Hose des Sumpfbewohners",
     "FEET": "Südmeermojostiefel",
     "WRIST": "Blutbandarmschienen",
     "HANDS": "Rote Magiestoffhandschuhe",
@@ -1032,7 +1032,9 @@
     10041,
     270225,
     19121,
-    19115
+    19115,
+    279833,
+    279826
    ]
   },
   "pawris-hilton": {
@@ -7060,6 +7062,34 @@
    "from": 51,
    "to": 52,
    "max": false
+  },
+  {
+   "t": 1797010642000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 52,
+   "to": 53,
+   "max": false
+  },
+  {
+   "t": 1797010642000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 279833,
+   "name": "Schnallengürtel des Kuriers",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133302.jpg",
+   "slot": "Hals",
+   "ilvl": 55,
+   "prev": 44,
+   "prevName": "Triunen-Amulett"
+  },
+  {
+   "t": 1797010642000,
+   "key": "dennis-dotalot",
+   "type": "prof",
+   "name": "Cooking",
+   "skill": 300
   }
  ]
 }
