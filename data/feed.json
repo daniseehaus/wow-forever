@@ -163,13 +163,13 @@
    "guild": "Geilbleiber"
   },
   "wladimir-klatschko": {
-   "level": 31,
-   "lastLogin": 1796862362000,
+   "level": 32,
+   "lastLogin": 1797034427000,
    "items": {
     "HEAD": 7048,
     "SHOULDER": 279842,
     "SHIRT": 6125,
-    "CHEST": 6627,
+    "CHEST": 2870,
     "WAIST": 6460,
     "LEGS": 250494,
     "FEET": 14742,
@@ -186,7 +186,7 @@
     "HEAD": 29,
     "SHOULDER": 36,
     "SHIRT": 1,
-    "CHEST": 23,
+    "CHEST": 29,
     "WAIST": 22,
     "LEGS": 25,
     "FEET": 24,
@@ -203,7 +203,7 @@
     "HEAD": "Azurblaue Seidenkapuze",
     "SHOULDER": "Kampfschiftung",
     "SHIRT": "Muskelprotzharnisch",
-    "CHEST": "Mutantenschuppenbrustplatte",
+    "CHEST": "Leuchtende silberne Brustplatte",
     "WAIST": "Kobrahns Griff",
     "LEGS": "Kettengamaschen des Gardisten",
     "FEET": "Titanische Stiefel",
@@ -254,11 +254,12 @@
     279842,
     251965,
     273032,
-    3041
+    3041,
+    2870
    ],
    "profs": {
-    "Mining": 149,
-    "Blacksmithing": 110,
+    "Mining": 152,
+    "Blacksmithing": 137,
     "Cooking": 3,
     "First Aid": 1
    },
@@ -4593,6 +4594,34 @@
    "type": "prof",
    "name": "Cooking",
    "skill": 225
+  },
+  {
+   "t": 1797034427000,
+   "key": "wladimir-klatschko",
+   "type": "level",
+   "from": 31,
+   "to": 32,
+   "max": false
+  },
+  {
+   "t": 1797034427000,
+   "key": "wladimir-klatschko",
+   "type": "item",
+   "id": 2870,
+   "name": "Leuchtende silberne Brustplatte",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132750.jpg",
+   "slot": "Brust",
+   "ilvl": 29,
+   "prev": 23,
+   "prevName": "Mutantenschuppenbrustplatte"
+  },
+  {
+   "t": 1797034427000,
+   "key": "wladimir-klatschko",
+   "type": "prof",
+   "name": "Mining",
+   "skill": 152
   }
  ]
 }
