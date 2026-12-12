@@ -260,6 +260,8 @@ body:has(#teaser:not([hidden])) #ton{display:none}
 </style>
 </head>
 <body>
+<!-- Hotfix 12.12.: Show gesperrt, bis der Absturz auf Handys behoben ist. Mit ?intern läuft sie zum Prüfen. -->
+<div id="brb" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#07060a;color:#ffe9c2;font:900 clamp(60px,18vw,200px)/1 Cinzel,Georgia,serif;text-shadow:0 0 8px #ff9a3c,0 0 22px #ff6a00">BRB</div>
 <div id="stage">
   <div class="vorhang l"></div><div class="vorhang r"></div>
   <div class="schild"><b>Geilbleiber</b><span>Fashion Week · Wappenrock</span></div>
@@ -744,7 +746,7 @@ async function start(){
     await schluss();laeuft=false;
   }
 }
-start();
+if(PARAM.has("intern")){$("brb").remove();start()}
 }
 </script>
 </body>
