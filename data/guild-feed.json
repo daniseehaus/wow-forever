@@ -469,7 +469,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797030080000,
+   "lastLogin": 1797079913000,
    "items": {
     "HEAD": 16731,
     "NECK": 19159,
@@ -478,7 +478,7 @@
     "CHEST": 15413,
     "WAIST": 226986,
     "LEGS": 12935,
-    "FEET": 14621,
+    "FEET": 13381,
     "WRIST": 226985,
     "HANDS": 226990,
     "FINGER_1": 260216,
@@ -550,7 +550,7 @@
     "CHEST": "Verschnörkelte Adamantbrustplatte",
     "WAIST": "Hüftschutz der Seelenschmiede",
     "LEGS": "Kriegsmeisterbeinschützer",
-    "FEET": "Sabatons des Totenwächters",
+    "FEET": "Meisterkanonier-Stiefel",
     "WRIST": "Handgelenksschützer der Seelenschmiede",
     "HANDS": "Handschützer der Seelenschmiede",
     "FINGER_1": "Ouroborosring",
@@ -635,7 +635,8 @@
     12935,
     19812,
     16731,
-    272440
+    272440,
+    13381
    ]
   },
   "lokk-eidlöter": {
@@ -7235,6 +7236,19 @@
    "type": "prof",
    "name": "Herbalism",
    "skill": 300
+  },
+  {
+   "t": 1797079913000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 13381,
+   "name": "Meisterkanonier-Stiefel",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132590.jpg",
+   "slot": "Füße",
+   "ilvl": 61,
+   "prev": 61,
+   "prevName": "Sabatons des Totenwächters"
   }
  ]
 }
