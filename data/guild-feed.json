@@ -895,8 +895,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 53,
-   "lastLogin": 1797040766000,
+   "level": 54,
+   "lastLogin": 1797100314000,
    "items": {
     "HEAD": 10041,
     "NECK": 279833,
@@ -938,7 +938,7 @@
     "RANGED": 43
    },
    "profs": {
-    "Tailoring": 230,
+    "Tailoring": 235,
     "Herbalism": 300,
     "Cooking": 300,
     "Fishing": 213,
@@ -7249,6 +7249,14 @@
    "ilvl": 61,
    "prev": 61,
    "prevName": "Sabatons des Totenwächters"
+  },
+  {
+   "t": 1797100314000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 53,
+   "to": 54,
+   "max": false
   }
  ]
 }
