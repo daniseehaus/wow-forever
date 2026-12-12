@@ -155,6 +155,10 @@ window.Model3D = (() => {
   // Der Viewer ruft draw(t) in jedem Bild auf. Hier zeichnet er höchstens fps-mal pro Sekunde
   // und gar nicht, solange seine Bühne weit außerhalb des Bildes liegt.
   // draw(t) rechnet mit dem Abstand zum letzten Bild. Ausgelassene Bilder ändern das Tempo der Animation nicht.
+  // pause(true) hält alle Viewer an (zum Beispiel die Show unter /reveal/), pause(false) lässt sie weiterlaufen.
+  let angehalten = false;
+  function pause(an) { angehalten = !!an; }
+
   function pace(viewer, box, fps) {
     const r = viewer.renderer;
     if (typeof r?.draw !== 'function') return;
@@ -165,7 +169,7 @@ window.Model3D = (() => {
     io?.observe(box);
     viewer.box = box;
     r.draw = (t) => {
-      if (box.inView === false) { paused = true; return; }
+      if (box.inView === false || angehalten) { paused = true; return; }
       // 2 ms Spielraum: Die Zeitstempel der Bilder schwanken leicht.
       if (t - last < frame - 2) return;
       // Nach einer Pause läuft die Animation dort weiter, wo sie stand.
@@ -192,5 +196,5 @@ window.Model3D = (() => {
     }
   }
 
-  return { supported, mount, play, destroy };
+  return { supported, mount, play, destroy, pause };
 })();

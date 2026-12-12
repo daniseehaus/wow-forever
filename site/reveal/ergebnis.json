@@ -1,0 +1,399 @@
+{
+ "stand": "2026-12-12T08:16",
+ "personen": 7,
+ "designs": 15,
+ "plaetze": [
+  {
+   "platz": 1,
+   "nummer": 15,
+   "grund": "Charcoal",
+   "muster": "Goldnaht",
+   "display": 9950150,
+   "thumb": "../vote/wappen/15.jpg",
+   "schnitt": 3.86,
+   "stimmen": 7,
+   "model": "Wladimir",
+   "fan": true
+  },
+  {
+   "platz": 2,
+   "nummer": 2,
+   "grund": "Deep ocean",
+   "muster": "Goldnaht",
+   "display": 9950020,
+   "thumb": "../vote/wappen/02.jpg",
+   "schnitt": 3.43,
+   "stimmen": 7,
+   "model": "Zukk",
+   "fan": true
+  },
+  {
+   "platz": 3,
+   "nummer": 12,
+   "grund": "Charcoal",
+   "muster": "Goldrunen",
+   "display": 9950120,
+   "thumb": "../vote/wappen/12.jpg",
+   "schnitt": 3.43,
+   "stimmen": 7,
+   "model": "Heili",
+   "fan": false
+  },
+  {
+   "platz": 4,
+   "nummer": 6,
+   "grund": "Crimson",
+   "muster": "Goldnaht",
+   "display": 9950060,
+   "thumb": "../vote/wappen/06.jpg",
+   "schnitt": 3.29,
+   "stimmen": 7,
+   "model": "Pavel",
+   "fan": true
+  },
+  {
+   "platz": 5,
+   "nummer": 5,
+   "grund": "Deep ocean",
+   "muster": "Goldrunen",
+   "display": 9950050,
+   "thumb": "../vote/wappen/05.jpg",
+   "schnitt": 3.14,
+   "stimmen": 7,
+   "model": "Bernhard",
+   "fan": false
+  },
+  {
+   "platz": 6,
+   "nummer": 8,
+   "grund": "Crimson",
+   "muster": "Goldrunen",
+   "display": 9950080,
+   "thumb": "../vote/wappen/08.jpg",
+   "schnitt": 3.0,
+   "stimmen": 7,
+   "model": "Dennis",
+   "fan": true
+  },
+  {
+   "platz": 7,
+   "nummer": 3,
+   "grund": "Deep ocean",
+   "muster": "Silberrunen",
+   "display": 9950030,
+   "thumb": "../vote/wappen/03.jpg",
+   "schnitt": 2.86,
+   "stimmen": 7,
+   "model": "Orkward",
+   "fan": true
+  }
+ ],
+ "flop": {
+  "platz": 15,
+  "nummer": 10,
+  "grund": "Crimson",
+  "muster": "Weinnaht",
+  "display": 9950100,
+  "thumb": "../vote/wappen/10.jpg",
+  "schnitt": 1.86,
+  "stimmen": 7,
+  "model": "Dennis",
+  "fan": true
+ },
+ "namen": [
+  "Bernhard",
+  "Dennis",
+  "Heili",
+  "Orkward",
+  "Pavel",
+  "Wladimir",
+  "Zukk"
+ ],
+ "alle": [
+  {
+   "platz": 1,
+   "nummer": 15,
+   "grund": "Charcoal",
+   "muster": "Goldnaht",
+   "display": 9950150,
+   "thumb": "../vote/wappen/15.jpg",
+   "schnitt": 3.86,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 5,
+    "Wladimir": 5,
+    "Orkward": 3,
+    "Dennis": 3,
+    "Heili": 5,
+    "Bernhard": 2,
+    "Pavel": 4
+   }
+  },
+  {
+   "platz": 2,
+   "nummer": 2,
+   "grund": "Deep ocean",
+   "muster": "Goldnaht",
+   "display": 9950020,
+   "thumb": "../vote/wappen/02.jpg",
+   "schnitt": 3.43,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 5,
+    "Wladimir": 3,
+    "Orkward": 3,
+    "Dennis": 4,
+    "Heili": 4,
+    "Bernhard": 2,
+    "Pavel": 3
+   }
+  },
+  {
+   "platz": 3,
+   "nummer": 12,
+   "grund": "Charcoal",
+   "muster": "Goldrunen",
+   "display": 9950120,
+   "thumb": "../vote/wappen/12.jpg",
+   "schnitt": 3.43,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 4,
+    "Wladimir": 5,
+    "Orkward": 4,
+    "Dennis": 1,
+    "Heili": 4,
+    "Bernhard": 3,
+    "Pavel": 3
+   }
+  },
+  {
+   "platz": 4,
+   "nummer": 6,
+   "grund": "Crimson",
+   "muster": "Goldnaht",
+   "display": 9950060,
+   "thumb": "../vote/wappen/06.jpg",
+   "schnitt": 3.29,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 4,
+    "Wladimir": 3,
+    "Orkward": 2,
+    "Dennis": 4,
+    "Heili": 4,
+    "Bernhard": 2,
+    "Pavel": 4
+   }
+  },
+  {
+   "platz": 5,
+   "nummer": 5,
+   "grund": "Deep ocean",
+   "muster": "Goldrunen",
+   "display": 9950050,
+   "thumb": "../vote/wappen/05.jpg",
+   "schnitt": 3.14,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 3,
+    "Wladimir": 2,
+    "Orkward": 4,
+    "Dennis": 4,
+    "Heili": 3,
+    "Bernhard": 3,
+    "Pavel": 3
+   }
+  },
+  {
+   "platz": 6,
+   "nummer": 8,
+   "grund": "Crimson",
+   "muster": "Goldrunen",
+   "display": 9950080,
+   "thumb": "../vote/wappen/08.jpg",
+   "schnitt": 3.0,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 3,
+    "Wladimir": 2,
+    "Orkward": 2,
+    "Dennis": 5,
+    "Heili": 3,
+    "Bernhard": 3,
+    "Pavel": 3
+   }
+  },
+  {
+   "platz": 7,
+   "nummer": 3,
+   "grund": "Deep ocean",
+   "muster": "Silberrunen",
+   "display": 9950030,
+   "thumb": "../vote/wappen/03.jpg",
+   "schnitt": 2.86,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 3,
+    "Wladimir": 1,
+    "Orkward": 5,
+    "Dennis": 4,
+    "Heili": 2,
+    "Bernhard": 3,
+    "Pavel": 2
+   }
+  },
+  {
+   "platz": 8,
+   "nummer": 13,
+   "grund": "Charcoal",
+   "muster": "Weinrunen",
+   "display": 9950130,
+   "thumb": "../vote/wappen/13.jpg",
+   "schnitt": 2.86,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 5,
+    "Wladimir": 3,
+    "Orkward": 2,
+    "Dennis": 1,
+    "Heili": 2,
+    "Bernhard": 5,
+    "Pavel": 2
+   }
+  },
+  {
+   "platz": 9,
+   "nummer": 14,
+   "grund": "Charcoal",
+   "muster": "Silberrunen",
+   "display": 9950140,
+   "thumb": "../vote/wappen/14.jpg",
+   "schnitt": 2.71,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 3,
+    "Wladimir": 3,
+    "Orkward": 4,
+    "Dennis": 3,
+    "Heili": 2,
+    "Bernhard": 2,
+    "Pavel": 2
+   }
+  },
+  {
+   "platz": 10,
+   "nummer": 4,
+   "grund": "Deep ocean",
+   "muster": "Silbernaht",
+   "display": 9950040,
+   "thumb": "../vote/wappen/04.jpg",
+   "schnitt": 2.43,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 3,
+    "Wladimir": 1,
+    "Orkward": 4,
+    "Dennis": 4,
+    "Heili": 2,
+    "Bernhard": 1,
+    "Pavel": 2
+   }
+  },
+  {
+   "platz": 11,
+   "nummer": 11,
+   "grund": "Charcoal",
+   "muster": "Türkisnaht",
+   "display": 9950110,
+   "thumb": "../vote/wappen/11.jpg",
+   "schnitt": 2.29,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 3,
+    "Wladimir": 1,
+    "Orkward": 2,
+    "Dennis": 2,
+    "Heili": 2,
+    "Bernhard": 5,
+    "Pavel": 1
+   }
+  },
+  {
+   "platz": 12,
+   "nummer": 9,
+   "grund": "Crimson",
+   "muster": "Silbernaht",
+   "display": 9950090,
+   "thumb": "../vote/wappen/09.jpg",
+   "schnitt": 2.14,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 3,
+    "Wladimir": 1,
+    "Orkward": 2,
+    "Dennis": 4,
+    "Heili": 2,
+    "Bernhard": 1,
+    "Pavel": 2
+   }
+  },
+  {
+   "platz": 13,
+   "nummer": 1,
+   "grund": "Deep ocean",
+   "muster": "Weinnaht",
+   "display": 9950010,
+   "thumb": "../vote/wappen/01.jpg",
+   "schnitt": 2.0,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 4,
+    "Wladimir": 1,
+    "Orkward": 1,
+    "Dennis": 2,
+    "Heili": 1,
+    "Bernhard": 4,
+    "Pavel": 1
+   }
+  },
+  {
+   "platz": 14,
+   "nummer": 7,
+   "grund": "Crimson",
+   "muster": "Silberrunen",
+   "display": 9950070,
+   "thumb": "../vote/wappen/07.jpg",
+   "schnitt": 2.0,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 2,
+    "Wladimir": 1,
+    "Orkward": 2,
+    "Dennis": 4,
+    "Heili": 2,
+    "Bernhard": 1,
+    "Pavel": 2
+   }
+  },
+  {
+   "platz": 15,
+   "nummer": 10,
+   "grund": "Crimson",
+   "muster": "Weinnaht",
+   "display": 9950100,
+   "thumb": "../vote/wappen/10.jpg",
+   "schnitt": 1.86,
+   "stimmen": 7,
+   "wertungen": {
+    "Zukk": 2,
+    "Wladimir": 1,
+    "Orkward": 2,
+    "Dennis": 5,
+    "Heili": 1,
+    "Bernhard": 1,
+    "Pavel": 1
+   }
+  }
+ ]
+}

@@ -6,11 +6,11 @@
 <title>Geilbleiber Fashion Week</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Alegreya+Sans:wght@400;700&display=swap">
 <style>
-/* Bekanntgabe der Wappen-Abstimmung als Modenschau: Platz 6 bis 1 laufen über den Laufsteg, dazu ein Gag mit dem letzten Platz.
+/* Bekanntgabe der Wappen-Abstimmung als Modenschau: Platz 7 bis 1 laufen über den Laufsteg, dazu ein Gag mit dem letzten Platz (Stempel, Tritt aus dem Bild).
    Die Daten kommen aus ergebnis.json (scripts/reveal-daten.py), ohne die Datei zeigt die Seite nur den Teaser. */
-:root{color-scheme:dark;--ink:#f3ead8;--mute:#a59c88;--gold:#ffc65c;--glow:#e8812a;--red:#ff4d5e;
+:root{color-scheme:dark;--ink:#f3ead8;--mute:#a59c88;--gold:#ffc65c;--glow:#e8812a;--red:#ff4d5e;--cream:#ffe9c2;
   --h:min(62vh,600px);   /* Höhe eines Models vorne */
   --vorne:3vh;           /* Fußpunkt vorne über dem unteren Rand */
   --horizont:60vh;       /* hinteres Ende des Laufstegs über dem unteren Rand */
@@ -18,6 +18,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#07060a;color:var(--ink);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,th:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
 
 /* Bühne */
@@ -28,8 +29,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #stage.dunkel .model,#stage.dunkel .spot.mitte{z-index:7}
 .vorhang{position:absolute;top:0;bottom:0;width:16vw;background:repeating-linear-gradient(90deg,#4a0f1c 0 2.2vw,#2e0812 2.2vw 4.4vw);box-shadow:inset 0 0 40px #000;z-index:1}
 .vorhang.l{left:0;border-right:3px solid #1a0409}.vorhang.r{right:0;border-left:3px solid #1a0409}
+/* Startbild und Teaser zeigen den Titel selbst, das Schild dahinter bleibt solange aus */
+body:has(#start:not([hidden])) .schild,body:has(#teaser:not([hidden])) .schild{visibility:hidden}
 .schild{position:absolute;top:3.5vh;left:50%;translate:-50% 0;text-align:center;z-index:2;white-space:nowrap}
-.schild b{display:block;font:900 clamp(26px,5.4vw,64px)/1 Cinzel,Georgia,serif;letter-spacing:.06em;color:#ffe9c2;text-shadow:0 0 8px #ff9a3c,0 0 22px #ff6a00,0 0 48px #ff4d00;animation:neon 4s infinite}
+.schild b{display:block;font:900 clamp(22px,5.4vw,64px)/1 Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--cream);text-shadow:0 0 8px #ff9a3c,0 0 22px #ff6a00,0 0 48px #ff4d00;animation:neon 4s infinite}
 .schild span{display:block;margin-top:6px;font:600 clamp(12px,1.6vw,18px) Cinzel,Georgia,serif;letter-spacing:.35em;color:var(--gold);opacity:.85}
 @keyframes neon{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 
@@ -63,30 +66,51 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Nach dem Auftritt wartet das Model unsichtbar neben der Bühne (zeichnet dort nicht) auf die Schlussszene */
 .model.parken{transform:translateX(150vw) scale(.5);opacity:0}
 .model.final{opacity:1;transition-timing-function:cubic-bezier(.25,.8,.35,1)}
-.model.falltuer{transform:translateY(30vh) scale(.5) rotate(-24deg);opacity:0;transition-timing-function:cubic-bezier(.5,0,1,.6)}
+.model.kick{opacity:1;animation:kick var(--d,950ms) cubic-bezier(.25,.6,.35,1) forwards}
+/* Rauswurf: ein Tritt von links, die Figur fliegt drehend rechts aus dem Bild */
+@keyframes kick{
+  0%{transform:translateY(calc((var(--vorne) - var(--horizont)) * .5)) scale(.6)}
+  10%{transform:translate(1vw,calc((var(--vorne) - var(--horizont)) * .5 + 1vh)) scale(.62,.56) rotate(6deg)}
+  100%{transform:translate(95vw,calc((var(--vorne) - var(--horizont)) * .5 - 45vh)) scale(.4) rotate(600deg)}
+}
+/* Der Stiefel kommt von links, trifft die Figur und zieht sich zurück */
+.stiefel{position:absolute;left:50%;bottom:calc((var(--vorne) + var(--horizont)) * .5 - 3vh);z-index:6;width:min(22vh,20vw);pointer-events:none;opacity:0;filter:drop-shadow(0 6px 10px #000a)}
+.stiefel svg{display:block;width:100%;height:auto;overflow:visible}
+.stiefel.an{animation:tritt var(--d,520ms) cubic-bezier(.5,0,.5,1) forwards}
+/* Ausholen von links, Treffer bei 40 %, dann zurück; beim schnellen Schwung leicht verwischt */
+@keyframes tritt{0%{opacity:1;translate:-80vw 0;rotate:20deg;filter:drop-shadow(0 6px 10px #000a) blur(2px)}
+  40%{opacity:1;translate:-14vw 0;rotate:-22deg;filter:drop-shadow(0 6px 10px #000a)}
+  100%{opacity:0;translate:-70vw 4vh;rotate:10deg;filter:drop-shadow(0 6px 10px #000a) blur(2px)}}
 .model>div{position:absolute;inset:0}
 .model::after{content:"";position:absolute;left:30%;right:30%;bottom:calc(var(--h) * (var(--luft) - .025));height:calc(var(--h) * .05);border-radius:50%;background:radial-gradient(closest-side,#000c,transparent)}
 
 /* Ansagen und Karten */
 .ansage{position:absolute;left:50%;top:40%;translate:-50% -50%;width:min(92vw,900px);text-align:center;z-index:8;pointer-events:none;opacity:0;transition:opacity .5s,scale .5s;scale:.92}
 .ansage.an{opacity:1;scale:1}
-.ansage b{display:block;font:900 clamp(34px,7vw,96px)/1 Cinzel,Georgia,serif;color:#fff;text-shadow:0 4px 30px #000,0 0 20px #ff8a2a99}
-.ansage.satz b{font-size:clamp(26px,4.6vw,64px);line-height:1.15}
+.ansage b{display:block;font:900 clamp(34px,7vw,96px)/1 Cinzel,Georgia,serif;color:var(--cream);text-shadow:0 2px 3px #000d,0 4px 30px #000,0 0 20px #ff8a2a99}
+/* Security-Satz unter der Figur, nicht über Kopf und Waffe */
+.ansage.satz{top:78%}
+.ansage.satz b{font-size:clamp(24px,4.6vw,64px);line-height:1.15}
 .ansage.satz em{font-style:normal;color:var(--red);text-shadow:0 0 18px #ff4d5e99,0 4px 30px #000}
 .ansage span{display:block;margin-top:10px;font:600 clamp(16px,2.4vw,28px) Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 2px 12px #000}
 .karte{position:absolute;right:max(3vw,16px);top:50%;translate:30px -50%;width:min(300px,34vw);padding:16px;border-radius:16px;z-index:8;opacity:0;transition:opacity .45s,translate .45s;
   background:linear-gradient(160deg,#2a1f30ee,#140f1aee);border:1px solid #ffffff22;box-shadow:0 20px 60px #000a}
 .karte.an{opacity:1;translate:0 -50%}
 .karte .pl{font:900 clamp(30px,4vw,48px)/1 Cinzel,Georgia,serif;color:var(--gold)}
-.karte .pl small{font-size:.45em;letter-spacing:.2em;color:var(--mute);display:block;margin-bottom:2px}
+.karte .pl small{font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.2em;color:var(--mute);display:block;margin-bottom:4px}
 .karte img{float:right;width:30%;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;border-radius:8px;margin:0 0 6px 10px;border:1px solid #ffffff22}
 .karte .gr{margin-top:8px;color:var(--mute);font-size:14px}
 .karte .mu{font:700 clamp(18px,2vw,24px)/1.15 Cinzel,Georgia,serif}
-.karte .wert{margin-top:8px;font-size:15px}.karte .wert b{font-size:22px;color:var(--gold)}
-.karte .mo{clear:both;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff1a;font-size:15px}
+.karte .wert{margin-top:8px;font-size:16px}.karte .wert b{font-size:20px;color:var(--gold)}
+.karte .mo{clear:both;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff1a;font-size:16px;color:var(--mute)}
 .karte .mo b{font-family:Cinzel,Georgia,serif;font-size:18px}
-.karte .fan{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#ffc65c22;color:var(--gold);font-size:12px}
 .karte.flop .pl{color:var(--red)}
+/* Niedriges Querformat (Handy quer): Karte unten rechts, damit sie den Titel nicht berührt */
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  .karte{top:auto;bottom:max(2vh,8px);translate:30px 0;padding:12px 14px}
+  .karte.an{translate:0 0}
+  .karte{width:min(260px,30vw)}
+}
 /* Hochformat: Karte oben unter dem Schild, Laufsteg breiter */
 @media(max-aspect-ratio:1/1){
   :root{--h:min(54vh,540px);--horizont:56vh;--steg:94vw}
@@ -106,30 +130,50 @@ button{font:inherit;color:inherit;cursor:pointer}
 #weiss{position:absolute;inset:0;z-index:11;background:#fff;opacity:0;pointer-events:none}
 #weiss.an{animation:weiss .9s ease-out}
 @keyframes weiss{0%{opacity:.95}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#stage.wackeln{animation:none}@keyframes weiss{0%{opacity:.4}100%{opacity:0}}}
 .stempel{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:9;font:900 clamp(40px,8vw,110px)/1 Cinzel,Georgia,serif;color:var(--red);border:.08em solid var(--red);padding:.1em .3em;border-radius:.12em;rotate:-14deg;opacity:0;scale:3;pointer-events:none;text-shadow:0 0 20px #0008;transition:opacity .15s,scale .25s cubic-bezier(.2,1.6,.4,1)}
 .stempel.an{opacity:.92;scale:1}
 #konfetti{position:absolute;inset:0;z-index:10;pointer-events:none}
 
 /* Start, Teaser, Ende */
 .layer{position:absolute;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 50%,#0008,#000c)}
-.layer h1{margin:0;font:900 clamp(30px,6vw,72px)/1.05 Cinzel,Georgia,serif;color:#ffe9c2;text-shadow:0 0 18px #ff6a00}
+.layer h1{margin:0 0 28px;font:900 clamp(30px,6vw,72px)/1.05 Cinzel,Georgia,serif;color:var(--cream);text-shadow:0 0 18px #ff6a00}
+#teaser h1{margin-bottom:0}
+/* Startbild blendet beim Start weich aus */
+.layer.weg{opacity:0;transition:opacity .5s;pointer-events:none}
 .layer p{color:var(--mute);margin:12px auto 22px;max-width:520px;font-size:17px}
-.go{padding:16px 34px;border-radius:999px;border:0;background:linear-gradient(90deg,#c4501a,#e8812a,#ffc46b);color:#1b0f04;font-weight:700;font-size:20px;box-shadow:0 0 30px #e8812a88}
+.go{padding:16px 34px;border-radius:999px;border:0;background:linear-gradient(90deg,#c4501a,#e8812a,#ffc46b);color:#1b0f04;font-weight:700;font-size:20px;box-shadow:0 0 30px #e8812a88;transition:filter .2s,translate .2s,box-shadow .2s}
+.go:not(:disabled):hover{filter:brightness(1.08);translate:0 -1px;box-shadow:0 0 38px #e8812aaa}
 .go:disabled{opacity:.6;cursor:wait}
 .layer a{color:var(--gold)}
-/* Schlussszene: eine Treppe von links (Platz 1, oben) nach rechts (Platz 6, unten), Namen auf den Stufen */
-.klotz{position:absolute;bottom:0;z-index:4;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.5vh 4px 0;border-radius:8px 8px 0 0;text-align:center;overflow:hidden;
+/* Schlussszene: eine Treppe von links (Platz 1, oben) nach rechts (letzter Platz der Top, unten), Platz, Ø und Design auf den Stufen */
+.klotz{position:absolute;bottom:0;z-index:4;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:clamp(6px,1.8vh,18px) 4px 0;border-radius:8px 8px 0 0;text-align:center;overflow:hidden;
   background:linear-gradient(#3b3346,#1d1824);border-top:3px solid #ffc65c88;box-shadow:inset 0 2px 0 #ffffff22,0 0 30px #000a;opacity:0;translate:-50% 40px;transition:opacity .6s,translate .6s cubic-bezier(.2,1.2,.4,1)}
 .klotz.p1{background:linear-gradient(#ffd98a,#b77a22);border-top-color:#fff3}
 .klotz.p2{background:linear-gradient(#eef1f5,#8d96a1);border-top-color:#fff3}
 .klotz.p3{background:linear-gradient(#f0b78a,#94531f);border-top-color:#fff3}
-.klotz .nr{font:900 clamp(20px,4vh,44px)/1 Cinzel,Georgia,serif;color:#ffc65c}
+.klotz .dn{font:700 clamp(12px,1.8vh,17px)/1 "Alegreya Sans",sans-serif;opacity:.9;margin-bottom:2px}
+.klotz img{width:calc(100% - 4px);max-width:56px;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;border-radius:5px;border:1px solid #0004;margin-top:2px}
+.klotz .nr{font:900 clamp(20px,4vh,44px)/1 Cinzel,Georgia,serif;color:var(--gold)}
 .klotz.p1 .nr,.klotz.p2 .nr,.klotz.p3 .nr{color:#1b0f04}
-.klotz small{font-size:clamp(9px,1.3vh,13px);opacity:.75;line-height:1.1}
-.klotz b{font:700 clamp(10px,1.7vh,16px)/1.1 Cinzel,Georgia,serif;hyphens:auto;-webkit-hyphens:auto;max-width:100%}
+.klotz b{font:700 clamp(11px,1.7vh,16px)/1.1 Cinzel,Georgia,serif;hyphens:auto;-webkit-hyphens:auto;max-width:100%}
 .klotz.p1,.klotz.p2,.klotz.p3{color:#1b0f04}
-.klotz .mo{font:700 clamp(10px,1.6vh,15px)/1.1 Cinzel,Georgia,serif;padding:1px 6px;border-radius:6px;background:#0009;margin-top:2px}
 .klotz.an{opacity:1;translate:-50% 0}
+/* Rangliste (Handy hoch): Balken wachsen von links */
+.balken{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:10px;overflow:hidden;color:var(--ink);
+  background:linear-gradient(90deg,#3a2c46,#2a1f33);border:1px solid #ffffff22;box-shadow:0 6px 18px #0008;transform-origin:0 50%;scale:0 1;opacity:0;
+  transition:scale .7s cubic-bezier(.2,.9,.3,1),opacity .3s}
+.balken.an{scale:1 1;opacity:1}
+.balken.p1{background:linear-gradient(90deg,#ffd98a,#b77a22);color:#1b0f04}
+.balken.p2{background:linear-gradient(90deg,#eef1f5,#8d96a1);color:#1b0f04}
+.balken.p3{background:linear-gradient(90deg,#f0b78a,#94531f);color:#1b0f04}
+.balken .nr{font:900 clamp(20px,3.4vh,30px)/1 Cinzel,Georgia,serif;color:var(--gold);flex:none;min-width:1.2em;text-align:center}
+.balken.p1 .nr,.balken.p2 .nr,.balken.p3 .nr{color:#1b0f04}
+.balken .tx{display:flex;flex-direction:column;min-width:0;gap:2px}
+.balken .tx b{font:700 clamp(12px,1.8vh,15px)/1.05 Cinzel,Georgia,serif;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.balken .tx small{font:700 12px/1 "Alegreya Sans",sans-serif}
+/* Farbnamen wie „Deep ocean“ einheitlich mit großem Anfang (Cinzel setzt Kleinbuchstaben als Kapitälchen) */
+.klotz b,.balken .tx b,.karte .gr,.karte .mu,#details td.dsg small,#details td.dsg b{text-transform:capitalize}
 /* Hintergrund der Schlussszene: Laufsteg und Publikum weg, Strahlenkranz in Gold */
 .strahlen{position:absolute;left:50%;top:42%;width:160vmax;height:160vmax;translate:-50% -50%;z-index:1;opacity:0;transition:opacity 1.2s;pointer-events:none;
   background:repeating-conic-gradient(from 0deg,#ffc65c22 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 75%);mask:radial-gradient(closest-side,#000 20%,transparent 75%);animation:dreh 60s linear infinite}
@@ -139,15 +183,51 @@ button{font:inherit;color:inherit;cursor:pointer}
 #stage.finale .steg,#stage.finale .publikum{opacity:0}
 #stage.finale .spot.l,#stage.finale .spot.r{opacity:.25}
 #stage.finale .strahlen{opacity:1}
-.ansage.oben{top:22%}
+.ansage.oben{top:calc(4vh + clamp(26px,5.4vw,64px) + 34px);translate:-50% 0}
 #ende{inset:calc(4vh + clamp(26px,5.4vw,64px) + 30px) 0 auto 0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 #ende .go{pointer-events:auto;padding:10px 24px;font-size:16px}
-.gb{margin:0;font:700 clamp(18px,2.6vh,26px) Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 2px 12px #000}
-@media(max-aspect-ratio:1/1){
-  .klotz small{display:none}
-  .klotz b{font-size:clamp(9px,1.4vh,13px)}
-  .klotz .mo{font-size:clamp(8px,1.25vh,12px);padding:1px 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-}
+#ende:not([hidden]){animation:ein .6s ease-out both}
+#details:not([hidden]){animation:ein .25s ease-out both}
+@keyframes ein{from{opacity:0;translate:0 8px}}
+#ende .knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+/* Details der Abstimmung: alle Designs mit der Wertung jeder Person */
+#details{z-index:22;grid-template-columns:minmax(0,1fr);place-items:start center;overflow:hidden;padding:max(3vh,16px) 12px;background:#0c0810}
+#details .box{width:min(980px,100%);min-width:0;text-align:left}
+#details .kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#details h2{margin:0;font:900 clamp(20px,3vw,32px)/1.1 Cinzel,Georgia,serif;color:var(--gold)}
+#details .zu{background:none;border:1px solid #ffc65c77;border-radius:999px;padding:6px 16px;color:var(--ink);font-weight:700;flex:none;transition:color .2s,box-shadow .2s}
+#details .zu:hover{color:var(--gold);box-shadow:0 0 18px #e8812a44}
+/* Die Tabelle scrollt in sich, so bleibt der Kopf mit den Namen stehen */
+#details .rollen{max-height:calc(100dvh - 2*max(3vh,16px) - 64px);overflow:auto;border:1px solid #ffffff1a;border-radius:12px}
+#details table{border-collapse:collapse;width:100%;font-size:14px}
+#details th,#details td{padding:5px 8px;border-bottom:1px solid #ffffff12;white-space:nowrap}
+#details thead th{position:sticky;top:0;background:#1d1524;font-weight:700;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+#details thead th:hover{background:#2a1f33}
+#details thead th i{font-style:normal;font-size:.8em;margin-left:3px;color:var(--gold)}
+#details thead th i.aus{color:inherit;opacity:.35}
+#details thead th:nth-child(-n+2){text-align:left}
+#details td{text-align:center}
+#details td.pl{font:900 16px Cinzel,Georgia,serif;color:var(--mute);width:1%}
+#details tr.top td.pl{color:var(--gold)}
+#details td.pl.p1{color:#ffd98a}#details td.pl.p2{color:#dfe4ea}#details td.pl.p3{color:#f0b78a}
+#details tr.flop td.pl{color:var(--red)}
+#details td.dsg{text-align:left}
+#details td.dsg>*{display:inline-block;vertical-align:middle}
+#details td.dsg img{margin-right:8px;width:30px;height:40px;object-fit:cover;object-position:50% 8%;border-radius:4px;border:1px solid #ffffff22}
+#details td.dsg small{display:block;color:var(--mute);font-size:12px}
+#details td.dsg b{font-family:Cinzel,Georgia,serif}
+#details td.sn{font-weight:700;color:var(--gold)}
+#details .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:900 13px/1 Cinzel,Georgia,serif;color:#1b0f04}
+#details .n.leer{background:none;color:var(--mute)}
+@media(max-width:700px){#details table{font-size:13px}#details th,#details td{padding:4px 3px}#details td.dsg b{font-size:12px}#details td.dsg img{display:none}#details .n{width:22px;height:22px}
+  /* Platz und Design bleiben beim seitlichen Wischen stehen */
+  #details tr>:nth-child(-n+2){position:sticky;z-index:1;background:#0c0810}
+  #details thead tr>:nth-child(-n+2){z-index:3;background:#1d1524}
+  #details tr>:first-child{left:0;min-width:22px;max-width:22px}
+  #details tr>:nth-child(2){left:22px;box-shadow:6px 0 8px -6px #000}}
+@media(max-width:420px){#details th,#details td{padding:4px 2px}#details .n{width:20px;height:20px}}
+#ende .gb{margin:.25em 0 .1em;max-width:none;font:900 clamp(24px,4vh,40px)/1.1 Cinzel,Georgia,serif;color:var(--cream);text-shadow:0 0 8px #ff9a3c,0 0 22px #ff6a00,0 2px 12px #000}
+@media(max-aspect-ratio:1/1){.klotz b{font-size:clamp(11px,1.4vh,13px)}}
 /* Musik-Knopf: rund, nur Symbol (Equalizer), immer oben rechts */
 #ton{position:absolute;right:16px;top:16px;z-index:21;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffc65c77;padding:0;
   background:linear-gradient(#2a1f30dd,#140f1add);backdrop-filter:blur(6px);color:var(--gold);box-shadow:0 0 18px #e8812a44;transition:color .2s,border-color .2s,box-shadow .2s}
@@ -160,8 +240,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ton.aus{color:var(--mute);border-color:#ffffff33;box-shadow:none}
 #ton.aus .eq i{animation:none;height:30%;opacity:.6}
 #ton.aus .eq::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:2px;background:var(--red);rotate:-40deg;border-radius:2px}
-@media(max-width:600px){#ton{right:10px;top:10px;width:40px;height:40px}}
+/* Pause-Knopf links neben dem Musik-Knopf */
+#pause{position:absolute;right:72px;top:16px;z-index:21;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffc65c77;padding:0;
+  background:linear-gradient(#2a1f30dd,#140f1add);backdrop-filter:blur(6px);color:var(--gold);box-shadow:0 0 18px #e8812a44;transition:color .2s,border-color .2s,box-shadow .2s}
+#pause:hover{box-shadow:0 0 26px #e8812a88}
+#pause span{width:14px;height:16px;border-left:5px solid currentColor;border-right:5px solid currentColor;box-sizing:border-box}
+#pause.an span{width:0;height:0;border:0;border-left:15px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+#pausiert{position:absolute;inset:0;z-index:19;display:grid;place-items:center;background:#0007;font:900 clamp(34px,7vw,80px) Cinzel,Georgia,serif;color:#ffe9c2;text-shadow:0 0 18px #ff6a00;letter-spacing:.1em;cursor:pointer}
+@media(max-width:600px){#ton{right:10px;top:10px;width:40px;height:40px}#pause{right:58px;top:10px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.spot.l,.spot.r,.schild b{animation:none}}
+/* Niedriges Querformat: Stempel und Security-Satz kleiner und tiefer (steht am Ende, damit es die Grundregeln überschreibt) */
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  .stempel{top:58%;font-size:clamp(30px,5.5vw,72px)}
+  .ansage.satz b{font-size:clamp(20px,4vw,40px)}
+}
+/* Teaser: ohne Show keine Musik, also auch kein Musik-Knopf */
+body:has(#teaser:not([hidden])) #ton{display:none}
 </style>
 </head>
 <body>
@@ -181,18 +275,47 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="ansage" id="ansage"><b></b><span></span></div>
   <div class="karte" id="karte"></div>
   <div class="stempel" id="stempel">Abgelehnt</div>
+  <div class="stiefel" id="stiefel" aria-hidden="true"><svg viewBox="0 -24 204 214">
+    <!-- Plattenstiefel, Spitze nach rechts: Stahl mit Goldrand, Nieten und Sporn -->
+    <defs>
+      <linearGradient id="stahl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset=".45" stop-color="#8d96a3"/><stop offset="1" stop-color="#363d48"/></linearGradient>
+      <linearGradient id="goldrand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#b77a22"/></linearGradient>
+      <linearGradient id="kappe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8c0cb"/><stop offset="1" stop-color="#4a525e"/></linearGradient>
+    </defs>
+    <path d="M26 168 H186 q8 0 8 8 v4 H20 v-4 q0 -8 6 -8z" fill="#2b1d12"/>
+    <path d="M36 172 l-6 10 M66 172 l-6 10 M96 172 l-6 10 M126 172 l-6 10 M156 172 l-6 10" stroke="#1a110a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 16 H112 L117 98 Q121 116 148 122 L178 130 Q200 138 196 168 H28 L36 118 Z" fill="url(#stahl)" stroke="#1b1f27" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M40 52 Q78 62 114 52 L115 70 Q78 80 39 70 Z" fill="#ffffff" opacity=".16" stroke="#1b1f27" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M38 80 Q78 90 116 80 L117 98 Q78 108 37 98 Z" fill="#ffffff" opacity=".1" stroke="#1b1f27" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 36 L64 50 M100 36 L98 50" stroke="#ffffff" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+    <path d="M38 118 Q80 102 118 114" fill="none" stroke="#1b1f27" stroke-width="4" stroke-linecap="round"/>
+    <path d="M44 142 Q90 128 132 136" fill="none" stroke="#1b1f27" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path d="M146 122 L178 130 Q200 138 196 168 H148 Q158 144 146 122 Z" fill="url(#kappe)" stroke="#1b1f27" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M149 126 Q162 146 152 165" fill="none" stroke="url(#goldrand)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 8 L52 -14 L62 8 Z M70 8 L78 -20 L88 8 Z M96 8 L104 -14 L114 8 Z" fill="url(#kappe)" stroke="#1b1f27" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M34 6 H122 L118 32 H38 Z" fill="url(#goldrand)" stroke="#5a3a10" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="56" cy="19" r="4" fill="#5a3a10"/><circle cx="78" cy="19" r="4" fill="#5a3a10"/><circle cx="100" cy="19" r="4" fill="#5a3a10"/>
+    <circle cx="120" cy="114" r="5" fill="url(#goldrand)" stroke="#5a3a10" stroke-width="2"/>
+    <path d="M28 150 L8 146 L28 158 Z" fill="url(#goldrand)" stroke="#5a3a10" stroke-width="2" stroke-linejoin="round"/>
+  </svg></div>
   <canvas id="konfetti"></canvas>
   <div id="weiss"></div>
 </div>
 
 <div class="layer" id="start" hidden>
-  <div><h1>Geilbleiber<br>Fashion Week</h1><p></p><button class="go" id="go" disabled>Lädt …</button></div>
+  <div><h1>Geilbleiber<br>Fashion Week</h1><button class="go" id="go" disabled>Lädt …</button></div>
 </div>
 <div class="layer" id="teaser" hidden>
   <div><h1>Geilbleiber<br>Fashion Week</h1><p>Die Show beginnt nach dem Ende der Abstimmung. Bis dahin: Geil bleiben.</p><a href="../vote/">Noch nicht abgestimmt?</a></div>
 </div>
-<div class="layer" id="ende" hidden><p class="gb">Geil bleiben!</p><button class="go" id="nochmal">Nochmal ansehen</button></div>
+<div class="layer" id="ende" hidden><p class="gb">Geil bleiben!</p><div class="knoepfe"><button class="go" id="nochmal">Nochmal ansehen</button><button class="go" id="detailsKnopf">Details</button></div></div>
+<div class="layer" id="details" hidden role="dialog" aria-modal="true" aria-labelledby="detailsTitel"><div class="box">
+  <div class="kopf"><h2 id="detailsTitel">Details</h2><button class="zu" id="detailsZu">Schließen</button></div>
+  <div class="rollen"><table id="detailsTabelle"></table></div>
+</div></div>
 <audio id="song" src="song.mp3" preload="auto"></audio>
+<button id="pause" hidden aria-label="Show pausieren" title="Pause oder weiter (Leertaste)"><span aria-hidden="true"></span></button>
+<div id="pausiert" hidden>Pause</div>
 <button id="ton" aria-label="Musik ausschalten" title="Musik an oder aus"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 <script>window.MODEL3D_ROOT="../";</script>
@@ -204,17 +327,52 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const CLS={1:"#C69B6D",2:"#F48CBA",3:"#AAD372",4:"#FFF468",5:"#F0F0FF",7:"#2E8FFF",8:"#3FC7EB",9:"#8788EE",11:"#FF7C0A"};
 /* ?tempo=3 spielt die Show dreimal so schnell (zum Prüfen) */
 const TEMPO=Math.max(.25,+(new URLSearchParams(location.search).get("tempo")||1));
-const zeit=t=>t/TEMPO, warte=t=>new Promise(r=>setTimeout(r,zeit(t)));
+const zeit=t=>t/TEMPO;
+/* Pause: warte() hält mit an, Restzeit läuft nach dem Fortsetzen weiter */
+let pausiert=false,lauf=0;
+const uhren=new Set();
+const warte=t=>new Promise(r=>{
+  let rest=zeit(t),start=0,id=0;
+  const u={halt(){clearTimeout(id);rest-=performance.now()-start},los(){start=performance.now();id=setTimeout(()=>{uhren.delete(u);r()},Math.max(0,rest))}};
+  uhren.add(u);if(!pausiert)u.los();
+});
 const komma=x=>x.toFixed(2).replace(".",",");
 /* Pose je Platz vorne am Steg */
 const ZOOM=1.3; // wie --zoom im CSS
-const POSE={6:"EmoteBow",5:"EmoteKiss",4:"EmoteLaugh",3:"EmoteRoar",2:"EmoteFlex",1:"EmoteCheer"};
+const POSE={7:"EmoteWave",6:"EmoteBow",5:"EmoteKiss",4:"EmoteLaugh",3:"EmoteRoar",2:"EmoteFlex",1:"EmoteCheer"};
 let daten=null, mitglieder={}, laeuft=false, gelaufen={};
 
 /* Musik: eigenes Lied (song.mp3) im Hintergrund, startet mit dem Knopf „Show starten“ */
 let leise=false;
 const song=$("song");
-function musikStart(){try{song.currentTime=0;song.volume=.85;song.muted=leise;song.play().catch(()=>{})}catch(e){}}
+function musikStart(){try{song.currentTime=0;song.volume=.85;song.muted=leise;song.play().catch(()=>{})}catch(e){}
+  // Geräusche aus Web Audio: der Kontext muss mit dem Klick auf „Show starten“ entstehen
+  try{klang=klang||new (window.AudioContext||window.webkitAudioContext)();klang.resume()}catch(e){}}
+let klang=null;
+/* Stempel-Geräusch: nur der dumpfe Schlag */
+function stempelKlang(){
+  if(leise||!klang)return;
+  try{const c=klang,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="sine";
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(38,t+.2);
+    g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.3)}catch(e){}
+}
+/* Tritt-Geräusch ohne Datei: tiefer Schlag, kurzes Klatschen, dann ein fallendes Wusch */
+function kickKlang(){
+  if(leise||!klang)return;
+  try{
+    const c=klang,t=c.currentTime,laut=c.createGain();laut.gain.value=.8;laut.connect(c.destination);
+    const o=c.createOscillator(),g=c.createGain();o.type="sine";
+    o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);
+    g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g).connect(laut);o.start(t);o.stop(t+.3);
+    const rauschen=c.createBuffer(1,c.sampleRate*.7|0,c.sampleRate),d=rauschen.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const r=c.createBufferSource(),bp=c.createBiquadFilter(),g2=c.createGain();r.buffer=rauschen;bp.type="bandpass";bp.frequency.value=1900;bp.Q.value=.7;
+    g2.gain.setValueAtTime(.9,t);g2.gain.exponentialRampToValueAtTime(.001,t+.07);r.connect(bp).connect(g2).connect(laut);r.start(t);r.stop(t+.1);
+    const w=c.createBufferSource(),f=c.createBiquadFilter(),g3=c.createGain();w.buffer=rauschen;f.type="bandpass";f.Q.value=1.4;
+    f.frequency.setValueAtTime(2600,t+.06);f.frequency.exponentialRampToValueAtTime(260,t+.6);
+    g3.gain.setValueAtTime(.001,t+.06);g3.gain.exponentialRampToValueAtTime(.4,t+.16);g3.gain.exponentialRampToValueAtTime(.001,t+.62);
+    w.connect(f).connect(g3).connect(laut);w.start(t+.06);w.stop(t+.66);
+  }catch(e){}
+}
 $("ton").addEventListener("click",()=>{leise=!leise;song.muted=leise;const t=$("ton");
   t.classList.toggle("aus",leise);t.setAttribute("aria-label",leise?"Musik einschalten":"Musik ausschalten")});
 song.addEventListener("play",()=>$("ton").classList.add("spielt"));
@@ -222,7 +380,7 @@ for(const ev of ["pause","ended"])song.addEventListener(ev,()=>$("ton").classLis
 
 /* Blitzlicht aus dem Publikum */
 let blitzTimer=0;
-function blitze(rate){clearInterval(blitzTimer);if(!rate)return;blitzTimer=setInterval(()=>{for(let i=0;i<rate;i++){if(Math.random()<.5)continue;
+function blitze(rate){clearInterval(blitzTimer);if(!rate)return;blitzTimer=setInterval(()=>{if(pausiert)return;for(let i=0;i<rate;i++){if(Math.random()<.5)continue;
   const b=document.createElement("div");b.className="blitz";const links=Math.random()<.5;
   b.style.left=(links?Math.random()*24:76+Math.random()*24)+"vw";b.style.bottom=(2+Math.random()*12)+"vh";
   $("stage").append(b);setTimeout(()=>b.remove(),400)}},zeit(260))}
@@ -240,8 +398,8 @@ function karte(e,flop){
     <img src="${esc(e.thumb)}" alt="">
     <div class="gr">${esc(e.grund)}</div><div class="mu">${esc(e.muster)}</div>
     <div class="wert"><b>Ø ${komma(e.schnitt)}</b> · ${e.stimmen} ${e.stimmen===1?"Stimme":"Stimmen"}</div>
-    <div class="mo">Model: <b style="color:${c}">${esc(e.model)}</b>${e.fan?`<span class="fan">größter Fan</span>`:""}</div>`;
-  requestAnimationFrame(()=>$("karte").classList.add("an"));
+    <div class="mo">Model: <b style="color:${c}">${esc(e.model)}</b></div>`;
+  void $("karte").offsetWidth;$("karte").classList.add("an");
 }
 
 /* Ein Model vorbereiten: Viewer unsichtbar hinten aufbauen, Wappenrock tauschen */
@@ -253,36 +411,61 @@ function vorbereiten(e){
   const items=(m.model.items||[]).filter(i=>i[0]!==19);items.push([19,e.display]);
   return Model3D.mount(inner,{...m.model,items},"live",{}).then(viewer=>{try{viewer.renderer.distance*=ZOOM}catch(e){}return{box,viewer}}).catch(()=>({box,viewer:null}));
 }
-function setze(box,klasse,dauer){box.style.transitionDuration=zeit(dauer)+"ms";box.classList.remove("hinten","mitte","vorne","ab","parken","final","falltuer");box.classList.add(klasse)}
+/* Blickrichtung der Figur: 1,5π schaut nach vorne, π nach rechts, 2π nach links */
+const VORNE=Math.PI*1.5, RECHTS=Math.PI, LINKS=Math.PI*2;
+function drehen(p,ziel,ms){
+  const r=p?.viewer?.renderer;if(!r||typeof r.azimuth!=="number")return;
+  if(!ms){r.azimuth=ziel;return}
+  const von=r.azimuth,dauer=zeit(ms);let vorher=performance.now(),t=0;
+  (function schritt(jetzt){
+    if(!pausiert)t+=jetzt-vorher;vorher=jetzt;
+    const k=Math.min(1,t/dauer),e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+    try{r.azimuth=von+(ziel-von)*e}catch(x){}
+    if(k<1)requestAnimationFrame(schritt)})(vorher);
+}
+function setze(box,klasse,dauer){box.style.transitionDuration=zeit(dauer)+"ms";box.classList.remove("hinten","mitte","vorne","ab","parken","final","kick");box.classList.add(klasse)}
 function weg(p){Model3D.destroy(p.viewer);p.box.remove()}
 
 async function laufen(e,p,{sieg=false}={}){
-  p.box.style.transitionDuration="0ms";p.box.classList.add("hinten");p.box.getBoundingClientRect();
-  Model3D.play(p.viewer,"Walk");blitze(sieg?3:1);
+  setze(p.box,"hinten",0);drehen(p,VORNE,0);p.box.getBoundingClientRect();
+  // Blitzlicht steigt zum Ende hin: Platz 7 und 6 wenig, Platz 3 und 2 mehr
+  const rate=sieg?3:1+Math.floor((7-e.platz)/2);
+  Model3D.play(p.viewer,"Walk");blitze(rate);
   setze(p.box,"vorne",4600);await warte(4600);
-  Model3D.play(p.viewer,POSE[e.platz]||"EmoteCheer");blitze(sieg?5:2);karte(e);
-  if(sieg){konfetti()}
-  await warte(sieg?7200:5600);
+  if(sieg)$("stage").classList.remove("dunkel");
+  Model3D.play(p.viewer,POSE[e.platz]||"EmoteCheer");blitze(sieg?5:rate+1);karte(e);
+  /* Platz 1: kurz jubeln, dann tanzen bis zur Schlussszene */
+  if(sieg){konfetti();await warte(1600);Model3D.play(p.viewer,"EmoteDance");await warte(5600)}
+  else await warte(5600);
   gelaufen[e.platz]=p;
-  if(sieg){Model3D.play(p.viewer,"EmoteDance");return}
+  if(sieg)return;
   $("karte").classList.remove("an");blitze(0);
-  Model3D.play(p.viewer,"Walk");setze(p.box,"ab",1300);await warte(1300);setze(p.box,"parken",0);
+  Model3D.play(p.viewer,"Walk");drehen(p,RECHTS,300);setze(p.box,"ab",1300);await warte(1300);setze(p.box,"parken",0);
 }
 
 async function flopLaufen(e,p){
-  p.box.style.transitionDuration="0ms";p.box.classList.add("hinten");p.box.getBoundingClientRect();
+  setze(p.box,"hinten",0);drehen(p,VORNE,0);p.box.getBoundingClientRect();
   Model3D.play(p.viewer,"Walk");
   setze(p.box,"mitte",2600);await warte(2600);
+  /* Stempel, Karte und Security-Satz nacheinander, damit sich die Schriften nicht überlagern */
   Model3D.play(p.viewer,"EmoteCry");$("stempel").classList.add("an");
-  karte(e,true);
+  stempelKlang();$("stage").classList.remove("wackeln");void $("stage").offsetWidth;$("stage").classList.add("wackeln");
   await warte(1200);
-  $("stempel").classList.remove("an");
+  $("stempel").classList.remove("an");await warte(250);
+  karte(e,true);
+  await warte(2800);
+  $("karte").classList.remove("an");await warte(450);
   const m=mitglieder[e.model]||{}, w=m.gender==="FEMALE"||m.model?.gender===1;
   $("ansage").classList.add("satz");
   $("ansage").querySelector("b").innerHTML=`Security, entfernen Sie ${w?"diese":"diesen"} <em>${esc(volk(m.race,w))}</em>!`;
   $("ansage").querySelector("span").textContent="";$("ansage").classList.add("an");
   await warte(2800);
-  setze(p.box,"falltuer",900);await warte(1000);weg(p);
+  // Rauswurf: Der Stiefel tritt die Figur seitlich aus dem Bild, mit Tritt-Geräusch und Wackeln
+  const tritt=$("stiefel");tritt.style.setProperty("--d",zeit(520)+"ms");tritt.classList.remove("an");void tritt.offsetWidth;tritt.classList.add("an");
+  await warte(200);
+  kickKlang();$("stage").classList.remove("wackeln");void $("stage").offsetWidth;$("stage").classList.add("wackeln");
+  p.box.style.setProperty("--d",zeit(950)+"ms");setze(p.box,"kick",0);
+  await warte(1000);weg(p);tritt.classList.remove("an");$("stage").classList.remove("wackeln");
   ansage("");$("ansage").classList.remove("satz");$("karte").classList.remove("an");await warte(700);
 }
 
@@ -308,95 +491,239 @@ function konfetti(){
   const cv=$("konfetti"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
   const farben=["#ffc65c","#ffe9c2","#006391","#9e0036","#3fc7eb","#ffffff","#e8812a"];
   const teile=Array.from({length:220},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,w:6+Math.random()*7,h:3+Math.random()*4,f:farben[Math.random()*farben.length|0]}));
-  const ende=performance.now()+zeit(7000);
-  (function bild(t){x.clearRect(0,0,cv.width,cv.height);for(const p of teile){p.x+=p.vx;p.y+=p.vy*TEMPO**.5;p.r+=p.vr;p.vx+=(Math.random()-.5)*.1;
+  let ende=performance.now()+zeit(7000),vorher=performance.now();const l=lauf;
+  (function bild(t){
+    if(l!==lauf){x.clearRect(0,0,cv.width,cv.height);return}
+    // In der Pause bleibt das Konfetti stehen, die Restzeit verlängert sich um die Pause
+    if(pausiert){ende+=t-vorher;vorher=t;requestAnimationFrame(bild);return}
+    vorher=t;
+    x.clearRect(0,0,cv.width,cv.height);for(const p of teile){p.x+=p.vx;p.y+=p.vy*TEMPO**.5;p.r+=p.vr;p.vx+=(Math.random()-.5)*.1;
     x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.f;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
     if(t<ende)requestAnimationFrame(bild);else x.clearRect(0,0,cv.width,cv.height)})(performance.now());
 }
 
-/* Ablauf: Intro, Platz 6 bis 4, Gag mit dem letzten Platz, Platz 3 und 2, Spannungspause, Platz 1, Schlussszene */
+/* Reihenfolge des Laufstegs: Platz 7 bis 1, der letzte Platz (Gag) vor Platz 3 (bei weniger Plätzen vor dem drittletzten Auftritt) */
+function reihenfolge(){
+  const plaetze=[...daten.plaetze].sort((a,b)=>b.platz-a.platz), vor=Math.min(3,plaetze.length), folge=[];
+  for(const e of plaetze){if(e.platz===vor&&daten.flop)folge.push({...daten.flop,flop:true});folge.push(e)}
+  return folge;
+}
+const schluessel=e=>e.flop?"flop":"p"+e.platz;
+/* Alle Models vorladen und neben der Bühne parken (dort zeichnen sie nicht). Der Lauf ruckelt so nicht beim Aufbau. */
+function vorladen(folge,fortschritt){
+  if(vorrat){const v=vorrat;vorrat=null;return v}
+  const m=new Map();let fertig=0;
+  for(const e of folge)m.set(schluessel(e),vorbereiten(e).then(p=>{setze(p.box,"parken",0);fortschritt?.(++fertig,folge.length);return p}));
+  return m;
+}
+let vorrat=null;   // im Startbild vorgeladene Models für den ersten Lauf
+/* Startbild weich ausblenden */
+function startWeg(){const s=$("start");if(s.hidden)return;s.classList.add("weg");setTimeout(()=>{s.hidden=true;s.classList.remove("weg")},500)}
+
+/* Ablauf: Intro, Platz 7 bis 4, Gag mit dem letzten Platz, Platz 3 und 2, Spannungspause, Platz 1, Schlussszene */
 async function show(){
   if(laeuft)return;
-  laeuft=true;$("start").hidden=true;$("ende").hidden=true;
-  const plaetze=[...daten.plaetze].sort((a,b)=>b.platz-a.platz);
-  const folge=[];
-  for(const e of plaetze){if(e.platz===3&&daten.flop)folge.push({...daten.flop,flop:true});folge.push(e)}
-  let naechstes=vorbereiten(folge[0]);
-  ansage("Die Gilde hat gewählt");await warte(3200);
+  laeuft=true;lauf++;startWeg();$("ende").hidden=true;$("pause").hidden=false;
+  const folge=reihenfolge();
+  const models=vorladen(folge);
+  ansage("Die Geilde hat gewählt");await warte(3200);
   ansage("");await warte(600);
-  for(let i=0;i<folge.length;i++){
-    const e=folge[i],sieg=!e.flop&&e.platz===1;
-    const jetzt=naechstes;naechstes=i+1<folge.length?jetzt.then(()=>vorbereiten(folge[i+1])):null;
+  for(const e of folge){
+    const sieg=!e.flop&&e.platz===1;
+    // Die Ansage bleibt stehen, bis das Model bereit ist; warte(0) hält danach eine laufende Pause ein
     if(sieg){
-      $("stage").classList.add("dunkel");await warte(600);await countdown();
+      $("stage").classList.add("dunkel");await warte(600);await countdown();await models.get(schluessel(e));
     }else if(e.flop){
-      await warte(800);
+      await Promise.all([warte(800),models.get(schluessel(e))]);
     }else{
-      ansage(`Platz ${e.platz}`);await warte(1400);ansage("");
+      ansage(`Platz ${e.platz}`);await Promise.all([warte(1400),models.get(schluessel(e))]);ansage("");
     }
-    const p=await jetzt;
-    if(sieg)$("stage").classList.remove("dunkel");
+    const p=await models.get(schluessel(e));await warte(0);
     if(e.flop)await flopLaufen(e,p);else await laufen(e,p,{sieg});
   }
-  await warte(3000);
+  await warte(1000);
   await schluss();
-  laeuft=false;
+  laeuft=false;$("pause").hidden=true;
 }
 
-/* Schlussszene: alle sechs kommen zurück auf eine Treppe, links Platz 1 (höchste Stufe), rechts Platz 6.
+/* Schlussszene: alle Plätze der Top kommen zurück auf eine Treppe, links Platz 1 (höchste Stufe), rechts der letzte.
    x in vw zur Mitte, t Oberkante der Stufe in vh über dem Boden, s Größe des Models. */
 function aufstellung(){
-  const hoch=innerHeight>innerWidth*1.1, n=6;
-  const b=Math.min(hoch?15.5:14,94/n);                     // Breite einer Stufe in vw
-  const stufen=hoch?[38,33,28,23,18,13]:[35,30.5,26,21.5,17,12.5];
-  const box=document.querySelector(".model")?.offsetWidth||300;
-  // Die Figur selbst ist etwa 40 % so breit wie ihre Bühne, der Rest ist Platz für Arme und Gesten
-  const s=Math.min(hoch?.5:.44,(b/100*innerWidth*.95)/(box*.4/ZOOM));
-  const pos={breite:b};
+  const hoch=innerHeight>innerWidth*1.1, n=Math.max(1,daten.plaetze.length);
+  const b=Math.min(hoch?15.5:14,(hoch?96:94)/n);          // Breite einer Stufe in vw
+  // Oberkante der Stufen in vh: gleichmäßig von oben (Platz 1) nach unten (letzter Platz)
+  // Schmale Stufen (Handy): Treppe etwas höher, Bild statt Name auf der Stufe
+  const eng=b/100*innerWidth<80;
+  // Flach (Handy quer): niedrige Treppe, auf den Stufen nur Platz und Ø
+  const flach=!hoch&&innerHeight<520;
+  const oben=eng?54:flach?26:hoch?46:35, unten=eng?26:flach?14:hoch?18:14, stufen=Array.from({length:n},(_,i)=>n>1?oben-(oben-unten)*i/(n-1):oben);
+  const box=document.querySelector(".model"), bw=box?.offsetWidth||300, h=(box?.offsetHeight||400)/ZOOM;
+  // Breite: Die Figur ist etwa 40 % so breit wie ihre Bühne und soll nicht in die Nachbarstufe ragen.
+  // Auf schmalen Stufen (Handy) stehen die Figuren weiter auseinander in der Höhe, dort reicht weniger Abstand.
+  let s=Math.min(hoch?.5:.44,(b/100*innerWidth*(eng?.95:.75))/(bw*.4/ZOOM));
+  // Höhe: Über den Füßen hat die Bühne 1,15 h Platz (für erhobene Arme). Der muss unter die Knöpfe des Schlussbilds passen.
+  const e=$("ende"),warVersteckt=e.hidden;e.style.visibility="hidden";e.hidden=false;
+  const frei=e.querySelector(".knoepfe").getBoundingClientRect().bottom+10;
+  e.hidden=warVersteckt;e.style.visibility="";
+  s=Math.max(.08,Math.min(s,(innerHeight-frei-oben/100*innerHeight)/(1.15*h)));
+  // Handy hoch: Rangliste statt Treppe. Je Platz eine Zeile, links die Figur, rechts ein Balken (Länge nach Ø)
+  if(hoch&&eng){
+    const rand=Math.max(8,innerWidth*.03), rh=(innerHeight-frei-innerHeight*.02)/n;
+    const sl=Math.max(.08,Math.min(.5,rh/(1.2*h)));                     // Figur mit erhobenen Armen passt in ihre Zeile
+    const spalte=Math.max(bw*.4/ZOOM*sl*1.4,44), links=rand+spalte+6;
+    const max=Math.max(...daten.plaetze.map(e=>e.schnitt)), min=Math.min(...daten.plaetze.map(e=>e.schnitt));
+    const liste={liste:true};
+    for(const e of daten.plaetze){
+      const oberkante=frei+(e.platz-1)*rh, fuss=oberkante+rh*.96;
+      liste[e.platz]={x:(rand+spalte/2-innerWidth/2)/innerWidth*100,t:(innerHeight-fuss)/innerHeight*100,s:sl,
+        balken:{links,oben:oberkante+rh*.16,hoch:rh*.68,breit:(innerWidth-links-rand)*(.62+.38*(max>min?(e.schnitt-min)/(max-min):1))}};
+    }
+    return liste;
+  }
+  const pos={breite:b,eng,flach};
   for(let i=0;i<n;i++)pos[i+1]={x:(i-(n-1)/2)*b,t:stufen[i],s};
   return pos;
 }
-async function schluss(){
-  const st=$("stage"),pos=aufstellung();
-  $("karte").classList.remove("an");blitze(0);
-  st.classList.add("finale");
-  ansage("Die Top 6");$("ansage").classList.add("oben");
-  const posen={1:"EmoteDance",2:"EmoteCheer",3:"EmoteApplaud",4:"EmoteFlex",5:"EmoteCheer",6:"EmoteApplaud"};
+/* Stufen oder Balken und Zielorte der Figuren setzen. mitBewegung=false: sofort (nach Größenänderung des Fensters) */
+function aufbauen(pos,mitBewegung){
+  const st=$("stage"),n=daten.plaetze.length;
+  document.querySelectorAll(".schluss").forEach(x=>x.remove());
   for(const e of [...daten.plaetze].sort((a,b)=>a.platz-b.platz)){
     const q=pos[e.platz],p=gelaufen[e.platz];if(!q)continue;
-    const m=mitglieder[e.model]||{},k=document.createElement("div");
-    k.className=`klotz p${e.platz} schluss`;
-    k.style.cssText=`left:calc(50% + ${q.x}vw);width:calc(${pos.breite}vw - 6px);height:${q.t}vh;transition-delay:${(e.platz-1)*90}ms`;
-    k.innerHTML=`<span class="nr">${e.platz}</span><b>${esc(e.grund)} ${esc(e.muster)}</b><span class="mo" style="color:${CLS[m.classId]||"var(--ink)"}">${esc(e.model)}</span>`;
+    const k=document.createElement("div"),verz=mitBewegung?(e.platz-1)*90:0;
+    if(pos.liste){
+      const g=q.balken;k.className=`balken p${e.platz} schluss`;
+      k.style.cssText=`left:${g.links}px;top:${g.oben}px;height:${g.hoch}px;width:${g.breit}px;transition-delay:${verz}ms`;
+      k.innerHTML=`<span class="nr">${e.platz}</span><span class="tx"><b>${esc(e.grund)} ${esc(e.muster)}</b><small>Ø ${komma(e.schnitt)}</small></span>`;
+    }else{
+      k.className=`klotz p${e.platz} schluss`;
+      k.style.cssText=`left:calc(50% + ${q.x}vw);width:calc(${pos.breite}vw - 6px);height:${q.t}vh;transition-delay:${verz}ms`;
+      // Auf schmalen Stufen zeigt ein Bild den Wappenrock statt des Namens
+      k.innerHTML=`<span class="nr">${e.platz}</span><span class="dn">Ø ${komma(e.schnitt)}</span>`+
+        (pos.flach?"":pos.eng?`<img src="${esc(e.thumb)}" alt="${esc(e.grund)} ${esc(e.muster)}">`:`<b>${esc(e.grund)} ${esc(e.muster)}</b>`);
+    }
+    if(!mitBewegung)k.classList.add("an");
     st.append(k);
-    if(p){p.box.classList.remove("hinten","mitte","vorne","ab","parken");p.box.style.transitionDuration=zeit(1600)+"ms";
-      p.box.style.transform=`translate(${q.x}vw,calc(var(--vorne) - ${q.t}vh)) scale(${q.s})`;p.box.classList.add("final");
-      Model3D.play(p.viewer,"Walk")}
+    if(p){p.box.classList.remove("hinten","mitte","vorne","ab","parken");
+      // Gestaffelter Einzug: der letzte Platz zuerst, Platz 1 zuletzt
+      p.box.style.transitionDuration=mitBewegung?zeit(1600)+"ms":"0ms";p.box.style.transitionDelay=mitBewegung?zeit((n-e.platz)*150)+"ms":"0ms";
+      p.box.style.transform=`translate(${q.x}vw,calc(var(--vorne) - ${q.t}vh)) scale(${q.s})`;p.box.classList.add("final")}
   }
+}
+async function schluss(){
+  const st=$("stage"),n=daten.plaetze.length;
+  $("karte").classList.remove("an");blitze(0);await warte(450);
+  const pos=aufstellung();
+  st.classList.add("finale");
+  ansage(`Die Top ${n}`);$("ansage").classList.add("oben");
+  const posen={1:"EmoteDance",2:"EmoteCheer",3:"EmoteApplaud",4:"EmoteFlex",5:"EmoteCheer",6:"EmoteApplaud",7:"EmoteWave"};
+  // Die Figuren kommen von rechts: Blick nach links, bei Ankunft wieder nach vorne
+  for(const e of daten.plaetze){const p=gelaufen[e.platz];if(p){drehen(p,LINKS,0);Model3D.play(p.viewer,"Walk")}}
+  aufbauen(pos,true);
   await warte(300);document.querySelectorAll(".schluss").forEach(x=>x.classList.add("an"));
-  await warte(1500);
-  for(const e of daten.plaetze){const p=gelaufen[e.platz];if(p)Model3D.play(p.viewer,posen[e.platz]||"EmoteCheer")}
+  await warte(1300+(n-1)*150);
+  for(const e of daten.plaetze){const p=gelaufen[e.platz];if(p){drehen(p,VORNE,350);p.box.style.transitionDelay="0ms";Model3D.play(p.viewer,posen[e.platz]||"EmoteCheer")}}
   konfetti();blitze(3);
   await warte(2400);ansage("");$("ansage").classList.remove("oben");
   $("ende").hidden=false;
-  await warte(4000);blitze(0);
+  const l=lauf;warte(4000).then(()=>{if(l===lauf)blitze(0)});
 }
+/* Fenster gedreht oder vergrößert: Schlussbild neu aufstellen */
+let neuTimer=0;
+addEventListener("resize",()=>{clearTimeout(neuTimer);neuTimer=setTimeout(()=>{if($("stage").classList.contains("finale")&&daten)aufbauen(aufstellung(),false)},200)});
 
 function aufraeumen(){
   $("stage").classList.remove("finale");
+  const cv=$("konfetti");cv.getContext("2d").clearRect(0,0,cv.width,cv.height);
   for(const k in gelaufen)weg(gelaufen[k]);gelaufen={};
   document.querySelectorAll(".model,.schluss").forEach(b=>b.remove());
   $("karte").classList.remove("an");blitze(0);
 }
 
+/* Pause und Fortsetzen: Zeitgeber, CSS-Bewegungen, 3D-Figuren und Song halten gemeinsam an */
+let songLief=false,gehalten=[];
+function pause(an){
+  if(an===pausiert)return;
+  pausiert=an;
+  $("pause").classList.toggle("an",an);$("pause").setAttribute("aria-label",an?"Show fortsetzen":"Show pausieren");
+  $("pausiert").hidden=!an;
+  Model3D.pause?.(an);
+  for(const u of uhren)an?u.halt():u.los();
+  // Nur laufende Animationen halten: Fertige würden beim Fortsetzen von vorne beginnen (zum Beispiel der Stiefel)
+  if(an){gehalten=document.getAnimations().filter(a=>a.playState==="running"&&!a.effect?.target?.closest?.("#ton,#pause"));gehalten.forEach(a=>a.pause())}
+  else{gehalten.forEach(a=>{try{a.play()}catch(e){}});gehalten=[]}
+  if(an){songLief=!song.paused;song.pause();klang?.suspend()}else{if(songLief)song.play().catch(()=>{});klang?.resume()}
+}
+$("pause").addEventListener("click",()=>pause(!pausiert));
+$("pausiert").addEventListener("click",()=>pause(false));
+document.addEventListener("keydown",ev=>{if(ev.code==="Space"&&!ev.repeat&&!$("pause").hidden&&$("details").hidden){ev.preventDefault();pause(!pausiert)}});
+/* Tab verdeckt oder gewechselt: Show automatisch anhalten, sonst laufen Song, Zeitgeber und Bilder auseinander */
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&laeuft&&!$("pause").hidden)pause(true)});
+
 $("go").addEventListener("click",()=>{musikStart();show()});
-$("nochmal").addEventListener("click",()=>{aufraeumen();musikStart();show()});
+$("nochmal").addEventListener("click",()=>{$("details").hidden=true;aufraeumen();musikStart();show()});
+
+/* Farbe je Note: 5 gold, 1 rot */
+const NOTE={5:"#ffc65c",4:"#c9d86a",3:"#9fb4c8",2:"#e8956a",1:"#ff6b78"};
+/* Sortierung der Details: Klick auf eine Spalte, erneuter Klick dreht die Richtung */
+let sortierung={spalte:"platz",ab:false};
+function details(){
+  sortierung={spalte:"platz",ab:false};zeichneDetails();
+  $("details").hidden=false;$("details").querySelector(".rollen").scrollTo(0,0);$("detailsZu").focus();
+}
+function detailsZu(){if($("details").hidden)return;$("details").hidden=true;$("detailsKnopf").focus()}
+function zeichneDetails(){
+  const alle=[...(daten.alle||[])], namen=daten.namen||[], top=daten.plaetze.length, {spalte,ab}=sortierung;
+  const farbe=n=>CLS[(mitglieder[n]||{}).classId]||"var(--ink)";
+  const wert=e=>spalte==="platz"?e.platz:spalte==="schnitt"?e.schnitt:spalte==="design"?`${e.grund} ${e.muster}`:((e.wertungen||{})[spalte]||0);
+  alle.sort((a,b)=>{const x=wert(a),y=wert(b);const d=typeof x==="string"?x.localeCompare(y,"de"):x-y;return (ab?-d:d)||a.platz-b.platz});
+  // Jede Spalte ist per Tastatur sortierbar; inaktive Spalten zeigen einen blassen Doppelpfeil
+  const kopf=(key,text,stil="")=>`<th data-sp="${esc(key)}" tabindex="0" aria-sort="${spalte===key?(ab?"descending":"ascending"):"none"}"${stil}>${text}${spalte===key?`<i>${ab?"▼":"▲"}</i>`:`<i class="aus">↕</i>`}</th>`;
+  $("detailsTabelle").innerHTML=`<thead><tr>${kopf("platz","#")}${kopf("design","Design")}${kopf("schnitt","Ø")}${namen.map(n=>kopf(n,esc(n),` style="color:${farbe(n)}"`)).join("")}</tr></thead><tbody>`+
+    alle.map(e=>`<tr class="${e.platz<=top?"top":e.platz===(daten.alle||[]).length?"flop":""}"><td class="pl${e.platz<=3?" p"+e.platz:""}">${e.platz}</td>
+      <td class="dsg"><img src="${esc(e.thumb)}" alt="" loading="lazy"><span><small>${esc(e.grund)}</small><b>${esc(e.muster)}</b></span></td>
+      <td class="sn">${komma(e.schnitt)}</td>
+      ${namen.map(n=>{const w=(e.wertungen||{})[n]||0;return `<td>${w?`<span class="n" style="background:${NOTE[w]}">${w}</span>`:`<span class="n leer">·</span>`}</td>`}).join("")}</tr>`).join("")+"</tbody>";
+}
+function sortiere(th){
+  const sp=th.dataset.sp;
+  // Erster Klick: Platz und Design aufsteigend, Schnitt und Personen absteigend (beste oben)
+  sortierung=sortierung.spalte===sp?{spalte:sp,ab:!sortierung.ab}:{spalte:sp,ab:!(sp==="platz"||sp==="design")};
+  zeichneDetails();
+  $("detailsTabelle").querySelector(`th[data-sp="${CSS.escape(sp)}"]`)?.focus();
+}
+$("detailsTabelle").addEventListener("click",ev=>{const th=ev.target.closest("th[data-sp]");if(th)sortiere(th)});
+$("detailsTabelle").addEventListener("keydown",ev=>{const th=ev.target.closest("th[data-sp]");if(th&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();sortiere(th)}});
+$("detailsKnopf").addEventListener("click",details);
+$("detailsZu").addEventListener("click",detailsZu);
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")detailsZu()});
 
 async function start(){
   try{const g=await (await fetch("../guild.json",{cache:"no-store"})).json();for(const m of g.members)mitglieder[m.name]=m}catch(e){}
   try{const r=await fetch("ergebnis.json",{cache:"no-store"});if(r.ok)daten=await r.json()}catch(e){}
   if(!daten?.plaetze?.length){$("teaser").hidden=false;return}
-  $("start").hidden=false;$("go").disabled=false;$("go").textContent="Show starten";
+  if(!daten.alle?.length)$("detailsKnopf").hidden=true;
+  $("start").hidden=false;
+  const testModus=["gag","schluss"].some(k=>new URLSearchParams(location.search).has(k));
+  if(!testModus){
+    const folge=reihenfolge();
+    $("go").textContent=`Lädt Models 0/${folge.length} …`;
+    vorrat=vorladen(folge,(n,alle)=>{$("go").textContent=`Lädt Models ${n}/${alle} …`});
+    // Höchstens 25 s warten: Hängt ein Model, startet die Show trotzdem und wartet dort auf den Rest
+    await Promise.race([Promise.all(vorrat.values()),new Promise(r=>setTimeout(r,25000))]);
+  }
+  $("go").disabled=false;$("go").textContent="Show starten";
+  /* ?gag spielt nur den letzten Platz (zum Prüfen) */
+  if(new URLSearchParams(location.search).has("gag")){
+    $("go").addEventListener("click",async ev=>{ev.stopImmediatePropagation();musikStart();startWeg();laeuft=true;
+      await flopLaufen({...daten.flop,flop:true},await vorbereiten(daten.flop));laeuft=false},{capture:true});
+  }
+  /* ?schluss springt direkt ins Schlussbild (zum Prüfen) */
+  if(new URLSearchParams(location.search).has("schluss")){
+    $("start").hidden=true;laeuft=true;lauf++;
+    for(const e of daten.plaetze){const p=await vorbereiten(e);setze(p.box,"parken",0);gelaufen[e.platz]=p}
+    await schluss();laeuft=false;
+  }
 }
 start();
 }
