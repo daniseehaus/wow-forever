@@ -167,6 +167,7 @@ body:has(#start:not([hidden])) .schild,body:has(#teaser:not([hidden])) .schild{v
 .balken.p1{background:linear-gradient(90deg,#ffd98a,#b77a22);color:#1b0f04}
 .balken.p2{background:linear-gradient(90deg,#eef1f5,#8d96a1);color:#1b0f04}
 .balken.p3{background:linear-gradient(90deg,#f0b78a,#94531f);color:#1b0f04}
+.balken img{flex:none;height:calc(100% - 10px);aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;border-radius:6px;border:1px solid #0004;margin-left:-6px}
 .balken .nr{font:900 clamp(20px,3.4vh,30px)/1 Cinzel,Georgia,serif;color:var(--gold);flex:none;min-width:1.2em;text-align:center}
 .balken.p1 .nr,.balken.p2 .nr,.balken.p3 .nr{color:#1b0f04}
 .balken .tx{display:flex;flex-direction:column;min-width:0;gap:2px}
@@ -337,6 +338,11 @@ const warte=t=>new Promise(r=>{
   uhren.add(u);if(!pausiert)u.los();
 });
 const komma=x=>x.toFixed(2).replace(".",",");
+/* Sparmodus für Handy, Tablet und Geräte mit wenig Speicher: höchstens zwei 3D-Figuren gleichzeitig.
+   Acht Figuren auf einmal sprengen dort den Speicher (die Seite brach beim Laden bei 5/8 ab).
+   Das Schlussbild zeigt dann Bilder der Wappenröcke statt der Figuren. ?sparsam und ?voll erzwingen den Modus (zum Prüfen). */
+const PARAM=new URLSearchParams(location.search);
+const SPARSAM=PARAM.has("sparsam")||(!PARAM.has("voll")&&(matchMedia("(pointer:coarse)").matches||(navigator.deviceMemory||8)<=4));
 /* Pose je Platz vorne am Steg */
 const ZOOM=1.3; // wie --zoom im CSS
 const POSE={7:"EmoteWave",6:"EmoteBow",5:"EmoteKiss",4:"EmoteLaugh",3:"EmoteRoar",2:"EmoteFlex",1:"EmoteCheer"};
@@ -437,10 +443,11 @@ async function laufen(e,p,{sieg=false}={}){
   /* Platz 1: kurz jubeln, dann tanzen bis zur Schlussszene */
   if(sieg){konfetti();await warte(1600);Model3D.play(p.viewer,"EmoteDance");await warte(5600)}
   else await warte(5600);
-  gelaufen[e.platz]=p;
+  if(sieg||!SPARSAM)gelaufen[e.platz]=p;
   if(sieg)return;
   $("karte").classList.remove("an");blitze(0);
   Model3D.play(p.viewer,"Walk");drehen(p,RECHTS,300);setze(p.box,"ab",1300);await warte(1300);setze(p.box,"parken",0);
+  if(SPARSAM)weg(p);   // Speicher frei für die nächste Figur
 }
 
 async function flopLaufen(e,p){
@@ -509,12 +516,16 @@ function reihenfolge(){
   return folge;
 }
 const schluessel=e=>e.flop?"flop":"p"+e.platz;
-/* Alle Models vorladen und neben der Bühne parken (dort zeichnen sie nicht). Der Lauf ruckelt so nicht beim Aufbau. */
+/* Models vorladen und neben der Bühne parken (dort zeichnen sie nicht). Der Lauf ruckelt so nicht beim Aufbau.
+   Normal: alle auf einmal. Sparmodus: erst die erste Figur, jede weitere während des Auftritts davor (vor()). */
 function vorladen(folge,fortschritt){
   if(vorrat){const v=vorrat;vorrat=null;return v}
   const m=new Map();let fertig=0;
-  for(const e of folge)m.set(schluessel(e),vorbereiten(e).then(p=>{setze(p.box,"parken",0);fortschritt?.(++fertig,folge.length);return p}));
-  return m;
+  const laden=e=>{const k=schluessel(e);
+    if(!m.has(k))m.set(k,vorbereiten(e).then(p=>{setze(p.box,"parken",0);fortschritt?.(++fertig,folge.length);return p}));
+    return m.get(k)};
+  if(SPARSAM){if(folge.length)laden(folge[0])}else folge.forEach(laden);
+  return {get:k=>laden(folge.find(e=>schluessel(e)===k)),vor:e=>{if(e)laden(e)},alle:()=>[...m.values()]};
 }
 let vorrat=null;   // im Startbild vorgeladene Models für den ersten Lauf
 /* Startbild weich ausblenden */
@@ -528,8 +539,8 @@ async function show(){
   const models=vorladen(folge);
   ansage("Die Geilde hat gewählt");await warte(3200);
   ansage("");await warte(600);
-  for(const e of folge){
-    const sieg=!e.flop&&e.platz===1;
+  for(let i=0;i<folge.length;i++){
+    const e=folge[i],sieg=!e.flop&&e.platz===1;
     // Die Ansage bleibt stehen, bis das Model bereit ist; warte(0) hält danach eine laufende Pause ein
     if(sieg){
       $("stage").classList.add("dunkel");await warte(600);await countdown();await models.get(schluessel(e));
@@ -538,7 +549,7 @@ async function show(){
     }else{
       ansage(`Platz ${e.platz}`);await Promise.all([warte(1400),models.get(schluessel(e))]);ansage("");
     }
-    const p=await models.get(schluessel(e));await warte(0);
+    const p=await models.get(schluessel(e));models.vor(folge[i+1]);await warte(0);
     if(e.flop)await flopLaufen(e,p);else await laufen(e,p,{sieg});
   }
   await warte(1000);
@@ -566,17 +577,19 @@ function aufstellung(){
   const frei=e.querySelector(".knoepfe").getBoundingClientRect().bottom+10;
   e.hidden=warVersteckt;e.style.visibility="";
   s=Math.max(.08,Math.min(s,(innerHeight-frei-oben/100*innerHeight)/(1.15*h)));
-  // Handy hoch: Rangliste statt Treppe. Je Platz eine Zeile, links die Figur, rechts ein Balken (Länge nach Ø)
-  if(hoch&&eng){
-    const rand=Math.max(8,innerWidth*.03), rh=(innerHeight-frei-innerHeight*.02)/n;
+  // Handy hoch (und Sparmodus im Hochformat): Rangliste statt Treppe. Je Platz eine Zeile,
+  // links die Figur (im Sparmodus ein Bild des Wappenrocks im Balken), rechts ein Balken (Länge nach Ø)
+  if(hoch&&(eng||SPARSAM)){
+    const breite=Math.min(innerWidth,720), x0=(innerWidth-breite)/2;
+    const rand=Math.max(8,breite*.03), rh=(innerHeight-frei-innerHeight*.02)/n;
     const sl=Math.max(.08,Math.min(.5,rh/(1.2*h)));                     // Figur mit erhobenen Armen passt in ihre Zeile
-    const spalte=Math.max(bw*.4/ZOOM*sl*1.4,44), links=rand+spalte+6;
+    const spalte=SPARSAM?0:Math.max(bw*.4/ZOOM*sl*1.4,44), links=x0+rand+(SPARSAM?0:spalte+6);
     const max=Math.max(...daten.plaetze.map(e=>e.schnitt)), min=Math.min(...daten.plaetze.map(e=>e.schnitt));
-    const liste={liste:true};
+    const liste={liste:true,bilder:SPARSAM};
     for(const e of daten.plaetze){
-      const oberkante=frei+(e.platz-1)*rh, fuss=oberkante+rh*.96;
-      liste[e.platz]={x:(rand+spalte/2-innerWidth/2)/innerWidth*100,t:(innerHeight-fuss)/innerHeight*100,s:sl,
-        balken:{links,oben:oberkante+rh*.16,hoch:rh*.68,breit:(innerWidth-links-rand)*(.62+.38*(max>min?(e.schnitt-min)/(max-min):1))}};
+      const oberkante=frei+(e.platz-1)*rh, fuss=oberkante+rh*.96, hb=rh*(SPARSAM?.8:.68);
+      liste[e.platz]={x:(x0+rand+spalte/2-innerWidth/2)/innerWidth*100,t:(innerHeight-fuss)/innerHeight*100,s:sl,
+        balken:{links,oben:oberkante+(rh-hb)/2,hoch:hb,breit:(x0+breite-links-rand)*(.62+.38*(max>min?(e.schnitt-min)/(max-min):1))}};
     }
     return liste;
   }
@@ -594,7 +607,7 @@ function aufbauen(pos,mitBewegung){
     if(pos.liste){
       const g=q.balken;k.className=`balken p${e.platz} schluss`;
       k.style.cssText=`left:${g.links}px;top:${g.oben}px;height:${g.hoch}px;width:${g.breit}px;transition-delay:${verz}ms`;
-      k.innerHTML=`<span class="nr">${e.platz}</span><span class="tx"><b>${esc(e.grund)} ${esc(e.muster)}</b><small>Ø ${komma(e.schnitt)}</small></span>`;
+      k.innerHTML=(pos.bilder?`<img src="${esc(e.thumb)}" alt="">`:"")+`<span class="nr">${e.platz}</span><span class="tx"><b>${esc(e.grund)} ${esc(e.muster)}</b><small>Ø ${komma(e.schnitt)}</small></span>`;
     }else{
       k.className=`klotz p${e.platz} schluss`;
       k.style.cssText=`left:calc(50% + ${q.x}vw);width:calc(${pos.breite}vw - 6px);height:${q.t}vh;transition-delay:${verz}ms`;
@@ -613,6 +626,12 @@ function aufbauen(pos,mitBewegung){
 async function schluss(){
   const st=$("stage"),n=daten.plaetze.length;
   $("karte").classList.remove("an");blitze(0);await warte(450);
+  if(SPARSAM){
+    // Sparmodus: Der Sieger tanzt ab, das Schlussbild zeigt Bilder statt Figuren
+    const raus=Object.values(gelaufen);gelaufen={};
+    for(const p of raus){Model3D.play(p.viewer,"Walk");drehen(p,RECHTS,300);setze(p.box,"ab",1300)}
+    warte(1400).then(()=>raus.forEach(weg));
+  }
   const pos=aufstellung();
   st.classList.add("finale");
   ansage(`Die Top ${n}`);$("ansage").classList.add("oben");
@@ -704,13 +723,13 @@ async function start(){
   if(!daten?.plaetze?.length){$("teaser").hidden=false;return}
   if(!daten.alle?.length)$("detailsKnopf").hidden=true;
   $("start").hidden=false;
-  const testModus=["gag","schluss"].some(k=>new URLSearchParams(location.search).has(k));
+  const testModus=["gag","schluss"].some(k=>PARAM.has(k));
   if(!testModus){
     const folge=reihenfolge();
-    $("go").textContent=`Lädt Models 0/${folge.length} …`;
-    vorrat=vorladen(folge,(n,alle)=>{$("go").textContent=`Lädt Models ${n}/${alle} …`});
+    $("go").textContent=SPARSAM?"Lädt …":`Lädt Models 0/${folge.length} …`;
+    vorrat=vorladen(folge,(n,alle)=>{if(!SPARSAM)$("go").textContent=`Lädt Models ${n}/${alle} …`});
     // Höchstens 25 s warten: Hängt ein Model, startet die Show trotzdem und wartet dort auf den Rest
-    await Promise.race([Promise.all(vorrat.values()),new Promise(r=>setTimeout(r,25000))]);
+    await Promise.race([SPARSAM?vorrat.get(schluessel(folge[0])):Promise.all(vorrat.alle()),new Promise(r=>setTimeout(r,25000))]);
   }
   $("go").disabled=false;$("go").textContent="Show starten";
   /* ?gag spielt nur den letzten Platz (zum Prüfen) */
@@ -721,7 +740,7 @@ async function start(){
   /* ?schluss springt direkt ins Schlussbild (zum Prüfen) */
   if(new URLSearchParams(location.search).has("schluss")){
     $("start").hidden=true;laeuft=true;lauf++;
-    for(const e of daten.plaetze){const p=await vorbereiten(e);setze(p.box,"parken",0);gelaufen[e.platz]=p}
+    if(!SPARSAM)for(const e of daten.plaetze){const p=await vorbereiten(e);setze(p.box,"parken",0);gelaufen[e.platz]=p}
     await schluss();laeuft=false;
   }
 }
