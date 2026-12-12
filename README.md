@@ -19,7 +19,7 @@ Blizzard aktualisiert ein Profil erst nach dem Logout, häufiger abzufragen brin
 | `scripts/model-proxy.mjs` | Lokaler Proxy für 3D-Tests ohne Spiegelung |
 | `site/` | Die Seite (HTML, CSS, JS ohne Build-Schritt) |
 | `site/renders/` | 2D-Renders der Charaktere als WebP, schreibt `fetch.mjs` (mit `sharp`, nicht im Repo) |
-| `site/vote/` | Abstimmung über den Wappenrock: 15 Designs am eigenen 3D-Charakter, Wertung 1 bis 5 und Kommentar, Vorschaubilder in `wappen/` |
+| `site/vote/` | Abstimmung über den Wappenrock, beendet am 12.12.2026: nur noch ein Hinweis mit Link zur Show, die 15 Designs in `designs.json`, Vorschaubilder in `wappen/` |
 | `site/reveal/` | Modenschau zum Ergebnis der Wappen-Abstimmung, Daten aus `scripts/reveal-daten.py` (`ergebnis.json`, erst zur Bekanntgabe im Repo) |
 | `vote-wappen/` | Eigene Wappenröcke für den 3D-Viewer (Meta-Dateien und Texturen) und vier Animationsdateien der Show, die das Spiegeln nicht erfasst; die Action kopiert alles in den 3D-Spiegel |
 | `vote-api/`, `docker-compose.yml` | API für die Abstimmung, läuft auf dem Pi (Port 8088, öffentlich über Tailscale Funnel); Tests mit `python3 -m unittest discover vote-api` |
