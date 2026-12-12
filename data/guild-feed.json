@@ -794,7 +794,7 @@
    "classId": 1,
    "rank": 1,
    "level": 32,
-   "lastLogin": 1797034427000,
+   "lastLogin": 1797111806000,
    "items": {
     "HEAD": 7048,
     "SHOULDER": 279842,
@@ -808,7 +808,7 @@
     "FINGER_1": 273032,
     "FINGER_2": 17694,
     "BACK": 3582,
-    "MAIN_HAND": 271766,
+    "MAIN_HAND": 6975,
     "RANGED": 3041,
     "AMMO": 2516
    },
@@ -825,7 +825,7 @@
     "FINGER_1": 31,
     "FINGER_2": 28,
     "BACK": 18,
-    "MAIN_HAND": 33,
+    "MAIN_HAND": 40,
     "RANGED": 31,
     "AMMO": 5
    },
@@ -853,7 +853,7 @@
     "FINGER_1": "Siegelring des Knochenbinders",
     "FINGER_2": "Band der Faust",
     "BACK": "Säurefester Umhang",
-    "MAIN_HAND": "Wuchthammer",
+    "MAIN_HAND": "Wirbelaxt",
     "RANGED": "Donnerbüchse \"Magierauge\"",
     "AMMO": "Leichtes Geschoss"
    },
@@ -886,7 +886,8 @@
     251965,
     273032,
     3041,
-    2870
+    2870,
+    6975
    ]
   },
   "dennis-dotalot": {
@@ -7257,6 +7258,19 @@
    "from": 53,
    "to": 54,
    "max": false
+  },
+  {
+   "t": 1797111806000,
+   "key": "wladimir-klatschko",
+   "type": "item",
+   "id": 6975,
+   "name": "Wirbelaxt",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132403.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 40,
+   "prev": 33,
+   "prevName": "Wuchthammer"
   }
  ]
 }
