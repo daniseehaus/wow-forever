@@ -221,6 +221,22 @@ window.Model3D = (() => {
       // Viewer schon entfernt.
     }
     freigeben(viewer?.kontexte);
+    // Der Viewer bleibt über globale Verweise der Bibliothek erreichbar und mit ihm Modelle und Texturen
+    // (etwa 300 MB je Figur). Die eigenen Felder leeren, damit der Browser die großen Daten trotzdem freigeben kann.
+    leeren(viewer?.renderer?.actors);
+    leeren(viewer?.renderer);
+    leeren(viewer);
+  }
+  function leeren(obj) {
+    if (!obj || typeof obj !== 'object') return;
+    for (const k of Object.keys(obj)) {
+      try {
+        if (Array.isArray(obj[k])) obj[k].length = 0;
+        obj[k] = null;
+      } catch {
+        // Feld nicht schreibbar.
+      }
+    }
   }
 
   return { supported, mount, play, destroy, pause };
