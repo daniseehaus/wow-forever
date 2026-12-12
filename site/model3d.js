@@ -16,6 +16,27 @@ window.Model3D = (() => {
   let busy = false;
   let lastFile = 0;
   // Ein Rand von 200 px: Der Viewer läuft schon, bevor er ins Bild scrollt. Man sieht ihn nie stehen.
+  // WebGL-Kontexte je Viewer merken (jeder Viewer legt zwei an). destroy() gibt sie sofort frei.
+  // Sonst hält der Browser den Grafikspeicher, bis er aufräumt: Nach acht Figuren sind 16 Kontexte aktiv,
+  // die Obergrenze des Browsers, und Handys laden die Seite schon vorher neu (Show unter /reveal/, 12.12.).
+  // Die Viewer bauen nacheinander auf, darum gehört jeder neue Kontext zum Viewer, der gerade aufbaut.
+  let sammeln = null;
+  const getContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (typ, ...rest) {
+    const ctx = getContext.call(this, typ, ...rest);
+    if (sammeln && ctx && /webgl/i.test(typ) && !sammeln.includes(ctx)) sammeln.push(ctx);
+    return ctx;
+  };
+  function freigeben(kontexte) {
+    for (const ctx of kontexte ?? []) {
+      try {
+        ctx.getExtension('WEBGL_lose_context')?.loseContext();
+        if (ctx.canvas) ctx.canvas.width = ctx.canvas.height = 0;
+      } catch {
+        // Kontext schon verloren.
+      }
+    }
+  }
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => entries.forEach((e) => { e.target.inView = e.isIntersecting; }), { rootMargin: '200px 0px' })
     : null;
@@ -102,19 +123,24 @@ window.Model3D = (() => {
     busy = true;
     const job = queue.shift();
     let viewer = null;
+    const kontexte = [];
+    sammeln = kontexte;
     try {
       // Inzwischen aus der Seite entfernt (anderer Charakter gewählt, 3D aus): nicht mehr laden.
       if (!document.body.contains(job.container)) throw new Error('Viewer nicht mehr benötigt.');
       job.onStart?.();
       viewer = await create(job.container, job.model, job.env);
+      viewer.kontexte = kontexte;
       await loaded(viewer, job.container);
       pace(viewer, job.container, job.fps);
       job.container.classList.add('ready');
       job.resolve(viewer);
     } catch (err) {
       destroy(viewer);
+      freigeben(kontexte);
       job.reject(err);
     } finally {
+      sammeln = null;
       busy = false;
       next();
     }
@@ -194,6 +220,7 @@ window.Model3D = (() => {
     } catch {
       // Viewer schon entfernt.
     }
+    freigeben(viewer?.kontexte);
   }
 
   return { supported, mount, play, destroy, pause };
