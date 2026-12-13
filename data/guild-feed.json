@@ -469,10 +469,10 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797166563000,
+   "lastLogin": 1797182489000,
    "items": {
     "HEAD": 16727,
-    "NECK": 19159,
+    "NECK": 275736,
     "SHOULDER": 16729,
     "SHIRT": 6125,
     "CHEST": 15413,
@@ -492,7 +492,7 @@
    },
    "ilvls": {
     "HEAD": 62,
-    "NECK": 51,
+    "NECK": 61,
     "SHOULDER": 60,
     "SHIRT": 1,
     "CHEST": 63,
@@ -513,7 +513,7 @@
    "profs": {
     "Mining": 300,
     "Blacksmithing": 239,
-    "Cooking": 277,
+    "Cooking": 283,
     "Fishing": 1,
     "First Aid": 129
    },
@@ -544,7 +544,7 @@
    ],
    "names": {
     "HEAD": "Helm des Lichts",
-    "NECK": "Gewobene Efeuhalskette",
+    "NECK": "Horn von Ve'han",
     "SHOULDER": "Schiftung des Lichts",
     "SHIRT": "Muskelprotzharnisch",
     "CHEST": "Verschnörkelte Adamantbrustplatte",
@@ -640,7 +640,8 @@
     16727,
     16729,
     16728,
-    12602
+    12602,
+    275736
    ]
   },
   "lokk-eidlöter": {
@@ -7428,6 +7429,19 @@
    "ilvl": 52,
    "prev": 53,
    "prevName": "Fokusschwert des Erfinders"
+  },
+  {
+   "t": 1797182489000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 275736,
+   "name": "Horn von Ve'han",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134229.jpg",
+   "slot": "Hals",
+   "ilvl": 61,
+   "prev": 51,
+   "prevName": "Gewobene Efeuhalskette"
   }
  ]
 }
