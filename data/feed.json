@@ -273,7 +273,7 @@
   },
   "heili-kabel": {
    "level": 31,
-   "lastLogin": 1797085479000,
+   "lastLogin": 1797199456000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -281,7 +281,7 @@
     "CHEST": 273044,
     "WAIST": 6392,
     "LEGS": 6903,
-    "FEET": 271214,
+    "FEET": 254001,
     "WRIST": 271740,
     "HANDS": 270030,
     "FINGER_1": 273031,
@@ -289,7 +289,8 @@
     "TRINKET_1": 280766,
     "BACK": 4311,
     "MAIN_HAND": 271767,
-    "RANGED": 7001
+    "RANGED": 7001,
+    "TABARD": 5976
    },
    "ilvls": {
     "HEAD": 32,
@@ -298,7 +299,7 @@
     "CHEST": 32,
     "WAIST": 28,
     "LEGS": 28,
-    "FEET": 24,
+    "FEET": 35,
     "WRIST": 33,
     "HANDS": 28,
     "FINGER_1": 32,
@@ -306,7 +307,8 @@
     "TRINKET_1": 33,
     "BACK": 21,
     "MAIN_HAND": 33,
-    "RANGED": 29
+    "RANGED": 29,
+    "TABARD": 1
    },
    "names": {
     "HEAD": "Seidenes Stirnband",
@@ -315,7 +317,7 @@
     "CHEST": "Roben des Violetten Zauberers",
     "WAIST": "Gürtel von Arugal",
     "LEGS": "Gazeträumer-Hose",
-    "FEET": "Treter des Fäulnisheilers",
+    "FEET": "Vergoldete Pantoffeln",
     "WRIST": "Messerpoliertuch",
     "HANDS": "Zerfledderte Fäustlinge",
     "FINGER_1": "Siegelring des Runenheilers",
@@ -323,7 +325,8 @@
     "TRINKET_1": "Tränketasche",
     "BACK": "Schwerer Wollumhang",
     "MAIN_HAND": "Heilerstab",
-    "RANGED": "Grabsteinszepter"
+    "RANGED": "Grabsteinszepter",
+    "TABARD": "Gildenwappenrock"
    },
    "seen": [
     253887,
@@ -377,7 +380,9 @@
     273044,
     273031,
     279845,
-    7057
+    7057,
+    254001,
+    5976
    ],
    "profs": {
     "Tailoring": 157,
@@ -4636,6 +4641,19 @@
    "ilvl": 40,
    "prev": 33,
    "prevName": "Wuchthammer"
+  },
+  {
+   "t": 1797199456000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 254001,
+   "name": "Vergoldete Pantoffeln",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132565.jpg",
+   "slot": "Füße",
+   "ilvl": 35,
+   "prev": 24,
+   "prevName": "Treter des Fäulnisheilers"
   }
  ]
 }
