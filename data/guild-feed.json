@@ -900,14 +900,14 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 54,
-   "lastLogin": 1797112698000,
+   "level": 55,
+   "lastLogin": 1797130540000,
    "items": {
     "HEAD": 10041,
     "NECK": 279833,
     "SHOULDER": 7684,
     "SHIRT": 270334,
-    "CHEST": 10021,
+    "CHEST": 20530,
     "WAIST": 254087,
     "LEGS": 14107,
     "FEET": 254113,
@@ -915,11 +915,10 @@
     "HANDS": 10018,
     "FINGER_1": 275043,
     "FINGER_2": 270081,
-    "TRINKET_1": 17774,
-    "TRINKET_2": 270225,
+    "TRINKET_1": 20534,
+    "TRINKET_2": 12846,
     "BACK": 19121,
-    "MAIN_HAND": 17719,
-    "OFF_HAND": 19115,
+    "MAIN_HAND": 20536,
     "RANGED": 270084
    },
    "ilvls": {
@@ -927,7 +926,7 @@
     "NECK": 55,
     "SHOULDER": 35,
     "SHIRT": 1,
-    "CHEST": 45,
+    "CHEST": 52,
     "WAIST": 52,
     "LEGS": 55,
     "FEET": 55,
@@ -935,11 +934,10 @@
     "HANDS": 45,
     "FINGER_1": 45,
     "FINGER_2": 44,
-    "TRINKET_1": 48,
-    "TRINKET_2": 51,
+    "TRINKET_1": 52,
+    "TRINKET_2": 1,
     "BACK": 51,
-    "MAIN_HAND": 53,
-    "OFF_HAND": 51,
+    "MAIN_HAND": 52,
     "RANGED": 43
    },
    "profs": {
@@ -963,14 +961,15 @@
     62018,
     62029,
     855,
-    62006
+    62006,
+    768
    ],
    "names": {
     "HEAD": "Traumzwirnreif",
     "NECK": "Schnallengürtel des Kuriers",
     "SHOULDER": "Blutmagier-Mantel",
     "SHIRT": "Schweißbeflecktes Hemd",
-    "CHEST": "Traumzwirnweste",
+    "CHEST": "Roben der Knechtschaft",
     "WAIST": "Schwarzer Hüftgürtel",
     "LEGS": "Teufelsstoffhose",
     "FEET": "Schwarze Sandalen",
@@ -978,11 +977,10 @@
     "HANDS": "Rote Magiestoffhandschuhe",
     "FINGER_1": "Blutmeisterring",
     "FINGER_2": "Geläuterter Ring",
-    "TRINKET_1": "Mal der Auserwählten",
-    "TRINKET_2": "Juwel des Wachbefehlshabers",
+    "TRINKET_1": "Abysssplitter",
+    "TRINKET_2": "Anstecknadel der Argentumdämmerung",
     "BACK": "Umhang des tiefen Waldlands",
-    "MAIN_HAND": "Fokusschwert des Erfinders",
-    "OFF_HAND": "Fläschchen mit Waldmojo",
+    "MAIN_HAND": "Seelenernter",
     "RANGED": "Zauberstab des Meisterjägers"
    },
    "seen": [
@@ -1046,7 +1044,11 @@
     254087,
     14107,
     254113,
-    254067
+    254067,
+    20530,
+    20534,
+    12846,
+    20536
    ]
   },
   "pawris-hilton": {
@@ -7370,6 +7372,62 @@
    "ilvl": 63,
    "prev": 62,
    "prevName": "Umständlich runenverziertes Schild"
+  },
+  {
+   "t": 1797128491000,
+   "key": "dennis-dotalot",
+   "type": "achievement",
+   "id": 768,
+   "name": "Erforscht Tirisfal",
+   "desc": "Erforscht Tirisfal und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236849.jpg"
+  },
+  {
+   "t": 1797130540000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 54,
+   "to": 55,
+   "max": false
+  },
+  {
+   "t": 1797130540000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 20530,
+   "name": "Roben der Knechtschaft",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132651.jpg",
+   "slot": "Brust",
+   "ilvl": 52,
+   "prev": 45,
+   "prevName": "Traumzwirnweste"
+  },
+  {
+   "t": 1797130540000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 20534,
+   "name": "Abysssplitter",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134072.jpg",
+   "slot": "Schmuckstück 1",
+   "ilvl": 52,
+   "prev": 48,
+   "prevName": "Mal der Auserwählten"
+  },
+  {
+   "t": 1797130540000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 20536,
+   "name": "Seelenernter",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135358.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 52,
+   "prev": 53,
+   "prevName": "Fokusschwert des Erfinders"
   }
  ]
 }
