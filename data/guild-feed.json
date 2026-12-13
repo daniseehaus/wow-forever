@@ -1281,22 +1281,23 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 26,
-   "lastLogin": 1797021197000,
+   "level": 27,
+   "lastLogin": 1797196211000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
     "SHIRT": 6134,
     "CHEST": 270043,
-    "WAIST": 6911,
+    "WAIST": 15110,
     "LEGS": 6903,
     "FEET": 9802,
-    "WRIST": 270032,
-    "HANDS": 4318,
+    "WRIST": 251486,
+    "HANDS": 888,
     "FINGER_1": 6414,
     "FINGER_2": 17692,
     "BACK": 6901,
-    "MAIN_HAND": 3191,
+    "MAIN_HAND": 272996,
+    "OFF_HAND": 273137,
     "RANGED": 263412
    },
    "ilvls": {
@@ -1304,15 +1305,16 @@
     "SHOULDER": 27,
     "SHIRT": 1,
     "CHEST": 32,
-    "WAIST": 30,
+    "WAIST": 20,
     "LEGS": 28,
     "FEET": 26,
-    "WRIST": 29,
-    "HANDS": 26,
+    "WRIST": 24,
+    "HANDS": 27,
     "FINGER_1": 29,
     "FINGER_2": 23,
     "BACK": 29,
-    "MAIN_HAND": 26,
+    "MAIN_HAND": 18,
+    "OFF_HAND": 22,
     "RANGED": 10
    },
    "names": {
@@ -1320,15 +1322,16 @@
     "SHOULDER": "Gegerbte Schulterpolster",
     "SHIRT": "Primitiver Mantel",
     "CHEST": "Brustschutz des Träumers",
-    "WAIST": "Moos-Sattelgurt",
+    "WAIST": "Starrer Gürtel der Heilung",
     "LEGS": "Gazeträumer-Hose",
     "FEET": "Überragende Stiefel der Willenskraft",
-    "WRIST": "Armschützer des Kultisten",
-    "HANDS": "Handschuhe der Meditation",
+    "WRIST": "Tabithas Manschetten",
+    "HANDS": "Nagakampfhandschuhe",
     "FINGER_1": "Siegel von Sylvanas",
     "FINGER_2": "Hornring",
     "BACK": "Leuchtendes Dreschercape",
-    "MAIN_HAND": "Gekrümmte Kriegsaxt",
+    "MAIN_HAND": "Troggzepter",
+    "OFF_HAND": "Skums Eimer",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
@@ -1350,7 +1353,8 @@
     62018,
     62029,
     855,
-    62006
+    62006,
+    768
    ],
    "seen": [
     15445,
@@ -1395,7 +1399,9 @@
     270032,
     4318,
     17692,
-    6901
+    6901,
+    15110,
+    888
    ]
   }
  },
@@ -7375,6 +7381,15 @@
    "prevName": "Umständlich runenverziertes Schild"
   },
   {
+   "t": 1797128460000,
+   "key": "erwin-elemental",
+   "type": "achievement",
+   "id": 768,
+   "name": "Erforscht Tirisfal",
+   "desc": "Erforscht Tirisfal und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236849.jpg"
+  },
+  {
    "t": 1797128491000,
    "key": "dennis-dotalot",
    "type": "achievement",
@@ -7450,6 +7465,27 @@
    "from": 55,
    "to": 56,
    "max": false
+  },
+  {
+   "t": 1797196211000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 26,
+   "to": 27,
+   "max": false
+  },
+  {
+   "t": 1797196211000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 888,
+   "name": "Nagakampfhandschuhe",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132947.jpg",
+   "slot": "Hände",
+   "ilvl": 27,
+   "prev": 26,
+   "prevName": "Handschuhe der Meditation"
   }
  ]
 }
