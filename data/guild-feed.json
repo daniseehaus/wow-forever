@@ -901,8 +901,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 55,
-   "lastLogin": 1797177548000,
+   "level": 56,
+   "lastLogin": 1797185089000,
    "items": {
     "HEAD": 10041,
     "NECK": 279833,
@@ -7442,6 +7442,14 @@
    "ilvl": 61,
    "prev": 51,
    "prevName": "Gewobene Efeuhalskette"
+  },
+  {
+   "t": 1797185089000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 55,
+   "to": 56,
+   "max": false
   }
  ]
 }
