@@ -909,8 +909,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 56,
-   "lastLogin": 1797245884000,
+   "level": 57,
+   "lastLogin": 1797252996000,
    "items": {
     "HEAD": 260212,
     "NECK": 279833,
@@ -7564,6 +7564,14 @@
    "type": "prof",
    "name": "Fishing",
    "skill": 225
+  },
+  {
+   "t": 1797252996000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 56,
+   "to": 57,
+   "max": false
   }
  ]
 }
