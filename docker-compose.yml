@@ -1,6 +1,6 @@
 # Nur für den Pi: Abstimmungs-API (vote-api/) für den Wappenrock. Die Seite selbst liegt auf GitHub Pages (site/vote/).
 # Auf dem Pi: ~/pi-homeserver/scripts/deploy.sh wow-forever
-# Öffentlich über Tailscale Funnel (Container ts-wow-vote in pi-homeserver): https://wow-vote.armadillo-adhara.ts.net
+# Seit 14.12.2026 abgeschaltet (Abstimmung beendet). Der Funnel ts-wow-vote ist aus pi-homeserver entfernt.
 services:
   wow-vote:
     build: ./vote-api
