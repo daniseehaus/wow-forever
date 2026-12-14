@@ -347,8 +347,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 49,
-   "lastLogin": 1797249305000,
+   "level": 50,
+   "lastLogin": 1797257481000,
    "items": {
     "HEAD": 9479,
     "NECK": 12029,
@@ -357,7 +357,7 @@
     "CHEST": 277221,
     "WAIST": 252520,
     "LEGS": 9862,
-    "FEET": 4109,
+    "FEET": 14662,
     "WRIST": 19508,
     "HANDS": 6784,
     "FINGER_1": 9533,
@@ -377,7 +377,7 @@
     "CHEST": 45,
     "WAIST": 35,
     "LEGS": 37,
-    "FEET": 41,
+    "FEET": 51,
     "WRIST": 42,
     "HANDS": 36,
     "FINGER_1": 49,
@@ -391,7 +391,7 @@
    },
    "profs": {
     "Leatherworking": 201,
-    "Skinning": 289,
+    "Skinning": 293,
     "Cooking": 60,
     "First Aid": 273
    },
@@ -411,7 +411,7 @@
     "CHEST": "Tunika des Naturalisten der Grimmtotem",
     "WAIST": "Ledergürtel des Schleichers",
     "LEGS": "Bogenschützen-Beinkleider des Affen",
-    "FEET": "Exzelsiorstiefel",
+    "FEET": "Bewahrer-Hufe",
     "WRIST": "Gebrandmarkte Lederarmschienen",
     "HANDS": "Geschiente Handschützer",
     "FINGER_1": "Masons Bruderschaftsring",
@@ -467,7 +467,8 @@
     9639,
     9479,
     9647,
-    277221
+    277221,
+    14662
    ]
   },
   "hammer-hanno": {
@@ -7571,6 +7572,14 @@
    "type": "level",
    "from": 56,
    "to": 57,
+   "max": false
+  },
+  {
+   "t": 1797257481000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 49,
+   "to": 50,
    "max": false
   }
  ]
