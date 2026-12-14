@@ -910,7 +910,7 @@
    "classId": 9,
    "rank": 1,
    "level": 56,
-   "lastLogin": 1797205548000,
+   "lastLogin": 1797245884000,
    "items": {
     "HEAD": 260212,
     "NECK": 279833,
@@ -921,7 +921,7 @@
     "LEGS": 14107,
     "FEET": 254113,
     "WRIST": 254067,
-    "HANDS": 10018,
+    "HANDS": 13863,
     "FINGER_1": 275043,
     "FINGER_2": 270081,
     "TRINKET_1": 20534,
@@ -941,7 +941,7 @@
     "LEGS": 55,
     "FEET": 55,
     "WRIST": 50,
-    "HANDS": 45,
+    "HANDS": 55,
     "FINGER_1": 45,
     "FINGER_2": 44,
     "TRINKET_1": 52,
@@ -952,10 +952,10 @@
     "TABARD": 1
    },
    "profs": {
-    "Tailoring": 241,
+    "Tailoring": 245,
     "Herbalism": 300,
     "Cooking": 300,
-    "Fishing": 213,
+    "Fishing": 225,
     "First Aid": 136
    },
    "achs": [
@@ -986,7 +986,7 @@
     "LEGS": "Teufelsstoffhose",
     "FEET": "Schwarze Sandalen",
     "WRIST": "Netherperlenmanschetten",
-    "HANDS": "Rote Magiestoffhandschuhe",
+    "HANDS": "Runenstoffhandschuhe",
     "FINGER_1": "Blutmeisterring",
     "FINGER_2": "Geläuterter Ring",
     "TRINKET_1": "Abysssplitter",
@@ -1063,7 +1063,8 @@
     12846,
     20536,
     260212,
-    5976
+    5976,
+    13863
    ]
   },
   "pawris-hilton": {
@@ -7556,6 +7557,13 @@
    "ilvl": 49,
    "prev": 45,
    "prevName": "Blick des Kriegswärters"
+  },
+  {
+   "t": 1797245884000,
+   "key": "dennis-dotalot",
+   "type": "prof",
+   "name": "Fishing",
+   "skill": 225
   }
  ]
 }
