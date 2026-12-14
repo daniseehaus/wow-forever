@@ -911,7 +911,7 @@
    "classId": 9,
    "rank": 1,
    "level": 57,
-   "lastLogin": 1797252996000,
+   "lastLogin": 1797269821000,
    "items": {
     "HEAD": 260212,
     "NECK": 279833,
@@ -928,7 +928,8 @@
     "TRINKET_1": 20534,
     "TRINKET_2": 270225,
     "BACK": 19121,
-    "MAIN_HAND": 20536,
+    "MAIN_HAND": 287034,
+    "OFF_HAND": 11904,
     "RANGED": 270084,
     "TABARD": 5976
    },
@@ -948,7 +949,8 @@
     "TRINKET_1": 52,
     "TRINKET_2": 51,
     "BACK": 51,
-    "MAIN_HAND": 52,
+    "MAIN_HAND": 60,
+    "OFF_HAND": 56,
     "RANGED": 43,
     "TABARD": 1
    },
@@ -993,7 +995,8 @@
     "TRINKET_1": "Abysssplitter",
     "TRINKET_2": "Juwel des Wachbefehlshabers",
     "BACK": "Umhang des tiefen Waldlands",
-    "MAIN_HAND": "Seelenernter",
+    "MAIN_HAND": "Klinge des Hainunterwerfers",
+    "OFF_HAND": "Geist von Aquementas",
     "RANGED": "Zauberstab des Meisterjägers",
     "TABARD": "Gildenwappenrock"
    },
@@ -1065,7 +1068,9 @@
     20536,
     260212,
     5976,
-    13863
+    13863,
+    287034,
+    11904
    ]
   },
   "pawris-hilton": {
@@ -7581,6 +7586,32 @@
    "from": 49,
    "to": 50,
    "max": false
+  },
+  {
+   "t": 1797269821000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 287034,
+   "name": "Klinge des Hainunterwerfers",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135661.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 60,
+   "prev": 52,
+   "prevName": "Seelenernter"
+  },
+  {
+   "t": 1797269821000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 11904,
+   "name": "Geist von Aquementas",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134564.jpg",
+   "slot": "Schildhand",
+   "ilvl": 56,
+   "prev": null,
+   "prevName": null
   }
  ]
 }
