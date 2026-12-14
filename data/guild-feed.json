@@ -916,8 +916,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 57,
-   "lastLogin": 1797269821000,
+   "level": 58,
+   "lastLogin": 1797291549000,
    "items": {
     "HEAD": 260212,
     "NECK": 279833,
@@ -936,7 +936,7 @@
     "BACK": 19121,
     "MAIN_HAND": 287034,
     "OFF_HAND": 11904,
-    "RANGED": 270084,
+    "RANGED": 275837,
     "TABARD": 5976
    },
    "ilvls": {
@@ -957,7 +957,7 @@
     "BACK": 51,
     "MAIN_HAND": 60,
     "OFF_HAND": 56,
-    "RANGED": 43,
+    "RANGED": 58,
     "TABARD": 1
    },
    "profs": {
@@ -965,7 +965,7 @@
     "Herbalism": 300,
     "Cooking": 300,
     "Fishing": 225,
-    "First Aid": 136
+    "First Aid": 140
    },
    "achs": [
     62009,
@@ -1003,7 +1003,7 @@
     "BACK": "Umhang des tiefen Waldlands",
     "MAIN_HAND": "Klinge des Hainunterwerfers",
     "OFF_HAND": "Geist von Aquementas",
-    "RANGED": "Zauberstab des Meisterjägers",
+    "RANGED": "Felflicks Feuerflackern",
     "TABARD": "Gildenwappenrock"
    },
    "seen": [
@@ -1076,7 +1076,8 @@
     5976,
     13863,
     287034,
-    11904
+    11904,
+    275837
    ]
   },
   "pawris-hilton": {
@@ -7634,6 +7635,14 @@
    "type": "prof",
    "name": "Leatherworking",
    "skill": 236
+  },
+  {
+   "t": 1797291549000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 57,
+   "to": 58,
+   "max": false
   }
  ]
 }
