@@ -347,14 +347,14 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 47,
-   "lastLogin": 1796850651000,
+   "level": 49,
+   "lastLogin": 1797207801000,
    "items": {
-    "HEAD": 275002,
+    "HEAD": 9479,
     "NECK": 12029,
-    "SHOULDER": 7445,
+    "SHOULDER": 9647,
     "SHIRT": 2105,
-    "CHEST": 274942,
+    "CHEST": 277221,
     "WAIST": 252520,
     "LEGS": 9862,
     "FEET": 4109,
@@ -370,11 +370,11 @@
     "AMMO": 3033
    },
    "ilvls": {
-    "HEAD": 45,
+    "HEAD": 49,
     "NECK": 35,
-    "SHOULDER": 38,
+    "SHOULDER": 48,
     "SHIRT": 1,
-    "CHEST": 40,
+    "CHEST": 45,
     "WAIST": 35,
     "LEGS": 37,
     "FEET": 41,
@@ -391,7 +391,7 @@
    },
    "profs": {
     "Leatherworking": 201,
-    "Skinning": 273,
+    "Skinning": 289,
     "Cooking": 60,
     "First Aid": 273
    },
@@ -404,11 +404,11 @@
     750
    ],
    "names": {
-    "HEAD": "Blick des Kriegswärters",
+    "HEAD": "Umarmung des Lykan",
     "NECK": "Grünsteintalisman der Beweglichkeit",
-    "SHOULDER": "Schildwachenschultern des Banditen",
+    "SHOULDER": "Fehlgeschlagenes Flugexperiment",
     "SHIRT": "Rohlingshemd",
-    "CHEST": "Borstenfellweste",
+    "CHEST": "Tunika des Naturalisten der Grimmtotem",
     "WAIST": "Ledergürtel des Schleichers",
     "LEGS": "Bogenschützen-Beinkleider des Affen",
     "FEET": "Exzelsiorstiefel",
@@ -464,7 +464,10 @@
     7961,
     9533,
     4114,
-    9639
+    9639,
+    9479,
+    9647,
+    277221
    ]
   },
   "hammer-hanno": {
@@ -7532,6 +7535,27 @@
    "ilvl": 56,
    "prev": 50,
    "prevName": "Traumzwirnreif"
+  },
+  {
+   "t": 1797207801000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 47,
+   "to": 49,
+   "max": false
+  },
+  {
+   "t": 1797207801000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 9479,
+   "name": "Umarmung des Lykan",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132266.jpg",
+   "slot": "Kopf",
+   "ilvl": 49,
+   "prev": 45,
+   "prevName": "Blick des Kriegswärters"
   }
  ]
 }
