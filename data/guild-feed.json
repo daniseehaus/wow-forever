@@ -480,7 +480,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797198545000,
+   "lastLogin": 1797284831000,
    "items": {
     "HEAD": 16727,
     "NECK": 275736,
@@ -499,7 +499,8 @@
     "BACK": 18689,
     "MAIN_HAND": 281586,
     "OFF_HAND": 12602,
-    "RANGED": 272435
+    "RANGED": 272435,
+    "TABARD": 5976
    },
    "ilvls": {
     "HEAD": 62,
@@ -519,12 +520,13 @@
     "BACK": 62,
     "MAIN_HAND": 60,
     "OFF_HAND": 63,
-    "RANGED": 65
+    "RANGED": 65,
+    "TABARD": 1
    },
    "profs": {
     "Mining": 300,
     "Blacksmithing": 239,
-    "Cooking": 283,
+    "Cooking": 286,
     "Fishing": 1,
     "First Aid": 129
    },
@@ -571,7 +573,8 @@
     "BACK": "Illusionsumhang",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
     "OFF_HAND": "Drakonischer Deflektor",
-    "RANGED": "Buchband des Gesetzes"
+    "RANGED": "Buchband des Gesetzes",
+    "TABARD": "Gildenwappenrock"
    },
    "seen": [
     273028,
@@ -652,7 +655,8 @@
     16729,
     16728,
     12602,
-    275736
+    275736,
+    5976
    ]
   },
   "lokk-eidlöter": {
