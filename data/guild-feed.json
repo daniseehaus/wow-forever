@@ -669,8 +669,8 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 54,
-   "lastLogin": 1797361606000,
+   "level": 55,
+   "lastLogin": 1797370039000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -688,7 +688,8 @@
     "TRINKET_2": 270225,
     "BACK": 19121,
     "MAIN_HAND": 274658,
-    "OFF_HAND": 279831
+    "OFF_HAND": 279831,
+    "TABARD": 5976
    },
    "ilvls": {
     "HEAD": 52,
@@ -707,7 +708,8 @@
     "TRINKET_2": 51,
     "BACK": 51,
     "MAIN_HAND": 47,
-    "OFF_HAND": 55
+    "OFF_HAND": 55,
+    "TABARD": 1
    },
    "profs": {
     "Mining": 225,
@@ -728,7 +730,8 @@
     62031,
     62006,
     61998,
-    855
+    855,
+    854
    ],
    "names": {
     "HEAD": "Mugthols Helm",
@@ -747,7 +750,8 @@
     "TRINKET_2": "Juwel des Wachbefehlshabers",
     "BACK": "Umhang des tiefen Waldlands",
     "MAIN_HAND": "Dünenhacker",
-    "OFF_HAND": "Schicksalsgebundener Rundschild"
+    "OFF_HAND": "Schicksalsgebundener Rundschild",
+    "TABARD": "Gildenwappenrock"
    },
    "seen": [
     271201,
@@ -808,7 +812,8 @@
     270225,
     19121,
     281301,
-    17768
+    17768,
+    5976
    ]
   },
   "wladimir-klatschko": {
@@ -7654,6 +7659,23 @@
    "type": "level",
    "from": 53,
    "to": 54,
+   "max": false
+  },
+  {
+   "t": 1797363501000,
+   "key": "lokk-eidlöter",
+   "type": "achievement",
+   "id": 854,
+   "name": "Erforscht den Krater von Un'Goro",
+   "desc": "Erforscht den Krater von Un'Goro und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236850.jpg"
+  },
+  {
+   "t": 1797370039000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 54,
+   "to": 55,
    "max": false
   }
  ]
