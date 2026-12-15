@@ -669,8 +669,8 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 53,
-   "lastLogin": 1797325194000,
+   "level": 54,
+   "lastLogin": 1797343573000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -7646,6 +7646,14 @@
    "type": "level",
    "from": 57,
    "to": 58,
+   "max": false
+  },
+  {
+   "t": 1797343573000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 53,
+   "to": 54,
    "max": false
   }
  ]
