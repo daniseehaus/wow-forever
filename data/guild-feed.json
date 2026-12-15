@@ -348,7 +348,7 @@
    "classId": 4,
    "rank": 1,
    "level": 50,
-   "lastLogin": 1797328651000,
+   "lastLogin": 1797328981000,
    "items": {
     "HEAD": 9479,
     "NECK": 12029,
@@ -362,6 +362,7 @@
     "HANDS": 6784,
     "FINGER_1": 9533,
     "FINGER_2": 275044,
+    "TRINKET_1": 12846,
     "BACK": 4114,
     "MAIN_HAND": 9639,
     "OFF_HAND": 7961,
@@ -382,6 +383,7 @@
     "HANDS": 36,
     "FINGER_1": 49,
     "FINGER_2": 45,
+    "TRINKET_1": 1,
     "BACK": 42,
     "MAIN_HAND": 50,
     "OFF_HAND": 49,
@@ -417,6 +419,7 @@
     "HANDS": "Geschiente Handschützer",
     "FINGER_1": "Masons Bruderschaftsring",
     "FINGER_2": "Blutsportring",
+    "TRINKET_1": "Anstecknadel der Argentumdämmerung",
     "BACK": "Cape der dunklen Wogen",
     "MAIN_HAND": "Die Hand von Antu'sul",
     "OFF_HAND": "Phantomklinge",
@@ -470,7 +473,8 @@
     9647,
     277221,
     14662,
-    8193
+    8193,
+    12846
    ]
   },
   "hammer-hanno": {
