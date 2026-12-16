@@ -420,17 +420,17 @@
   },
   "zukk-sturmzüngler": {
    "level": 31,
-   "lastLogin": 1797410431000,
+   "lastLogin": 1797424853000,
    "items": {
-    "HEAD": 7048,
+    "HEAD": 3020,
     "NECK": 12028,
     "SHOULDER": 15127,
     "CHEST": 273026,
     "WAIST": 10403,
     "LEGS": 10410,
     "FEET": 279843,
-    "WRIST": 9803,
-    "HANDS": 9832,
+    "WRIST": 18948,
+    "HANDS": 10413,
     "FINGER_1": 6414,
     "FINGER_2": 11995,
     "BACK": 9831,
@@ -439,15 +439,15 @@
     "TABARD": 5976
    },
    "ilvls": {
-    "HEAD": 29,
+    "HEAD": 33,
     "NECK": 32,
     "SHOULDER": 30,
     "CHEST": 31,
     "WAIST": 22,
     "LEGS": 22,
     "FEET": 36,
-    "WRIST": 26,
-    "HANDS": 31,
+    "WRIST": 32,
+    "HANDS": 19,
     "FINGER_1": 29,
     "FINGER_2": 28,
     "BACK": 29,
@@ -456,15 +456,15 @@
     "TABARD": 1
    },
    "names": {
-    "HEAD": "Azurblaue Seidenkapuze",
+    "HEAD": "Ausdauernde Kappe",
     "NECK": "Basalt-Halskette der Willenskraft",
     "SHOULDER": "Robuste Schultern des Zauberers",
     "CHEST": "Überreich verziertes Federgewand",
     "WAIST": "Geschwärzter Gürtel der Defias",
     "LEGS": "Gamaschen des Giftzahns",
     "FEET": "Verzauberte Sandalen",
-    "WRIST": "Überragende Armschienen des Ältesten",
-    "HANDS": "Lederschuppenhandschuhe der Magie",
+    "WRIST": "Barbarische Armschienen",
+    "HANDS": "Handschuhe des Giftzahns",
     "FINGER_1": "Siegel von Sylvanas",
     "FINGER_2": "Elfenbeinband des Falken",
     "BACK": "Schuppenumhang des Gorillas",
@@ -523,7 +523,10 @@
     271766,
     12028,
     279843,
-    5976
+    5976,
+    3020,
+    18948,
+    10413
    ],
    "profs": {
     "Alchemy": 225,
@@ -4678,6 +4681,45 @@
    "name": "Erforscht den Krater von Un'Goro",
    "desc": "Erforscht den Krater von Un'Goro und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236850.jpg"
+  },
+  {
+   "t": 1797424853000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 3020,
+   "name": "Ausdauernde Kappe",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133117.jpg",
+   "slot": "Kopf",
+   "ilvl": 33,
+   "prev": 29,
+   "prevName": "Azurblaue Seidenkapuze"
+  },
+  {
+   "t": 1797424853000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 18948,
+   "name": "Barbarische Armschienen",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132614.jpg",
+   "slot": "Handgelenke",
+   "ilvl": 32,
+   "prev": 26,
+   "prevName": "Überragende Armschienen des Ältesten"
+  },
+  {
+   "t": 1797424853000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 10413,
+   "name": "Handschuhe des Giftzahns",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132952.jpg",
+   "slot": "Hände",
+   "ilvl": 19,
+   "prev": 31,
+   "prevName": "Lederschuppenhandschuhe der Magie"
   }
  ]
 }
