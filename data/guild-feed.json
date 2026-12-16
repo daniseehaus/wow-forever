@@ -689,8 +689,8 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 55,
-   "lastLogin": 1797434426000,
+   "level": 56,
+   "lastLogin": 1797447919000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -7881,6 +7881,14 @@
    "ilvl": 61,
    "prev": 44,
    "prevName": "Geläuterter Ring"
+  },
+  {
+   "t": 1797447919000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 55,
+   "to": 56,
+   "max": false
   }
  ]
 }
