@@ -378,16 +378,16 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 51,
-   "lastLogin": 1797428079000,
+   "level": 52,
+   "lastLogin": 1797460579000,
    "items": {
     "HEAD": 9479,
     "NECK": 19159,
     "SHOULDER": 17749,
     "SHIRT": 2105,
-    "CHEST": 277221,
+    "CHEST": 287020,
     "WAIST": 252520,
-    "LEGS": 270111,
+    "LEGS": 276746,
     "FEET": 14662,
     "WRIST": 19508,
     "HANDS": 6784,
@@ -397,7 +397,7 @@
     "TRINKET_2": 270225,
     "BACK": 4114,
     "MAIN_HAND": 17705,
-    "OFF_HAND": 17738,
+    "OFF_HAND": 279474,
     "RANGED": 270106,
     "TABARD": 5976,
     "AMMO": 3033
@@ -407,9 +407,9 @@
     "NECK": 51,
     "SHOULDER": 51,
     "SHIRT": 1,
-    "CHEST": 45,
+    "CHEST": 54,
     "WAIST": 35,
-    "LEGS": 51,
+    "LEGS": 55,
     "FEET": 51,
     "WRIST": 42,
     "HANDS": 36,
@@ -419,7 +419,7 @@
     "TRINKET_2": 51,
     "BACK": 42,
     "MAIN_HAND": 53,
-    "OFF_HAND": 52,
+    "OFF_HAND": 55,
     "RANGED": 50,
     "TABARD": 1,
     "AMMO": 30
@@ -444,9 +444,9 @@
     "NECK": "Gewobene Efeuhalskette",
     "SHOULDER": "Phytohaut-Schiftung",
     "SHIRT": "Rohlingshemd",
-    "CHEST": "Tunika des Naturalisten der Grimmtotem",
+    "CHEST": "Harnisch des Vollstreckers der Defias",
     "WAIST": "Ledergürtel des Schleichers",
-    "LEGS": "Waldtrollgamaschen",
+    "LEGS": "Beinschützer des Vollstreckers der Defias",
     "FEET": "Bewahrer-Hufe",
     "WRIST": "Gebrandmarkte Lederarmschienen",
     "HANDS": "Geschiente Handschützer",
@@ -456,7 +456,7 @@
     "TRINKET_2": "Juwel des Wachbefehlshabers",
     "BACK": "Cape der dunklen Wogen",
     "MAIN_HAND": "Hauklinge",
-    "OFF_HAND": "Klaue von Celebras",
+    "OFF_HAND": "Langdolch von Dustwallow",
     "RANGED": "Heimtückische Wurfsterne",
     "TABARD": "Gildenwappenrock",
     "AMMO": "Robustes Geschoss"
@@ -516,7 +516,10 @@
     270111,
     19120,
     270225,
-    270106
+    270106,
+    287020,
+    276746,
+    279474
    ]
   },
   "hammer-hanno": {
@@ -8125,6 +8128,53 @@
    "ilvl": 37,
    "prev": 31,
    "prevName": "Todessprecher-Roben"
+  },
+  {
+   "t": 1797460579000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 51,
+   "to": 52,
+   "max": false
+  },
+  {
+   "t": 1797460579000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 287020,
+   "name": "Harnisch des Vollstreckers der Defias",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132723.jpg",
+   "slot": "Brust",
+   "ilvl": 54,
+   "prev": 45,
+   "prevName": "Tunika des Naturalisten der Grimmtotem"
+  },
+  {
+   "t": 1797460579000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 276746,
+   "name": "Beinschützer des Vollstreckers der Defias",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134586.jpg",
+   "slot": "Beine",
+   "ilvl": 55,
+   "prev": 51,
+   "prevName": "Waldtrollgamaschen"
+  },
+  {
+   "t": 1797460579000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 279474,
+   "name": "Langdolch von Dustwallow",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135311.jpg",
+   "slot": "Schildhand",
+   "ilvl": 55,
+   "prev": 52,
+   "prevName": "Klaue von Celebras"
   }
  ]
 }
