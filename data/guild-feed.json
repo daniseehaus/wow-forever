@@ -260,42 +260,44 @@
    "surname": "Plattenpapst",
    "classId": 2,
    "rank": 1,
-   "level": 31,
-   "lastLogin": 1797024662000,
+   "level": 32,
+   "lastLogin": 1797453341000,
    "items": {
     "HEAD": 6389,
     "NECK": 273049,
     "SHOULDER": 279842,
     "SHIRT": 6125,
-    "CHEST": 270043,
+    "CHEST": 2870,
     "WAIST": 4712,
-    "LEGS": 270031,
+    "LEGS": 3842,
     "FEET": 273042,
     "WRIST": 251965,
     "HANDS": 12994,
     "FINGER_1": 17694,
     "FINGER_2": 6414,
     "BACK": 4716,
-    "MAIN_HAND": 271766
+    "MAIN_HAND": 6687,
+    "TABARD": 5976
    },
    "ilvls": {
     "HEAD": 31,
     "NECK": 35,
     "SHOULDER": 36,
     "SHIRT": 1,
-    "CHEST": 32,
+    "CHEST": 29,
     "WAIST": 29,
-    "LEGS": 29,
+    "LEGS": 31,
     "FEET": 33,
     "WRIST": 36,
     "HANDS": 23,
     "FINGER_1": 28,
     "FINGER_2": 29,
     "BACK": 32,
-    "MAIN_HAND": 33
+    "MAIN_HAND": 34,
+    "TABARD": 1
    },
    "profs": {
-    "Mining": 183,
+    "Mining": 185,
     "Engineering": 211,
     "Cooking": 225,
     "Fishing": 142,
@@ -311,16 +313,17 @@
     "NECK": "Facettierter Anhänger des Erzmagisters",
     "SHOULDER": "Kampfschiftung",
     "SHIRT": "Muskelprotzharnisch",
-    "CHEST": "Brustschutz des Träumers",
+    "CHEST": "Leuchtende silberne Brustplatte",
     "WAIST": "Gleißender Panzergurt",
-    "LEGS": "Dunkle Ritualgamaschen",
+    "LEGS": "Grüne Eisengamaschen",
     "FEET": "Manaschuppentreter",
     "WRIST": "Armschienen des untoten Ritters",
     "HANDS": "Thorbias' Stulpen",
     "FINGER_1": "Band der Faust",
     "FINGER_2": "Siegel von Sylvanas",
     "BACK": "Gefechtsumhang",
-    "MAIN_HAND": "Wuchthammer"
+    "MAIN_HAND": "Leichenmacher",
+    "TABARD": "Gildenwappenrock"
    },
    "seen": [
     12994,
@@ -347,7 +350,11 @@
     279842,
     273042,
     251965,
-    4716
+    4716,
+    2870,
+    3842,
+    6687,
+    5976
    ]
   },
   "bernhard-backstab": {
@@ -7903,6 +7910,40 @@
    "ilvl": 55,
    "prev": 55,
    "prevName": "Schicksalsgebundener Rundschild"
+  },
+  {
+   "t": 1797453341000,
+   "key": "pavel-plattenpapst",
+   "type": "level",
+   "from": 31,
+   "to": 32,
+   "max": false
+  },
+  {
+   "t": 1797453341000,
+   "key": "pavel-plattenpapst",
+   "type": "item",
+   "id": 2870,
+   "name": "Leuchtende silberne Brustplatte",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132750.jpg",
+   "slot": "Brust",
+   "ilvl": 29,
+   "prev": 32,
+   "prevName": "Brustschutz des Träumers"
+  },
+  {
+   "t": 1797453341000,
+   "key": "pavel-plattenpapst",
+   "type": "item",
+   "id": 6687,
+   "name": "Leichenmacher",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135562.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 34,
+   "prev": 33,
+   "prevName": "Wuchthammer"
   }
  ]
 }
