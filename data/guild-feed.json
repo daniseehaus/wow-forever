@@ -849,7 +849,7 @@
    "classId": 1,
    "rank": 1,
    "level": 32,
-   "lastLogin": 1797111806000,
+   "lastLogin": 1797440639000,
    "items": {
     "HEAD": 7048,
     "SHOULDER": 279842,
@@ -865,6 +865,7 @@
     "BACK": 3582,
     "MAIN_HAND": 6975,
     "RANGED": 3041,
+    "TABARD": 5976,
     "AMMO": 2516
    },
    "ilvls": {
@@ -882,6 +883,7 @@
     "BACK": 18,
     "MAIN_HAND": 40,
     "RANGED": 31,
+    "TABARD": 1,
     "AMMO": 5
    },
    "profs": {
@@ -910,6 +912,7 @@
     "BACK": "Säurefester Umhang",
     "MAIN_HAND": "Wirbelaxt",
     "RANGED": "Donnerbüchse \"Magierauge\"",
+    "TABARD": "Gildenwappenrock",
     "AMMO": "Leichtes Geschoss"
    },
    "seen": [
@@ -942,7 +945,8 @@
     273032,
     3041,
     2870,
-    6975
+    6975,
+    5976
    ]
   },
   "dennis-dotalot": {
