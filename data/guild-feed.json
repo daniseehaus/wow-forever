@@ -951,8 +951,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 59,
-   "lastLogin": 1797384793000,
+   "level": 60,
+   "lastLogin": 1797438336000,
    "items": {
     "HEAD": 260212,
     "NECK": 279833,
@@ -965,7 +965,7 @@
     "WRIST": 254067,
     "HANDS": 13863,
     "FINGER_1": 275043,
-    "FINGER_2": 270081,
+    "FINGER_2": 275738,
     "TRINKET_1": 20534,
     "TRINKET_2": 270225,
     "BACK": 19121,
@@ -986,7 +986,7 @@
     "WRIST": 50,
     "HANDS": 55,
     "FINGER_1": 45,
-    "FINGER_2": 44,
+    "FINGER_2": 61,
     "TRINKET_1": 52,
     "TRINKET_2": 51,
     "BACK": 51,
@@ -1019,7 +1019,8 @@
     62006,
     768,
     854,
-    62356
+    62356,
+    62011
    ],
    "names": {
     "HEAD": "Böser Hut",
@@ -1033,7 +1034,7 @@
     "WRIST": "Netherperlenmanschetten",
     "HANDS": "Runenstoffhandschuhe",
     "FINGER_1": "Blutmeisterring",
-    "FINGER_2": "Geläuterter Ring",
+    "FINGER_2": "Jeremans Schmuck",
     "TRINKET_1": "Abysssplitter",
     "TRINKET_2": "Juwel des Wachbefehlshabers",
     "BACK": "Umhang des tiefen Waldlands",
@@ -1113,7 +1114,8 @@
     13863,
     287034,
     11904,
-    275837
+    275837,
+    275738
    ]
   },
   "pawris-hilton": {
@@ -7788,6 +7790,15 @@
    "max": false
   },
   {
+   "t": 1797420720000,
+   "key": "dennis-dotalot",
+   "type": "achievement",
+   "id": 62011,
+   "name": "Meister: Hexenmeister",
+   "desc": "Erreicht zum ersten Mal Stufe 60 mit einem Hexenmeister.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/626007.jpg"
+  },
+  {
    "t": 1797424853000,
    "key": "zukk-sturmzüngler",
    "type": "item",
@@ -7845,6 +7856,27 @@
    "type": "prof",
    "name": "Skinning",
    "skill": 300
+  },
+  {
+   "t": 1797438336000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 59,
+   "to": 60,
+   "max": true
+  },
+  {
+   "t": 1797438336000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 275738,
+   "name": "Jeremans Schmuck",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133358.jpg",
+   "slot": "Ring 2",
+   "ilvl": 61,
+   "prev": 44,
+   "prevName": "Geläuterter Ring"
   }
  ]
 }
