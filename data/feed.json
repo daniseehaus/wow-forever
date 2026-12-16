@@ -284,13 +284,13 @@
    "guild": "Geilbleiber"
   },
   "heili-kabel": {
-   "level": 32,
-   "lastLogin": 1797453499000,
+   "level": 33,
+   "lastLogin": 1797460438000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
     "SHOULDER": 7057,
-    "CHEST": 6682,
+    "CHEST": 9623,
     "WAIST": 6392,
     "LEGS": 6903,
     "FEET": 254001,
@@ -309,7 +309,7 @@
     "HEAD": 32,
     "NECK": 22,
     "SHOULDER": 36,
-    "CHEST": 31,
+    "CHEST": 37,
     "WAIST": 28,
     "LEGS": 28,
     "FEET": 35,
@@ -328,7 +328,7 @@
     "HEAD": "Seidenes Stirnband",
     "NECK": "Zaubererhalsband",
     "SHOULDER": "Grüne Seidenschultern",
-    "CHEST": "Todessprecher-Roben",
+    "CHEST": "Civinad-Roben",
     "WAIST": "Gürtel von Arugal",
     "LEGS": "Gazeträumer-Hose",
     "FEET": "Vergoldete Pantoffeln",
@@ -400,11 +400,12 @@
     5976,
     6682,
     274152,
-    4326
+    4326,
+    9623
    ],
    "profs": {
     "Tailoring": 157,
-    "Enchanting": 82,
+    "Enchanting": 88,
     "Cooking": 54,
     "Fishing": 1,
     "First Aid": 20
@@ -5001,6 +5002,27 @@
    "ilvl": 32,
    "prev": 29,
    "prevName": "Siegel von Sylvanas"
+  },
+  {
+   "t": 1797460438000,
+   "key": "heili-kabel",
+   "type": "level",
+   "from": 32,
+   "to": 33,
+   "max": false
+  },
+  {
+   "t": 1797460438000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 9623,
+   "name": "Civinad-Roben",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132659.jpg",
+   "slot": "Brust",
+   "ilvl": 37,
+   "prev": 31,
+   "prevName": "Todessprecher-Roben"
   }
  ]
 }
