@@ -928,8 +928,8 @@
    "surname": "Dotalot",
    "classId": 9,
    "rank": 1,
-   "level": 58,
-   "lastLogin": 1797353110000,
+   "level": 59,
+   "lastLogin": 1797384793000,
    "items": {
     "HEAD": 260212,
     "NECK": 279833,
@@ -995,7 +995,8 @@
     855,
     62006,
     768,
-    854
+    854,
+    62356
    ],
    "names": {
     "HEAD": "Böser Hut",
@@ -7727,6 +7728,23 @@
    "ilvl": 52,
    "prev": 49,
    "prevName": "Phantomklinge"
+  },
+  {
+   "t": 1797384470000,
+   "key": "dennis-dotalot",
+   "type": "achievement",
+   "id": 62356,
+   "name": "Erkundet den Hyjal",
+   "desc": "Erkundet den Hyjal und deckt die unbekannten Bereiche der Weltkarte auf.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/409547.jpg"
+  },
+  {
+   "t": 1797384793000,
+   "key": "dennis-dotalot",
+   "type": "level",
+   "from": 58,
+   "to": 59,
+   "max": false
   }
  ]
 }
