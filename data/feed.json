@@ -437,19 +437,19 @@
    "guild": "Geilbleiber"
   },
   "zukk-sturmzüngler": {
-   "level": 31,
-   "lastLogin": 1797448227000,
+   "level": 33,
+   "lastLogin": 1797459644000,
    "items": {
     "HEAD": 3020,
     "NECK": 12028,
-    "SHOULDER": 15127,
+    "SHOULDER": 4197,
     "CHEST": 273026,
     "WAIST": 10403,
     "LEGS": 10410,
     "FEET": 279843,
-    "WRIST": 18948,
+    "WRIST": 270042,
     "HANDS": 10413,
-    "FINGER_1": 6414,
+    "FINGER_1": 6750,
     "FINGER_2": 11995,
     "BACK": 9831,
     "MAIN_HAND": 271766,
@@ -459,14 +459,14 @@
    "ilvls": {
     "HEAD": 33,
     "NECK": 32,
-    "SHOULDER": 30,
+    "SHOULDER": 36,
     "CHEST": 31,
     "WAIST": 22,
     "LEGS": 22,
     "FEET": 36,
     "WRIST": 32,
     "HANDS": 19,
-    "FINGER_1": 29,
+    "FINGER_1": 32,
     "FINGER_2": 28,
     "BACK": 29,
     "MAIN_HAND": 33,
@@ -476,14 +476,14 @@
    "names": {
     "HEAD": "Ausdauernde Kappe",
     "NECK": "Basalt-Halskette der Willenskraft",
-    "SHOULDER": "Robuste Schultern des Zauberers",
+    "SHOULDER": "Beryllpolster",
     "CHEST": "Überreich verziertes Federgewand",
     "WAIST": "Geschwärzter Gürtel der Defias",
     "LEGS": "Gamaschen des Giftzahns",
     "FEET": "Verzauberte Sandalen",
-    "WRIST": "Barbarische Armschienen",
+    "WRIST": "Armschienen des Technikers",
     "HANDS": "Handschuhe des Giftzahns",
-    "FINGER_1": "Siegel von Sylvanas",
+    "FINGER_1": "Natternreifen",
     "FINGER_2": "Elfenbeinband des Falken",
     "BACK": "Schuppenumhang des Gorillas",
     "MAIN_HAND": "Wuchthammer",
@@ -544,7 +544,10 @@
     5976,
     3020,
     18948,
-    10413
+    10413,
+    4197,
+    270042,
+    6750
    ],
    "profs": {
     "Alchemy": 225,
@@ -565,7 +568,8 @@
     62006,
     61998,
     855,
-    854
+    854,
+    62032
    ],
    "guild": "Geilbleiber"
   },
@@ -4950,6 +4954,53 @@
    "ilvl": 37,
    "prev": 28,
    "prevName": "Band der Faust"
+  },
+  {
+   "t": 1797459644000,
+   "key": "zukk-sturmzüngler",
+   "type": "level",
+   "from": 31,
+   "to": 33,
+   "max": false
+  },
+  {
+   "t": 1797459644000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 4197,
+   "name": "Beryllpolster",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135036.jpg",
+   "slot": "Schultern",
+   "ilvl": 36,
+   "prev": 30,
+   "prevName": "Robuste Schultern des Zauberers"
+  },
+  {
+   "t": 1797459644000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 270042,
+   "name": "Armschienen des Technikers",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132601.jpg",
+   "slot": "Handgelenke",
+   "ilvl": 32,
+   "prev": 32,
+   "prevName": "Barbarische Armschienen"
+  },
+  {
+   "t": 1797459644000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 6750,
+   "name": "Natternreifen",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133348.jpg",
+   "slot": "Ring 1",
+   "ilvl": 32,
+   "prev": 29,
+   "prevName": "Siegel von Sylvanas"
   }
  ]
 }
