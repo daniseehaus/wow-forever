@@ -21,13 +21,13 @@
    "surname": "Kabel",
    "classId": 5,
    "rank": 0,
-   "level": 31,
-   "lastLogin": 1797447180000,
+   "level": 32,
+   "lastLogin": 1797453499000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
     "SHOULDER": 7057,
-    "CHEST": 273044,
+    "CHEST": 6682,
     "WAIST": 6392,
     "LEGS": 6903,
     "FEET": 254001,
@@ -36,7 +36,8 @@
     "FINGER_1": 273031,
     "FINGER_2": 279845,
     "TRINKET_1": 280766,
-    "BACK": 4311,
+    "TRINKET_2": 274152,
+    "BACK": 4326,
     "MAIN_HAND": 271767,
     "RANGED": 7001,
     "TABARD": 5976
@@ -45,7 +46,7 @@
     "HEAD": 32,
     "NECK": 22,
     "SHOULDER": 36,
-    "CHEST": 32,
+    "CHEST": 31,
     "WAIST": 28,
     "LEGS": 28,
     "FEET": 35,
@@ -54,14 +55,15 @@
     "FINGER_1": 32,
     "FINGER_2": 36,
     "TRINKET_1": 33,
-    "BACK": 21,
+    "TRINKET_2": 30,
+    "BACK": 37,
     "MAIN_HAND": 33,
     "RANGED": 29,
     "TABARD": 1
    },
    "profs": {
     "Tailoring": 157,
-    "Enchanting": 77,
+    "Enchanting": 82,
     "Cooking": 54,
     "Fishing": 1,
     "First Aid": 20
@@ -95,7 +97,7 @@
     "HEAD": "Seidenes Stirnband",
     "NECK": "Zaubererhalsband",
     "SHOULDER": "Grüne Seidenschultern",
-    "CHEST": "Roben des Violetten Zauberers",
+    "CHEST": "Todessprecher-Roben",
     "WAIST": "Gürtel von Arugal",
     "LEGS": "Gazeträumer-Hose",
     "FEET": "Vergoldete Pantoffeln",
@@ -104,7 +106,8 @@
     "FINGER_1": "Siegelring des Runenheilers",
     "FINGER_2": "Solides Goldband",
     "TRINKET_1": "Tränketasche",
-    "BACK": "Schwerer Wollumhang",
+    "TRINKET_2": "Roogugs abgetrennter Kopf",
+    "BACK": "Langer Seidenumhang",
     "MAIN_HAND": "Heilerstab",
     "RANGED": "Grabsteinszepter",
     "TABARD": "Gildenwappenrock"
@@ -141,7 +144,10 @@
     279845,
     7057,
     254001,
-    5976
+    5976,
+    6682,
+    274152,
+    4326
    ]
   },
   "zukk-sturmzüngler": {
@@ -511,7 +517,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797447563000,
+   "lastLogin": 1797453546000,
    "items": {
     "HEAD": 16727,
     "NECK": 275736,
@@ -7944,6 +7950,40 @@
    "ilvl": 34,
    "prev": 33,
    "prevName": "Wuchthammer"
+  },
+  {
+   "t": 1797453499000,
+   "key": "heili-kabel",
+   "type": "level",
+   "from": 31,
+   "to": 32,
+   "max": false
+  },
+  {
+   "t": 1797453499000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 6682,
+   "name": "Todessprecher-Roben",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132661.jpg",
+   "slot": "Brust",
+   "ilvl": 31,
+   "prev": 32,
+   "prevName": "Roben des Violetten Zauberers"
+  },
+  {
+   "t": 1797453499000,
+   "key": "heili-kabel",
+   "type": "item",
+   "id": 274152,
+   "name": "Roogugs abgetrennter Kopf",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134172.jpg",
+   "slot": "Schmuckstück 2",
+   "ilvl": 30,
+   "prev": null,
+   "prevName": null
   }
  ]
 }
