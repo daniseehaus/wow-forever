@@ -347,12 +347,12 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 50,
-   "lastLogin": 1797334251000,
+   "level": 51,
+   "lastLogin": 1797379732000,
    "items": {
     "HEAD": 9479,
     "NECK": 12029,
-    "SHOULDER": 9647,
+    "SHOULDER": 17749,
     "SHIRT": 2105,
     "CHEST": 277221,
     "WAIST": 252520,
@@ -364,8 +364,8 @@
     "FINGER_2": 275044,
     "TRINKET_1": 12846,
     "BACK": 4114,
-    "MAIN_HAND": 9639,
-    "OFF_HAND": 7961,
+    "MAIN_HAND": 17705,
+    "OFF_HAND": 17738,
     "RANGED": 274292,
     "TABARD": 5976,
     "AMMO": 3033
@@ -373,7 +373,7 @@
    "ilvls": {
     "HEAD": 49,
     "NECK": 35,
-    "SHOULDER": 48,
+    "SHOULDER": 51,
     "SHIRT": 1,
     "CHEST": 45,
     "WAIST": 35,
@@ -385,15 +385,15 @@
     "FINGER_2": 45,
     "TRINKET_1": 1,
     "BACK": 42,
-    "MAIN_HAND": 50,
-    "OFF_HAND": 49,
+    "MAIN_HAND": 53,
+    "OFF_HAND": 52,
     "RANGED": 36,
     "TABARD": 1,
     "AMMO": 30
    },
    "profs": {
     "Leatherworking": 236,
-    "Skinning": 296,
+    "Skinning": 299,
     "Cooking": 60,
     "First Aid": 273
    },
@@ -409,7 +409,7 @@
    "names": {
     "HEAD": "Umarmung des Lykan",
     "NECK": "Grünsteintalisman der Beweglichkeit",
-    "SHOULDER": "Fehlgeschlagenes Flugexperiment",
+    "SHOULDER": "Phytohaut-Schiftung",
     "SHIRT": "Rohlingshemd",
     "CHEST": "Tunika des Naturalisten der Grimmtotem",
     "WAIST": "Ledergürtel des Schleichers",
@@ -421,8 +421,8 @@
     "FINGER_2": "Blutsportring",
     "TRINKET_1": "Anstecknadel der Argentumdämmerung",
     "BACK": "Cape der dunklen Wogen",
-    "MAIN_HAND": "Die Hand von Antu'sul",
-    "OFF_HAND": "Phantomklinge",
+    "MAIN_HAND": "Hauklinge",
+    "OFF_HAND": "Klaue von Celebras",
     "RANGED": "Hundemeisterbumerang",
     "TABARD": "Gildenwappenrock",
     "AMMO": "Robustes Geschoss"
@@ -474,7 +474,10 @@
     277221,
     14662,
     8193,
-    12846
+    12846,
+    17749,
+    17705,
+    17738
    ]
   },
   "hammer-hanno": {
@@ -7677,6 +7680,53 @@
    "from": 54,
    "to": 55,
    "max": false
+  },
+  {
+   "t": 1797379732000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 50,
+   "to": 51,
+   "max": false
+  },
+  {
+   "t": 1797379732000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 17749,
+   "name": "Phytohaut-Schiftung",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135037.jpg",
+   "slot": "Schultern",
+   "ilvl": 51,
+   "prev": 48,
+   "prevName": "Fehlgeschlagenes Flugexperiment"
+  },
+  {
+   "t": 1797379732000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 17705,
+   "name": "Hauklinge",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135346.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 53,
+   "prev": 50,
+   "prevName": "Die Hand von Antu'sul"
+  },
+  {
+   "t": 1797379732000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 17738,
+   "name": "Klaue von Celebras",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132369.jpg",
+   "slot": "Schildhand",
+   "ilvl": 52,
+   "prev": 49,
+   "prevName": "Phantomklinge"
   }
  ]
 }
