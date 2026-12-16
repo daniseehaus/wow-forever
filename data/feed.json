@@ -49,24 +49,25 @@
    ]
   },
   "orkward-orkbert": {
-   "level": 31,
-   "lastLogin": 1796745993000,
+   "level": 33,
+   "lastLogin": 1797458061000,
    "items": {
     "HEAD": 252504,
     "SHOULDER": 273047,
     "SHIRT": 127,
     "CHEST": 273038,
     "WAIST": 6468,
-    "LEGS": 273647,
+    "LEGS": 9624,
     "FEET": 10411,
     "WRIST": 271202,
     "HANDS": 10413,
     "FINGER_1": 6414,
-    "FINGER_2": 11969,
+    "FINGER_2": 6748,
     "BACK": 271719,
-    "MAIN_HAND": 872,
+    "MAIN_HAND": 6679,
     "RANGED": 15285,
-    "AMMO": 3030
+    "TABARD": 5976,
+    "AMMO": 2515
    },
    "ilvls": {
     "HEAD": 25,
@@ -74,16 +75,17 @@
     "SHIRT": 1,
     "CHEST": 34,
     "WAIST": 23,
-    "LEGS": 26,
+    "LEGS": 37,
     "FEET": 22,
     "WRIST": 20,
     "HANDS": 19,
     "FINGER_1": 29,
-    "FINGER_2": 29,
+    "FINGER_2": 32,
     "BACK": 33,
-    "MAIN_HAND": 23,
+    "MAIN_HAND": 29,
     "RANGED": 32,
-    "AMMO": 30
+    "TABARD": 1,
+    "AMMO": 15
    },
    "names": {
     "HEAD": "Lederkapuze des Grubenkämpfers",
@@ -91,16 +93,17 @@
     "SHIRT": "Fallenstellerhemd",
     "CHEST": "Gewand der gefallenen Teufelsborke",
     "WAIST": "Deviatschuppengürtel",
-    "LEGS": "Worgpelzgamaschen",
+    "LEGS": "Stolperläufer-Latzhose",
     "FEET": "Fußpolster des Giftzahns",
     "WRIST": "Welkbissarmschienen",
     "HANDS": "Handschuhe des Giftzahns",
     "FINGER_1": "Siegel von Sylvanas",
-    "FINGER_2": "Hyazinth-Reif der Beweglichkeit",
+    "FINGER_2": "Affenring",
     "BACK": "Felle des Irdenen Rings",
-    "MAIN_HAND": "Steinschneider",
+    "MAIN_HAND": "Rüstungsstecher",
     "RANGED": "Bogenschützen-Langbogen",
-    "AMMO": "Schneidenpfeil"
+    "TABARD": "Gildenwappenrock",
+    "AMMO": "Scharfer Pfeil"
    },
    "seen": [
     15010,
@@ -145,11 +148,16 @@
     271719,
     15285,
     273047,
-    273038
+    273038,
+    9624,
+    6748,
+    6679,
+    5976,
+    2515
    ],
    "profs": {
     "Leatherworking": 140,
-    "Skinning": 219,
+    "Skinning": 222,
     "Cooking": 138,
     "Fishing": 1,
     "First Aid": 15
@@ -4831,6 +4839,53 @@
    "ilvl": 37,
    "prev": 21,
    "prevName": "Schwerer Wollumhang"
+  },
+  {
+   "t": 1797458061000,
+   "key": "orkward-orkbert",
+   "type": "level",
+   "from": 31,
+   "to": 33,
+   "max": false
+  },
+  {
+   "t": 1797458061000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 9624,
+   "name": "Stolperläufer-Latzhose",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134588.jpg",
+   "slot": "Beine",
+   "ilvl": 37,
+   "prev": 26,
+   "prevName": "Worgpelzgamaschen"
+  },
+  {
+   "t": 1797458061000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 6748,
+   "name": "Affenring",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133356.jpg",
+   "slot": "Ring 2",
+   "ilvl": 32,
+   "prev": 29,
+   "prevName": "Hyazinth-Reif der Beweglichkeit"
+  },
+  {
+   "t": 1797458061000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 6679,
+   "name": "Rüstungsstecher",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135128.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 29,
+   "prev": 23,
+   "prevName": "Steinschneider"
   }
  ]
 }
