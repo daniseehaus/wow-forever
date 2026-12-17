@@ -28,7 +28,7 @@ Entwurf, bitte bestätigen oder anpassen.
 
 ## Deploy
 
-GitHub Action `.github/workflows/update.yml` holt die Daten alle 5 Minuten und veröffentlicht auf GitHub Pages. Den Takt gibt der Pi vor (`wow-anstossen.timer` in `pi-homeserver`), der Zeitplan von GitHub ist nur die stündliche Reserve.
+GitHub Action `.github/workflows/update.yml` holt die Daten alle 5 Minuten und veröffentlicht auf GitHub Pages, aber nur bei einer Änderung der Seite (Fingerabdruck in `stand.json`, ohne `generatedAt`), spätestens nach 55 Minuten. Den Takt gibt der Pi vor (`wow-anstossen.timer` in `pi-homeserver`), der Zeitplan von GitHub ist nur die stündliche Reserve.
 
 Nach 3 roten Läufen in Folge legt der Job `melden` ein Issue „Datenabruf rot“ an, der nächste grüne Lauf schließt es. Jeder Lauf holt den neuesten Stand von `main`, nicht den Commit beim Anstoß.
 
@@ -46,6 +46,7 @@ Noch keine.
 
 Datum und Entscheidung, je eine Zeile. Neueste oben.
 
+- 2026-12-17: Stabilität: Auf Handy und Tablet (grober Zeiger oder höchstens 4 GB Speicher) zeigt nur die gewählte Kachel eine 3D-Figur, ohne Wahl die erste, die übrigen ihr 2D-Bild. Fünf Figuren belegten im Handy-Format 1,7 GB, iOS beendete den Tab (Abstürze, Neuladen). Mit Sparmodus etwa 0,4 GB. `?sparsam` und `?voll` erzwingen den Modus. Jeder Abschnitt der Seite ist einzeln abgesichert, ein Fehler lässt die übrigen stehen. Die Action veröffentlicht nur bei Änderung, spätestens nach 55 Minuten: Vorher leerten 12 Veröffentlichungen pro Stunde den Cache von Pages, Modelldateien kamen teils mit Fehler 503. Der Teilen-Knopf auf einem Handy war eine alte Kopie der Seite, nicht der aktuelle Stand.
 - 2026-12-17: Der Gildenwappenrock (Item 5976) zeigt im 3D den Wappenrock der Gilde, Design 15 (Charcoal Goldnaht, Anzeige 9950150 aus `vote-wappen/`, `config.json` unter `guild.tabardDisplay`). Wowhead hat für die Forever-Anzeige 736793 keine 3D-Datei, und das Wappen setzt nur das Spiel selbst zusammen. Vorher trugen die Figuren keinen Wappenrock. `scripts/mirror-models.mjs` nimmt Dateien aus `vote-wappen/` statt von Wowhead.
 - 2026-12-17: Die Session zeigt keine Quests mehr: keine Kachel „Quests“, keine Quest-Spalte je Spieler. Die Zahl wirkte immer zu hoch. Der Abschnitt „Quests“ bleibt unverändert.
 - 2026-12-14: Die Abstimmungs-API ist abgeschaltet, damit der Pi nicht mehr von außen erreichbar ist. Container `wow-vote` gestoppt, Funnel `ts-wow-vote` samt Konfiguration entfernt. Die Daten in `~/wow-vote-daten` bleiben. Die Show `/reveal/` braucht die API nicht.
