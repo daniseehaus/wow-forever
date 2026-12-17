@@ -421,6 +421,7 @@ a.place:hover { color: var(--accent-text); }
 .loot-txt small { font: 500 11px var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .loot-more { display: block; margin-top: 10px; color: var(--dim); }
 .recap-stats, .awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.recap-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .recap-stats { margin: 18px 0 14px; }
 .rstat { display: flex; flex-direction: column; }
 .rstat b { font: 800 40px/1 var(--display); }
@@ -430,12 +431,11 @@ a.place:hover { color: var(--accent-text); }
 .recap-unlock { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .recap-unlock span { padding: 7px 12px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--accent-text); font-size: 13px; font-weight: 600; }
 /* Dieselben Spalten wie .recap-stats, damit Werte und Kacheln bündig stehen. */
-.recap-players { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 10px; margin-bottom: 18px; }
+.recap-players { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; margin-bottom: 18px; }
 .rp { display: contents; }
 .rp-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rp .mono { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .rp .mono b { color: var(--text); font-weight: 700; }
-.rp-tip { justify-self: start; text-decoration: underline dotted; text-underline-offset: 3px; }
 .award[data-tip] small { text-decoration: underline dotted; text-underline-offset: 3px; }
 .recap-label { font: 500 11px var(--mono); letter-spacing: .15em; color: var(--dim); text-transform: uppercase; padding-top: 14px; margin-bottom: 12px; border-top: 1px solid var(--line); }
 .award { display: flex; flex-direction: column; gap: 2px; }
@@ -704,9 +704,9 @@ a.task.hot:hover { background: color-mix(in srgb, var(--accent) 25%, transparent
   .prep { columns: 1; }
   .recap-card { padding: 16px; }
   .rstat b { font-size: 32px; }
-  .recap-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .recap-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
   /* Auf dem Handy steht der Name über seinen Werten, sonst bleiben nur Namensreste wie „Ork…“. */
-  .recap-players { grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 14px; }
+  .recap-players { grid-template-columns: repeat(2, auto); justify-content: start; gap: 2px 14px; }
   .rp-name { grid-column: 1 / -1; margin-top: 6px; }
   .rp .mono { font-size: 11px; }
   .recap-older { grid-template-columns: minmax(0, 1fr); }

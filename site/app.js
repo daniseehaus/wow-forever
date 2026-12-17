@@ -94,9 +94,9 @@ async function init() {
   });
   // Prep braucht die letzte Session, darum erst nach sessions.json.
   sessionsReady.then(() => renderPrep());
-  const questsReady = questLogPromise.then((log) => { state.questLog = log.events ?? []; renderQuests(); });
-  // Die Session-Karte zählt Items aus dem Feed und Quests aus dem Quest-Verlauf.
-  Promise.all([sessionsReady, feedReady, questsReady]).then(() => renderRecap());
+  questLogPromise.then((log) => { state.questLog = log.events ?? []; renderQuests(); });
+  // Die Session-Karte zählt Items aus dem Feed.
+  Promise.all([sessionsReady, feedReady]).then(() => renderRecap());
   talentsPromise.then((talents) => {
     state.talents = talents.classes ?? {};
     refreshTalents();
@@ -1368,9 +1368,7 @@ function sessionList() {
       return e.t > (st?.since ?? from) && e.t <= Math.max(s.end, st?.logout ?? 0);
     };
     const items = state.feed.events.filter((e) => e.type === 'item' && inSession(e));
-    // Quests im selben Zeitraum. Der Quest-Verlauf reicht 30 Tage zurück, ältere Sessions zeigen darum weniger.
-    const quests = state.questLog.filter(inSession);
-    return { ...s, nr: offset + i + 1, idx: i, items, quests };
+    return { ...s, nr: offset + i + 1, idx: i, items };
   });
 }
 
@@ -1409,13 +1407,11 @@ function recapCardHtml(s, list) {
   const ilvlGain = avg(ilvls.map((x) => x.ilvl[1] - (x.ilvl[0] ?? x.ilvl[1])));
   const ilvlTo = avg(ilvls.map((x) => x.ilvl[1]));
 
-  // Die Kachel Quests zählt jede Quest einmal, auch wenn mehrere Spieler sie abgeschlossen haben. Die Zeilen je Spieler zählen ihre eigenen.
-  const questsOnce = questsByTitle(s.quests);
-  // Vier Kacheln in derselben Reihenfolge wie die Spalten der Spielerzeilen darunter: Items, Level, Quests, Itemlevel.
+  // Drei Kacheln in derselben Reihenfolge wie die Spalten der Spielerzeilen darunter: Items, Level, Itemlevel.
+  // Quests zeigt die Session nicht: Die Zahl wirkte immer zu hoch.
   const tiles = [
     [s.items.length, 'Neue Items', byQ.map(([k, n]) => `${k} ${n}`).join(' · ') || 'keine', 'items'],
     [fmtGain(s.gain), 'Level', lvlTo ? `Ø ${Math.round(lvlTo)} · Weg bis 60: ${Math.round(progress(lvlTo))} %` : ''],
-    [questsOnce.length, 'Quests', topZone(questsOnce) ? `meist ${topZone(questsOnce)}` : ''],
     [ilvlGain != null ? fmtGain(ilvlGain) : '?', 'Itemlevel', ilvlTo != null ? `jetzt Ø ${Math.round(ilvlTo)}` : ''],
   ];
 
@@ -1454,44 +1450,16 @@ function awardDetail(a) {
   return `<small class="aw-item">${link(it, `<span class="q-${q}">${esc(it.name)}</span>`)}</small>`;
 }
 
-// Eine Quest je Zone und Titel. Schritte einer Questreihe haben eigene IDs, aber denselben Titel (Elixier der Pein 517 und 524),
-// im Spiel wirken sie wie eine Quest. Ohne bekannten Titel zählt die ID.
-function questsByTitle(quests) {
-  const info = state.data.questInfo ?? {};
-  return [...new Map(quests.map((e) => [info[e.id]?.t ? `${info[e.id].z ?? ''}|${info[e.id].t}` : e.id, e])).values()];
-}
-
-// Häufigste Zone in einer Liste von Quests (Zone aus questInfo). Ohne bekannte Zone null.
-function topZone(quests) {
-  return questZones(quests)[0]?.[0] ?? null;
-}
-// Quests je Zone, meiste zuerst. Quests ohne bekannte Zone zählen nicht.
-function questZones(quests) {
-  const info = state.data.questInfo ?? {};
-  const count = new Map();
-  for (const e of quests) { const z = info[e.id]?.z; if (z) count.set(z, (count.get(z) ?? 0) + 1); }
-  return [...count].sort((a, b) => b[1] - a[1]);
-}
-
-// Je Spieler eine Zeile unter den Kacheln, Spalte für Spalte bündig: Name, Level, Quests, Itemlevel. Größter Levelgewinn zuerst.
+// Je Spieler eine Zeile unter den Kacheln, Spalte für Spalte bündig: Name, Level, Itemlevel. Größter Levelgewinn zuerst.
 function recapPlayersHtml(s) {
   const rows = Object.entries(s.stats ?? {}).sort(([, a], [, b]) => (b.level[1] - b.level[0]) - (a.level[1] - a.level[0]) || b.level[1] - a.level[1]);
   if (!rows.length) return '';
   const span = ([a, b]) => (a === b ? `${b}` : `${a} → <b>${b}</b>`);
   // Fehlt ein Itemlevel (die API lieferte am 25.11.2026 keins), steht nur der bekannte Wert da, kein „→ 0“.
   const ilvlSpan = ([a, b]) => (a == null || b == null ? `${Math.round(b ?? a ?? 0) || '?'}` : span([Math.round(a), Math.round(b)]));
-  // Die Quests zeigen im Tooltip die Aufteilung nach Zone.
-  const questCell = (k) => {
-    const mine = questsByTitle(s.quests.filter((e) => e.key === k));
-    if (!mine.length) return '<span class="mono">–</span>';
-    const zones = questZones(mine);
-    const tip = zones.length ? ` tabindex="0" data-tip-plain data-tip="${esc(['Quests', ...zones.map(([z, n]) => `${z} ${n}`)].join('\n'))}"` : '';
-    return `<span class="mono${tip ? ' rp-tip' : ''}"${tip}>${plural(mine.length, 'Quest', 'Quests')}</span>`;
-  };
   return `<div class="recap-players">${rows.map(([k, x]) => `<div class="rp">
     <span class="rp-name" style="color:${classColor(charByKey(k))}">${esc(charName(k))}</span>
     <span class="mono">Lv ${span(x.level)}</span>
-    ${questCell(k)}
     <span class="mono">iLvl ${ilvlSpan(x.ilvl)}</span></div>`).join('')}</div>`;
 }
 
