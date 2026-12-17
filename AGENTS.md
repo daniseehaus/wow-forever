@@ -46,8 +46,8 @@ Noch keine.
 
 Datum und Entscheidung, je eine Zeile. Neueste oben.
 
+- 2026-12-17: Der Gildenwappenrock (Item 5976) zeigt im 3D den Wappenrock der Gilde, Design 15 (Charcoal Goldnaht, Anzeige 9950150 aus `vote-wappen/`, `config.json` unter `guild.tabardDisplay`). Wowhead hat für die Forever-Anzeige 736793 keine 3D-Datei, und das Wappen setzt nur das Spiel selbst zusammen. Vorher trugen die Figuren keinen Wappenrock. `scripts/mirror-models.mjs` nimmt Dateien aus `vote-wappen/` statt von Wowhead.
 - 2026-12-17: Die Session zeigt keine Quests mehr: keine Kachel „Quests“, keine Quest-Spalte je Spieler. Die Zahl wirkte immer zu hoch. Der Abschnitt „Quests“ bleibt unverändert.
-
 - 2026-12-14: Die Abstimmungs-API ist abgeschaltet, damit der Pi nicht mehr von außen erreichbar ist. Container `wow-vote` gestoppt, Funnel `ts-wow-vote` samt Konfiguration entfernt. Die Daten in `~/wow-vote-daten` bleiben. Die Show `/reveal/` braucht die API nicht.
 - 2026-12-12: Die Show `/reveal/` ist vorübergehend gesperrt und zeigt nur „BRB“, weil sie auf Handys bei Platz 3 neu lud (Grafikspeicher voll, freigegebene 3D-Figuren hielten ihre WebGL-Kontexte). `site/model3d.js` gibt die Kontexte jetzt beim Entfernen sofort frei und leert die Felder des Viewers: Die Bibliothek hielt sonst etwa 300 MB je Figur fest (1,6 GB bei Platz 3, gemessen im Handy-Format). Nach dem Test auf einem echten Handy ist die Sperre am selben Tag wieder aufgehoben.
 - 2026-12-12: Bekanntgabe: Die Show `/reveal/` geht mit dem Endergebnis live (alle 7 Stimmen, Pavels Nachtrag). Die Abstimmungsseite `/vote/` ist durch einen Hinweis mit Link zur Show ersetzt. Die API auf dem Pi läuft weiter, das Ergebnis der Show ändert sich dadurch aber nicht mehr.

@@ -216,6 +216,10 @@ async function settle(quiet = 3000) {
 
 async function mirrorFile(path) {
   if (!path.startsWith(`/modelviewer/${env}/`)) return null;
+  // Eigene Wappenröcke (Gildenwappenrock, Abstimmung) liegen in vote-wappen/, nicht bei Wowhead.
+  // Die Action kopiert sie nach dem Spiegeln selbst nach site/modelviewer/live/.
+  const own = new URL(`vote-wappen${path.slice(`/modelviewer/${env}`.length)}`, root);
+  if (env === 'live' && existsSync(own)) return readFile(own);
   const cacheFile = new URL(`.model-cache${path}`, root);
   const outFile = new URL(`site${path}`, root);
   if (!existsSync(cacheFile)) {

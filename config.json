@@ -14,7 +14,7 @@
     "static": "static-eu"
   },
   "wowhead": "",
-  "guild": { "name": "Geilbleiber" },
+  "guild": { "name": "Geilbleiber", "tabardDisplay": 9950150 },
   "forever": {
     "namespaces": {
       "profile": "profile-forever-eu",

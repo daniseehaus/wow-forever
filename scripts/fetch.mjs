@@ -516,6 +516,12 @@ async function modelData(api, appearance, cache) {
   if (!appearance?.playable_race?.id) return null;
   const items = [];
   for (const it of appearance.items ?? []) {
+    // Gildenwappenrock (5976): Das Spiel setzt das Wappen selbst zusammen, Wowhead hat für die Forever-Anzeige
+    // keine 3D-Datei. Er zeigt darum den Wappenrock der Gilde aus vote-wappen/ (config.guild.tabardDisplay, Design 15).
+    if (it.id === 5976 && config.guild?.tabardDisplay) {
+      items.push([19, config.guild.tabardDisplay]);
+      continue;
+    }
     if (!cache.has(it.id)) cache.set(it.id, itemDisplay(api, it.id));
     const display = await cache.get(it.id);
     // Eine Einhandwaffe (13) in der Nebenhand gehört auf den Nebenhand-Slot (22), sonst überdeckt sie die Haupthand.
