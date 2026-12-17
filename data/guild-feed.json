@@ -1409,7 +1409,7 @@
    "classId": 7,
    "rank": 1,
    "level": 27,
-   "lastLogin": 1797196211000,
+   "lastLogin": 1797529109000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
@@ -1481,7 +1481,10 @@
     62029,
     855,
     62006,
-    768
+    768,
+    854,
+    62356,
+    62011
    ],
    "seen": [
     15445,
@@ -7624,6 +7627,15 @@
    "prevName": "Handschuhe der Meditation"
   },
   {
+   "t": 1797197340000,
+   "key": "erwin-elemental",
+   "type": "achievement",
+   "id": 854,
+   "name": "Erforscht den Krater von Un'Goro",
+   "desc": "Erforscht den Krater von Un'Goro und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236850.jpg"
+  },
+  {
    "t": 1797197395000,
    "key": "dennis-dotalot",
    "type": "achievement",
@@ -7832,6 +7844,15 @@
    "ilvl": 52,
    "prev": 49,
    "prevName": "Phantomklinge"
+  },
+  {
+   "t": 1797384420000,
+   "key": "erwin-elemental",
+   "type": "achievement",
+   "id": 62356,
+   "name": "Erkundet den Hyjal",
+   "desc": "Erkundet den Hyjal und deckt die unbekannten Bereiche der Weltkarte auf.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/409547.jpg"
   },
   {
    "t": 1797384470000,
