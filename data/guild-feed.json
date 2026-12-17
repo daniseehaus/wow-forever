@@ -389,7 +389,7 @@
    "classId": 4,
    "rank": 1,
    "level": 52,
-   "lastLogin": 1797460579000,
+   "lastLogin": 1797501762000,
    "items": {
     "HEAD": 9479,
     "NECK": 19159,
@@ -400,7 +400,7 @@
     "LEGS": 276746,
     "FEET": 14662,
     "WRIST": 19508,
-    "HANDS": 6784,
+    "HANDS": 15083,
     "FINGER_1": 9533,
     "FINGER_2": 275044,
     "TRINKET_1": 19120,
@@ -422,7 +422,7 @@
     "LEGS": 55,
     "FEET": 51,
     "WRIST": 42,
-    "HANDS": 36,
+    "HANDS": 52,
     "FINGER_1": 49,
     "FINGER_2": 45,
     "TRINKET_1": 51,
@@ -435,7 +435,7 @@
     "AMMO": 30
    },
    "profs": {
-    "Leatherworking": 236,
+    "Leatherworking": 260,
     "Skinning": 300,
     "Cooking": 60,
     "First Aid": 280
@@ -459,7 +459,7 @@
     "LEGS": "Beinschützer des Vollstreckers der Defias",
     "FEET": "Bewahrer-Hufe",
     "WRIST": "Gebrandmarkte Lederarmschienen",
-    "HANDS": "Geschiente Handschützer",
+    "HANDS": "Tückische Lederstulpen",
     "FINGER_1": "Masons Bruderschaftsring",
     "FINGER_2": "Blutsportring",
     "TRINKET_1": "Rune des Wachbefehlshabers",
@@ -529,7 +529,8 @@
     270106,
     287020,
     276746,
-    279474
+    279474,
+    15083
    ]
   },
   "hammer-hanno": {
