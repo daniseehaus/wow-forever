@@ -126,6 +126,8 @@ jobs:
       # Nur veröffentlichen, wenn sich etwas geändert hat. Jede Veröffentlichung leert den Cache von Pages, danach kommen
       # alle Modelldateien neu vom Server, einzelne mit Fehler 503 (17.12.2026: 12 Veröffentlichungen pro Stunde, auch nachts ohne neue Daten).
       # Der Fingerabdruck umfasst alle Dateien der Seite, in den Daten ohne den Zeitstempel des Abrufs (generatedAt).
+      # Bei den 2D-Bildern (renders/) zählt nur der Name: Blizzard liefert unter derselben Adresse abwechselnd
+      # verschiedene Bilder, die Bytes ändern sich also bei jedem Lauf. Ein neues Aussehen ändert den Namen (fetch.mjs).
       # Spätestens nach 55 Minuten wird trotzdem veröffentlicht: Die Fußzeile zeigt den Stand und wird nach 2 Stunden rot.
       - name: Änderung prüfen
         id: stand
@@ -134,7 +136,8 @@ jobs:
         run: |
           cd site
           neu=$({
-            find . -mindepth 2 -type f -print0 | sort -z | xargs -0 sha1sum
+            find . -mindepth 2 -type f ! -path './renders/*' -print0 | sort -z | xargs -0 sha1sum
+            find ./renders -type f 2>/dev/null | sort
             find . -maxdepth 1 -type f ! -name '*.json' -print0 | sort -z | xargs -0 sha1sum
             for f in ./*.json; do printf '%s ' "$f"; sed -E 's/"generatedAt": *"[^"]*"//g' "$f" | sha1sum; done
           } | sha1sum | cut -c1-40)
