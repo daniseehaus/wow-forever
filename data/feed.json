@@ -448,7 +448,7 @@
   },
   "zukk-sturmzüngler": {
    "level": 34,
-   "lastLogin": 1797501643000,
+   "lastLogin": 1797516702000,
    "items": {
     "HEAD": 15134,
     "NECK": 12020,
@@ -462,7 +462,7 @@
     "FINGER_1": 11971,
     "FINGER_2": 12010,
     "BACK": 9877,
-    "MAIN_HAND": 937,
+    "MAIN_HAND": 280604,
     "RANGED": 263412,
     "TABARD": 5976
    },
@@ -479,7 +479,7 @@
     "FINGER_1": 37,
     "FINGER_2": 37,
     "BACK": 38,
-    "MAIN_HAND": 38,
+    "MAIN_HAND": 40,
     "RANGED": 10,
     "TABARD": 1
    },
@@ -496,7 +496,7 @@
     "FINGER_1": "Amethystband des Gorillas",
     "FINGER_2": "Moorring des Gorillas",
     "BACK": "Zauberhexerumhang des Gorillas",
-    "MAIN_HAND": "Schwarzer Dämmerwaldstab",
+    "MAIN_HAND": "Wut des Sturms",
     "RANGED": "Totem der Geladenen Flammen",
     "TABARD": "Gildenwappenrock"
    },
@@ -567,11 +567,12 @@
     11971,
     12010,
     9877,
-    937
+    937,
+    280604
    ],
    "profs": {
     "Alchemy": 225,
-    "Herbalism": 158,
+    "Herbalism": 160,
     "Cooking": 21
    },
    "achs": [
@@ -5279,6 +5280,19 @@
    "ilvl": 38,
    "prev": 33,
    "prevName": "Wuchthammer"
+  },
+  {
+   "t": 1797516702000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 280604,
+   "name": "Wut des Sturms",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133522.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 40,
+   "prev": 38,
+   "prevName": "Schwarzer Dämmerwaldstab"
   }
  ]
 }
