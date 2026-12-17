@@ -123,12 +123,45 @@ jobs:
           done
           grep -ohE '(src|href)="[a-z0-9]+\.(js|css)\?v=[0-9a-f]{8}"' site/index.html site/gilde.html
 
-      - uses: actions/upload-pages-artifact@v5
+      # Nur veröffentlichen, wenn sich etwas geändert hat. Jede Veröffentlichung leert den Cache von Pages, danach kommen
+      # alle Modelldateien neu vom Server, einzelne mit Fehler 503 (17.12.2026: 12 Veröffentlichungen pro Stunde, auch nachts ohne neue Daten).
+      # Der Fingerabdruck umfasst alle Dateien der Seite, in den Daten ohne den Zeitstempel des Abrufs (generatedAt).
+      # Spätestens nach 55 Minuten wird trotzdem veröffentlicht: Die Fußzeile zeigt den Stand und wird nach 2 Stunden rot.
+      - name: Änderung prüfen
+        id: stand
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          cd site
+          neu=$({
+            find . -mindepth 2 -type f -print0 | sort -z | xargs -0 sha1sum
+            find . -maxdepth 1 -type f ! -name '*.json' -print0 | sort -z | xargs -0 sha1sum
+            for f in ./*.json; do printf '%s ' "$f"; sed -E 's/"generatedAt": *"[^"]*"//g' "$f" | sha1sum; done
+          } | sha1sum | cut -c1-40)
+          alt=$(curl -fsS "$BASE_URL/stand.json?t=$(date +%s)" || echo '{}')
+          alt_fp=$(echo "$alt" | jq -r '.fingerprint // ""')
+          alt_zeit=$(echo "$alt" | jq -r '.deployedAt // 0 | if type == "string" then fromdateiso8601 else . end' 2>/dev/null || echo 0)
+          alter=$(( $(date +%s) - alt_zeit ))
+          echo "Fingerabdruck neu $neu, veröffentlicht $alt_fp vor $alter s"
+          if [ "$neu" = "$alt_fp" ] && [ "$alter" -lt 3300 ]; then
+            echo "Keine Änderung, nichts zu veröffentlichen."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            printf '{"fingerprint":"%s","deployedAt":"%s"}\n' "$neu" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > stand.json
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.stand.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
+    outputs:
+      deploy: ${{ steps.stand.outputs.deploy }}
+
   deploy:
     needs: build
+    if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment:
