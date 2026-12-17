@@ -56,22 +56,17 @@ async function initGuild() {
   document.title = `${g.name} · Gilde · WoW Forever`;
   document.querySelectorAll('.title-text').forEach((el) => { el.textContent = g.name; });
   document.getElementById('brand').textContent = g.name.toUpperCase();
-  renderSync();
-  setInterval(renderSync, 60000);
+  safe(renderSync);
+  setInterval(() => safe(renderSync), 60000);
 
-  setupNav();
-  setupGuild3d();
-  renderGuildKpis();
-  renderFilters();
-  renderRoster();
-  renderGuildFeed();
-  setupReveal();
+  // Jeder Abschnitt einzeln abgesichert (safe in app.js): Ein Fehler lässt die übrigen stehen.
+  [setupNav, setupGuild3d, renderGuildKpis, renderFilters, renderRoster, renderGuildFeed, setupReveal].forEach((fn) => safe(fn));
   document.body.classList.add('ready');
-  setupBloodlust();
+  safe(setupBloodlust);
 
   feedPromise.then((feed) => {
     G.events = feed.events ?? [];
-    renderGuildFeed();
+    safe(renderGuildFeed);
   });
   talentsPromise.then((talents) => {
     state.talents = talents.classes ?? {};

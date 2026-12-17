@@ -28,6 +28,24 @@ function reloadIfOld() {
 document.addEventListener('visibilitychange', reloadIfOld);
 addEventListener('pageshow', (e) => { if (e.persisted) reloadIfOld(); });
 
+// Sparmodus auf Handy und Tablet (grober Zeiger) oder bei wenig Speicher: Nur eine Kachel zeigt 3D, die gewählte,
+// ohne Wahl die erste. Die anderen zeigen ihr 2D-Bild. Eine Figur belegt etwa 350 MB. Fünf Figuren brauchten
+// im Handy-Format 1,7 GB, iOS beendet den Tab meist schon vorher und lädt die Seite neu (17.12.).
+// ?sparsam und ?voll erzwingen den Modus (zum Prüfen), wie in der Show unter /reveal/.
+const URL_PARAMS = new URLSearchParams(location.search);
+const SPARSAM = URL_PARAMS.has('sparsam')
+  || (!URL_PARAMS.has('voll') && (matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4));
+
+// Ein Fehler in einem Abschnitt trifft nur diesen Abschnitt. Ohne Schutz bliebe alles unter dem Kopf
+// unsichtbar, weil body.ready nie gesetzt würde (siehe style.css).
+function safe(fn, ...args) {
+  try {
+    return fn(...args);
+  } catch (err) {
+    console.error(`Abschnitt ${fn.name || '?'} fehlgeschlagen:`, err);
+  }
+}
+
 // 3D läuft auch auf Handys. Nur „Daten sparen“ startet mit 2D, der Schalter schaltet 3D ein. Sonst gilt die letzte Wahl.
 // Ohne 3D zeigt die Bühne den 2D-Render (von Blizzard oder als Schnappschuss des 3D-Modells, mirror-models.mjs).
 function want3d() {
@@ -63,43 +81,33 @@ async function init() {
     document.querySelectorAll('.title-text').forEach((el) => { el.textContent = d.title; });
     document.getElementById('brand').textContent = d.title.toUpperCase();
   }
-  renderSync();
-  setInterval(renderSync, 60000);
+  safe(renderSync);
+  setInterval(() => safe(renderSync), 60000);
 
-  setupNav();
-  setup3dToggle();
-  renderKpis();
-  renderTiles();
-  renderCrafts();
-  renderQuests();
-  renderLoadout();
-  renderRecap();
-  renderPrep();
-  renderRoute();
-  renderFeed();
-
-  setupReveal();
+  // Jeder Abschnitt einzeln abgesichert (safe): Ein Fehler lässt die übrigen stehen.
+  [setupNav, setup3dToggle, renderKpis, renderTiles, renderCrafts, renderQuests, renderLoadout,
+    renderRecap, renderPrep, renderRoute, renderFeed, setupReveal].forEach((fn) => safe(fn));
   // Erst jetzt wird der Inhalt sichtbar. So springt beim Laden nichts (siehe style.css, body.ready).
   document.body.classList.add('ready');
-  startCountdown();
-  setupBloodlust();
+  safe(startCountdown);
+  safe(setupBloodlust);
 
   const sessionsReady = sessionsPromise.then((sessions) => {
     state.sessions = sessions;
-    renderKpis();
+    safe(renderKpis);
   });
   const feedReady = feedPromise.then((feed) => {
     state.feed = { events: feed.events ?? [] };
-    renderFeed();
+    safe(renderFeed);
   });
   // Prep braucht die letzte Session, darum erst nach sessions.json.
-  sessionsReady.then(() => renderPrep());
-  questLogPromise.then((log) => { state.questLog = log.events ?? []; renderQuests(); });
+  sessionsReady.then(() => safe(renderPrep));
+  questLogPromise.then((log) => { state.questLog = log.events ?? []; safe(renderQuests); });
   // Die Session-Karte zählt Items aus dem Feed.
-  Promise.all([sessionsReady, feedReady]).then(() => renderRecap());
+  Promise.all([sessionsReady, feedReady]).then(() => safe(renderRecap));
   talentsPromise.then((talents) => {
     state.talents = talents.classes ?? {};
-    refreshTalents();
+    safe(refreshTalents);
   });
 }
 
@@ -315,8 +323,8 @@ function tileHtml(c, i) {
 async function mountTiles() {
   const env = state.data.modelEnv || 'classic';
   const jobs = [];
-  for (const c of state.chars) {
-    if (!state.use3d || !c.model) continue;
+  for (const c of tiles3d()) {
+    if (!state.use3d) continue;
     const stage = document.querySelector(`[data-stage="${CSS.escape(c.key)}"]`);
     if (!stage) continue;
     stage.classList.add('loading-3d');
@@ -343,6 +351,32 @@ async function mountTiles() {
       console.warn('3D nicht verfügbar:', err.message);
     }
   }
+}
+
+// Kacheln mit 3D-Figur. Im Sparmodus nur eine: die gewählte, sonst die schon gezeigte, sonst die erste.
+function tiles3d() {
+  const all = state.chars.filter((c) => c.model);
+  if (!SPARSAM) return all;
+  const shown = document.querySelector('#tiles [data-stage] .stage-3d')?.closest('[data-stage]')?.dataset.stage;
+  const focus = all.find((c) => c.key === state.selected) ?? all.find((c) => c.key === shown) ?? all[0];
+  return focus ? [focus] : [];
+}
+
+// Sparmodus: Die 3D-Figur wandert zur gewählten Kachel. Die alte Figur gibt ihren Speicher vorher frei,
+// ihre Kachel zeigt wieder das 2D-Bild. Ein Aufbau, der noch läuft, bricht ab (Model3D prüft, ob die Bühne noch da ist).
+function moveTile3d() {
+  if (!SPARSAM || !state.use3d) return;
+  const want = tiles3d()[0]?.key;
+  if (!want || document.querySelector(`[data-stage="${CSS.escape(want)}"] .stage-3d`)) return;
+  state.tileViewers.forEach((v) => window.Model3D.destroy(v));
+  state.tileViewers = [];
+  document.querySelectorAll('#tiles [data-stage]').forEach((stage) => {
+    if (!stage.querySelector('.stage-3d') && !stage.classList.contains('loading-3d')) return;
+    stage.classList.remove('loading-3d');
+    stage.innerHTML = stageImg(charByKey(stage.dataset.stage));
+    stage.querySelectorAll('img').forEach(imgFallback);
+  });
+  mountTiles();
 }
 
 // Bild auf der Bühne: der 2D-Render, ohne Render das große Klassen-Icon. So bleibt die Bühne nie leer (3D aus oder lädt nicht).
@@ -391,6 +425,7 @@ function select(key) {
   state.selected = key;
   document.querySelectorAll('.tile[data-key]').forEach((t) => t.classList.toggle('selected', t.dataset.key === key));
   showSelectedTile(true);
+  moveTile3d();
   swapBand();
   el.scrollIntoView({ behavior: 'smooth' });
   // Zwei Bilder geben dem Band Zeit, sichtbar zu werden, bevor das Loadout neu aufgebaut wird.
