@@ -5118,6 +5118,19 @@
    "ilvl": 37,
    "prev": 28,
    "prevName": "Band der Faust"
+  },
+  {
+   "t": 1797462854000,
+   "type": "session",
+   "start": 1797458061000,
+   "gain": 2,
+   "players": [
+    "wladimir-klatschko",
+    "heili-kabel",
+    "zukk-sturmzüngler",
+    "pavel-plattenpapst",
+    "orkward-orkbert"
+   ]
   }
  ]
 }
