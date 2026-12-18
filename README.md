@@ -124,7 +124,6 @@ Die Vorschau vor dem Start (Retail-Charaktere als Classic simuliert) und die Ums
   Die Liste zeigt die letzten 3 Tage mit Ereignissen, ältere Tage klappt „Vorherigen Tag zeigen“ auf (auf der Gildenseite ebenso).
 - **Letzte Session:** Je Session eine Karte mit neuen Items (ab grün), Fortschritt auf dem Weg bis 60, Berufspunkten und Level pro Char.
   Dazu bis zu vier Auszeichnungen (z. B. Größtes Upgrade, Loot-Goblin, Licht aus). Die Werte je Spieler hält die Session in `stats` fest.
-  Darunter die **Ruhmeshalle** (`hallHtml`): alle Auszeichnungen aller Sessions zusammengezählt, je Auszeichnung der Spitzenreiter und der Zweite, der Tooltip nennt alle.
 - **Loadout:** startet eingeklappt. Ein Klick auf eine Kachel klappt es für diesen Charakter auf, ein zweiter Klick auf dieselbe Kachel klappt es ein.
   Kopf, Levelfortschritt, Kennzahlen, Werte (aus `/statistics`), Berufe und bei Jägern die Begleiter (aus `/hunter-pets`, der aktive vorne, die im Stall blass), darunter Ausrüstung und Talentbäume.
   Werte, Berufe und Begleiter nutzen dieselben Bausteine wie das Gilden-Detail (`statRows`, `profRows`, `petRows` in `app.js`).

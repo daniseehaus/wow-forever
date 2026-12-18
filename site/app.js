@@ -1401,7 +1401,7 @@ function renderRecap() {
       <span class="recap-row-top"><b>Session ${x.nr}</b><span class="mono">${fmtDay(x.end)}</span></span>
       <span class="mono recap-sum">${plural(x.items.length, 'Item', 'Items')}${aw ? ` · ${aw.title} ${esc(aw.who.map(charName).join(', '))}` : ''}</span>
     </button>`;
-  }).join('')}</div>` : '') + hallHtml(list);
+  }).join('')}</div>` : '');
 
   // Datum und Schluss der gezeigten Session stehen oben rechts im Kopf des Abschnitts.
   const end = sessionEnd(s);
@@ -1453,34 +1453,6 @@ function recapCardHtml(s, list) {
       <b>${a.who.map((k) => `<span style="color:${classColor(charByKey(k))}">${esc(charName(k))}</span>`).join(', ')}</b>${awardDetail(a)}</div>`).join('')}</div>` : ''}
     </div>${lootHtml}</div>
   </article>`;
-}
-
-// Ruhmeshalle: alle Auszeichnungen aller Sessions zusammengezählt. Je Auszeichnung steht vorne, wer sie am häufigsten
-// bekommen hat (bei Gleichstand alle), der Tooltip nennt alle. Reihenfolge wie in awards().
-function hallHtml(list) {
-  const tally = new Map();
-  for (const s of list) for (const a of awards(s, list)) {
-    if (!tally.has(a.title)) tally.set(a.title, new Map());
-    const t = tally.get(a.title);
-    for (const k of a.who) t.set(k, (t.get(k) ?? 0) + 1);
-  }
-  if (!tally.size) return '';
-  const order = ['Größtes Upgrade', 'Loot-Goblin', 'Berufs-Streber', 'Licht aus', 'Fluchtwagen', 'Pechvogel', 'Epischer Moment', 'Umskiller'];
-  const rank = (t) => (order.includes(t) ? order.indexOf(t) : order.length);
-  const cards = [...tally].sort(([a], [b]) => rank(a) - rank(b)).map(([title, t]) => {
-    const all = [...t].sort(([ka, a], [kb, b]) => b - a || charName(ka).localeCompare(charName(kb), 'de'));
-    const best = all[0][1];
-    const lead = all.filter(([, n]) => n === best);
-    const rest = all.slice(lead.length).slice(0, 1).map(([k, n]) => `${charName(k).split(' ')[0]} ${n}×`).join(' · ');
-    const tip = [title, ...all.map(([k, n]) => `${charName(k)}: ${n}×`)].join('\n');
-    // Mehr als drei gleichauf: nur die Zahl, die Namen stehen im Tooltip.
-    const names = lead.length > 3 ? `${lead.length} gleichauf` : lead.map(([k]) => `<span style="color:${classColor(charByKey(k))}">${esc(charName(k).split(' ')[0])}</span>`).join(', ');
-    const sub = rest ? `dann ${esc(rest)}` : lead.length > 3 ? 'Namen im Tooltip' : lead.length > 1 ? 'gleichauf' : 'sonst niemand';
-    return `<div class="award" tabindex="0" data-tip-plain data-tip="${esc(tip)}"><span class="aw-title">${title}</span>
-      <b>${names} <span class="hall-n">${best}×</span></b>
-      <small>${sub}</small></div>`;
-  });
-  return `<div class="hall"><div class="recap-label">Ruhmeshalle · ${plural(list.length, 'Session', 'Sessions')}</div><div class="awards">${cards.join('')}</div></div>`;
 }
 
 // Unterzeile einer Auszeichnung. Beim größten Upgrade: das neue Item als Link mit Wowhead-Tooltip.

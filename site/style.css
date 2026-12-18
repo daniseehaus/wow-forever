@@ -973,10 +973,3 @@ body.lust .brand-logo { filter: drop-shadow(0 0 14px #ff2a3d); animation: lust-l
 @media (max-width: 400px) {
   .gtable th button { letter-spacing: .04em; }
 }
-
-/* Ruhmeshalle unter den Sessions: dieselben Karten wie die Auszeichnungen einer Session. */
-.hall { margin-top: 10px; padding: 0 22px 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: rgba(255,255,255,.02); }
-.hall .recap-label { border-top: 0; }
-.hall .award { cursor: help; }
-.hall-n { font: 500 12px var(--mono); color: var(--dim); }
-@media (max-width: 560px) { .hall { padding: 0 16px 14px; } }
