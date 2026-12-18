@@ -1415,7 +1415,7 @@
    "classId": 7,
    "rank": 1,
    "level": 27,
-   "lastLogin": 1797536412000,
+   "lastLogin": 1797590991000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
@@ -1427,7 +1427,7 @@
     "WRIST": 251486,
     "HANDS": 888,
     "FINGER_1": 6414,
-    "FINGER_2": 17692,
+    "FINGER_2": 17694,
     "BACK": 6901,
     "MAIN_HAND": 272996,
     "OFF_HAND": 273137,
@@ -1444,7 +1444,7 @@
     "WRIST": 24,
     "HANDS": 27,
     "FINGER_1": 29,
-    "FINGER_2": 23,
+    "FINGER_2": 28,
     "BACK": 29,
     "MAIN_HAND": 18,
     "OFF_HAND": 22,
@@ -1461,14 +1461,14 @@
     "WRIST": "Tabithas Manschetten",
     "HANDS": "Nagakampfhandschuhe",
     "FINGER_1": "Siegel von Sylvanas",
-    "FINGER_2": "Hornring",
+    "FINGER_2": "Band der Faust",
     "BACK": "Leuchtendes Dreschercape",
     "MAIN_HAND": "Troggzepter",
     "OFF_HAND": "Skums Eimer",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
-    "Enchanting": 165,
+    "Enchanting": 225,
     "Alchemy": 225,
     "Cooking": 5
    },
@@ -1490,7 +1490,8 @@
     768,
     854,
     62356,
-    62011
+    62011,
+    62019
    ],
    "seen": [
     15445,
@@ -1537,7 +1538,8 @@
     17692,
     6901,
     15110,
-    888
+    888,
+    17694
    ]
   }
  },
@@ -8146,6 +8148,22 @@
    "ilvl": 62,
    "prev": 58,
    "prevName": "Felflicks Feuerflackern"
+  },
+  {
+   "t": 1797590880000,
+   "key": "erwin-elemental",
+   "type": "achievement",
+   "id": 62019,
+   "name": "Verzauberkunstexperte",
+   "desc": "Erzielt zum ersten Mal 225 Fertigkeitspunkte in Verzauberkunst.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/136244.jpg"
+  },
+  {
+   "t": 1797590991000,
+   "key": "erwin-elemental",
+   "type": "prof",
+   "name": "Enchanting",
+   "skill": 225
   }
  ]
 }
