@@ -1246,7 +1246,7 @@
    "classId": 3,
    "rank": 1,
    "level": 33,
-   "lastLogin": 1797458061000,
+   "lastLogin": 1797609555000,
    "items": {
     "HEAD": 252504,
     "SHOULDER": 273047,
@@ -1261,9 +1261,9 @@
     "FINGER_2": 6748,
     "BACK": 271719,
     "MAIN_HAND": 6679,
-    "RANGED": 15285,
+    "RANGED": 274084,
     "TABARD": 5976,
-    "AMMO": 2515
+    "AMMO": 3033
    },
    "ilvls": {
     "HEAD": 25,
@@ -1279,9 +1279,9 @@
     "FINGER_2": 32,
     "BACK": 33,
     "MAIN_HAND": 29,
-    "RANGED": 32,
+    "RANGED": 36,
     "TABARD": 1,
-    "AMMO": 15
+    "AMMO": 30
    },
    "names": {
     "HEAD": "Lederkapuze des Grubenkämpfers",
@@ -1297,13 +1297,13 @@
     "FINGER_2": "Affenring",
     "BACK": "Felle des Irdenen Rings",
     "MAIN_HAND": "Rüstungsstecher",
-    "RANGED": "Bogenschützen-Langbogen",
+    "RANGED": "Stacheleber-Blaster",
     "TABARD": "Gildenwappenrock",
-    "AMMO": "Scharfer Pfeil"
+    "AMMO": "Robustes Geschoss"
    },
    "profs": {
-    "Leatherworking": 140,
-    "Skinning": 222,
+    "Leatherworking": 144,
+    "Skinning": 223,
     "Cooking": 138,
     "Fishing": 1,
     "First Aid": 15
@@ -1343,7 +1343,9 @@
     6748,
     6679,
     5976,
-    2515
+    2515,
+    274084,
+    3033
    ]
   },
   "freddie-muhrcury": {
@@ -8214,6 +8216,19 @@
    "ilvl": 58,
    "prev": 52,
    "prevName": "Tückische Lederstulpen"
+  },
+  {
+   "t": 1797609555000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 274084,
+   "name": "Stacheleber-Blaster",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135614.jpg",
+   "slot": "Distanzwaffe",
+   "ilvl": 36,
+   "prev": 32,
+   "prevName": "Bogenschützen-Langbogen"
   }
  ]
 }
