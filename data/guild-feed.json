@@ -1355,8 +1355,8 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 19,
-   "lastLogin": 1797609735000,
+   "level": 20,
+   "lastLogin": 1797612345000,
    "items": {
     "CHEST": 5341,
     "WAIST": 16608,
@@ -8239,6 +8239,14 @@
    "ilvl": 36,
    "prev": 32,
    "prevName": "Bogenschützen-Langbogen"
+  },
+  {
+   "t": 1797612345000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 19,
+   "to": 20,
+   "max": false
   }
  ]
 }
