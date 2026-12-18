@@ -906,15 +906,6 @@
    "skill": 87
   },
   {
-   "t": 1794223920000,
-   "key": "zukk-sturmzüngler",
-   "type": "achievement",
-   "id": 769,
-   "name": "Erforscht den Silberwald",
-   "desc": "Erforscht den Silberwald und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236830.jpg"
-  },
-  {
    "t": 1794253290000,
    "key": "heili-kabel",
    "type": "achievement",
@@ -1611,15 +1602,6 @@
    "skill": 109
   },
   {
-   "t": 1794591900000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 761,
-   "name": "Erforscht das Arathihochland",
-   "desc": "Erforscht das Arathihochland und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236712.jpg"
-  },
-  {
    "t": 1794603564000,
    "key": "zukk-sturmzüngler",
    "type": "level",
@@ -1822,39 +1804,12 @@
    ]
   },
   {
-   "t": 1794649260000,
-   "key": "zukk-sturmzüngler",
-   "type": "achievement",
-   "id": 772,
-   "name": "Erforscht das Vorgebirge des Hügellands",
-   "desc": "Erforscht das Vorgebirge des Hügellands und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236779.jpg"
-  },
-  {
    "t": 1794669912000,
    "key": "pavel-plattenpapst",
    "type": "level",
    "from": 14,
    "to": 15,
    "max": false
-  },
-  {
-   "t": 1794684720000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 846,
-   "name": "Erforscht Tausend Nadeln",
-   "desc": "Erforscht Tausend Nadeln und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236848.jpg"
-  },
-  {
-   "t": 1794692340000,
-   "key": "orkward-orkbert",
-   "type": "achievement",
-   "id": 855,
-   "name": "Erforscht die Mondlichtung",
-   "desc": "Erforscht die Mondlichtung und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135758.jpg"
   },
   {
    "t": 1794702008000,
@@ -1928,24 +1883,6 @@
    "ilvl": 23,
    "prev": null,
    "prevName": null
-  },
-  {
-   "t": 1794733380000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 63684,
-   "name": "Erkundet Shen'dralas",
-   "desc": "Erkundet Shen'dralas und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132368.jpg"
-  },
-  {
-   "t": 1794747060000,
-   "key": "zukk-sturmzüngler",
-   "type": "achievement",
-   "id": 846,
-   "name": "Erforscht Tausend Nadeln",
-   "desc": "Erforscht Tausend Nadeln und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236848.jpg"
   },
   {
    "t": 1794776568000,
@@ -2144,15 +2081,6 @@
    ]
   },
   {
-   "t": 1794828600000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 62354,
-   "name": "Erkundet die Flusslande",
-   "desc": "Erkundet die Flusslande und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/1032150.jpg"
-  },
-  {
    "t": 1794859627000,
    "key": "wladimir-klatschko",
    "type": "level",
@@ -2244,15 +2172,6 @@
    "ilvl": 18,
    "prev": 14,
    "prevName": "Leichte Lederarmschienen"
-  },
-  {
-   "t": 1794939180000,
-   "key": "zukk-sturmzüngler",
-   "type": "achievement",
-   "id": 760,
-   "name": "Erforscht das Alteracgebirge",
-   "desc": "Erforscht das Alteracgebirge und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236711.jpg"
   },
   {
    "t": 1795007583000,
@@ -2686,15 +2605,6 @@
    "skill": 225
   },
   {
-   "t": 1795168680000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 777,
-   "name": "Erforscht den Gebirgspass der Totenwinde",
-   "desc": "Erforscht den Gebirgspass der Totenwinde und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236741.jpg"
-  },
-  {
    "t": 1795192802000,
    "key": "pavel-plattenpapst",
    "type": "level",
@@ -2930,15 +2840,6 @@
    ]
   },
   {
-   "t": 1795220040000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 854,
-   "name": "Erforscht den Krater von Un'Goro",
-   "desc": "Erforscht den Krater von Un'Goro und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236850.jpg"
-  },
-  {
    "t": 1795220325000,
    "key": "orkward-orkbert",
    "type": "item",
@@ -3082,15 +2983,6 @@
     "pavel-plattenpapst",
     "orkward-orkbert"
    ]
-  },
-  {
-   "t": 1795264980000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 768,
-   "name": "Erforscht Tirisfal",
-   "desc": "Erforscht Tirisfal und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236849.jpg"
   },
   {
    "t": 1795273500000,
@@ -3711,15 +3603,6 @@
    "prevName": null
   },
   {
-   "t": 1795435320000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 855,
-   "name": "Erforscht die Mondlichtung",
-   "desc": "Erforscht die Mondlichtung und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135758.jpg"
-  },
-  {
    "t": 1795508728000,
    "key": "zukk-sturmzüngler",
    "type": "item",
@@ -3851,15 +3734,6 @@
    "type": "prof",
    "name": "Tailoring",
    "skill": 150
-  },
-  {
-   "t": 1795626120000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 62356,
-   "name": "Erkundet den Hyjal",
-   "desc": "Erkundet den Hyjal und deckt die unbekannten Bereiche der Weltkarte auf.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/409547.jpg"
   },
   {
    "t": 1795634187000,
@@ -4074,15 +3948,6 @@
    "type": "prof",
    "name": "Mining",
    "skill": 181
-  },
-  {
-   "t": 1795983120000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 770,
-   "name": "Erforscht die westlichen Pestländer",
-   "desc": "Erforscht die westlichen Pestländer und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236851.jpg"
   },
   {
    "t": 1796075941000,
@@ -4307,15 +4172,6 @@
     "pavel-plattenpapst",
     "orkward-orkbert"
    ]
-  },
-  {
-   "t": 1796150700000,
-   "key": "heili-kabel",
-   "type": "achievement",
-   "id": 856,
-   "name": "Erforscht Silithus",
-   "desc": "Erforscht Silithus und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236829.jpg"
   },
   {
    "t": 1796554886000,
@@ -4659,15 +4515,6 @@
    "prevName": "Geisterhafter Mantel"
   },
   {
-   "t": 1796898240000,
-   "key": "zukk-sturmzüngler",
-   "type": "achievement",
-   "id": 855,
-   "name": "Erforscht die Mondlichtung",
-   "desc": "Erforscht die Mondlichtung und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135758.jpg"
-  },
-  {
    "t": 1797024662000,
    "key": "pavel-plattenpapst",
    "type": "prof",
@@ -4727,15 +4574,6 @@
    "ilvl": 35,
    "prev": 24,
    "prevName": "Treter des Fäulnisheilers"
-  },
-  {
-   "t": 1797363480000,
-   "key": "zukk-sturmzüngler",
-   "type": "achievement",
-   "id": 854,
-   "name": "Erforscht den Krater von Un'Goro",
-   "desc": "Erforscht den Krater von Un'Goro und enthüllt die verdeckten Gebiete auf der Weltkarte.",
-   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236850.jpg"
   },
   {
    "t": 1797424853000,
