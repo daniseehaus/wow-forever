@@ -68,6 +68,8 @@ await writeFile(outFile, JSON.stringify(data, null, 2) + '\n');
 
 // Gilde: eigene Datei, eigener Feed. In der Vorschau (Retail-Charaktere) gibt es keine Gilde.
 const guild = config.guild && !preview ? (demo ? buildDemoGuild([]) : await buildGuild(live)) : null;
+// Erfolge aller bekannten Charaktere (Squad und Gilde), für die Erkennung von Account-Echos (achievementEcho).
+noteAchievements([...data.characters, ...(guild?.members ?? [])]);
 if (guild) {
   if (guildDemo) buildDemoGuild(guild.members);
   if (!demo) await localRenders(guild.members);
@@ -490,6 +492,23 @@ function achievementFits(info, c) {
   if (info.category && info.category === c.className) return true;
   const prof = achievementProfessions()[info.category];
   return !!prof && (c.professions ?? []).some((p) => p.name === prof);
+}
+
+// Echo eines Account-Erfolgs: Forever gibt manche Erfolge (Erkundung, Berufe, Klasse) jedem Charakter des Accounts,
+// ohne sie als Account-Erfolg zu kennzeichnen. Heili (Level 23) bekam so „Erforscht den Krater von Un'Goro“ mit Hammer (Level 53).
+// Das Echo erkennt man am Zeitstempel: Er steht auf der vollen Minute (Sekunde 0), der echte Erfolg eines anderen
+// Charakters folgt bis zu 2 Minuten später mit Sekunden (geprüft an 29 Paaren vom 09.11. bis 16.12.2026, Abstand 2 bis 57 Sekunden).
+// Ohne Partner im Squad oder in der Gilde bleibt der Erfolg stehen.
+function noteAchievements(chars) {
+  ctx.achievementOwners = new Map();
+  for (const c of chars) for (const [id, at] of c.achievements ?? []) {
+    if (!ctx.achievementOwners.has(id)) ctx.achievementOwners.set(id, []);
+    ctx.achievementOwners.get(id).push({ key: c.key, at });
+  }
+}
+function achievementEcho(id, at, c) {
+  if (at % 60e3) return false;
+  return (ctx.achievementOwners?.get(id) ?? []).some((o) => o.key !== c.key && o.at % 60e3 && o.at - at > 0 && o.at - at <= 120e3);
 }
 
 // Inventartypen in der Zählung des Wowhead-Modellviewers.
@@ -960,7 +979,7 @@ async function activityEvents(c, old, now, qualities) {
       if (old.achs.includes(id)) continue;
       const info = await achievementInfo(id);
       if (!info.name) out.retry.push(id);
-      else if (achievementFits(info, c)) out.push({ t: at, key: c.key, type: 'achievement', id, name: info.name, desc: info.desc, icon: info.icon });
+      else if (achievementFits(info, c) && !achievementEcho(id, at, c)) out.push({ t: at, key: c.key, type: 'achievement', id, name: info.name, desc: info.desc, icon: info.icon });
     }
   }
   return out;
