@@ -158,7 +158,7 @@
    "classId": 7,
    "rank": 1,
    "level": 34,
-   "lastLogin": 1797516702000,
+   "lastLogin": 1797577795000,
    "items": {
     "HEAD": 15134,
     "NECK": 12020,
@@ -168,7 +168,7 @@
     "LEGS": 10410,
     "FEET": 9856,
     "WRIST": 7447,
-    "HANDS": 10413,
+    "HANDS": 17721,
     "FINGER_1": 11971,
     "FINGER_2": 12010,
     "BACK": 9877,
@@ -185,7 +185,7 @@
     "LEGS": 22,
     "FEET": 36,
     "WRIST": 36,
-    "HANDS": 19,
+    "HANDS": 38,
     "FINGER_1": 37,
     "FINGER_2": 37,
     "BACK": 38,
@@ -224,7 +224,7 @@
     "LEGS": "Gamaschen des Giftzahns",
     "FEET": "Bogenschützen-Stiefel der Macht",
     "WRIST": "Schildwachenarmschienen des Gorillas",
-    "HANDS": "Handschuhe des Giftzahns",
+    "HANDS": "Handschuhe des Altvaters",
     "FINGER_1": "Amethystband des Gorillas",
     "FINGER_2": "Moorring des Gorillas",
     "BACK": "Zauberhexerumhang des Gorillas",
@@ -273,7 +273,8 @@
     12010,
     9877,
     937,
-    280604
+    280604,
+    17721
    ]
   },
   "pavel-plattenpapst": {
