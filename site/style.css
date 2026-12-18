@@ -336,35 +336,27 @@ body:has(.loadout.swapping) .wowhead-tooltip { visibility: hidden !important; }
 .dcell .bar { display: block; height: 4px; margin-top: auto; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
 .dcell .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--cls) 70%, #000), var(--cls)); box-shadow: 0 0 10px var(--cls); }
 
-/* Leveling */
-/* Fortschritt als Balken am unteren Rand in Klassenfarbe, voller Balken mit Haken */
+/* Dungeons */
 
-.route-head span { font: 500 10px var(--mono); color: var(--dim); letter-spacing: .12em; text-transform: uppercase; }
-.route { display: flex; flex-direction: column; }
-.route-head, .route-row { display: grid; grid-template-columns: 70px minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; }
-.route-head { padding: 0 16px 8px; border-bottom: 1px solid var(--line); }
-.route-row { padding: 16px; border-bottom: 1px solid var(--line); align-items: start; }
-.route-row:last-child { border-bottom: 0; }
-.route-more { display: block; margin: 14px auto 0; }
-.route-row .lv { font: 800 24px/1 var(--display); color: var(--muted); padding-top: 2px; }
-.route-row.now .lv { color: var(--accent-text); }
 /* Spaltenweise wie die übrigen Listen, sortiert nach Level (die Spanne steht rechts). */
-.place-list { columns: 190px; column-gap: 20px; min-width: 0; }
+.place-list { columns: 220px; column-gap: 24px; min-width: 0; }
 .place-list > * { break-inside: avoid; }
-.place { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 3px 0; font-size: 13px; font-weight: 600; color: var(--text); border-bottom: 1px dotted transparent; transition: .15s; }
+.place { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 4px 0; font-size: 13px; font-weight: 600; color: var(--text); transition: .15s; }
 a.place:hover { color: var(--accent-text); }
 .place .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* Der Tipp trägt ein Badge und bricht darum lieber um, statt den Namen zu kürzen. */
-.place.next .nm { white-space: normal; line-height: 1.25; }
+/* Tipp und Haken tragen ein Badge, der Name bricht darum lieber um, statt gekürzt zu werden. */
+.place:is(.next, .done) .nm { white-space: normal; line-height: 1.25; }
 .place .rg { font: 500 11px var(--mono); color: var(--dim); }
-.place .fd { width: 6px; height: 6px; flex: none; align-self: center; border-radius: 50%; background: var(--dim); }
-.place .fd.a { background: #4d8bff; }
-.place .fd.h { background: #ff4d4d; }
-.place.next { margin: 0 -8px; padding: 3px 8px; border-radius: 6px; color: var(--accent-text); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
-.place.next em { flex: none; font: 600 9px var(--mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.place em { flex: none; font: 600 9px var(--mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; }
+.place.next { margin: 0 -8px; padding: 4px 8px; border-radius: 6px; color: var(--accent-text); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.place.next em { color: var(--accent-text); }
 .place.next .rg { color: color-mix(in srgb, var(--accent-text) 70%, var(--dim)); }
-.place-list.single { columns: auto; }
-.route-row .none { font: 500 11px var(--mono); color: var(--dim); }
+/* Erledigt: Haken in Grün, der Name tritt etwas zurück. Offen und schon überholt: blass. */
+.place.done { color: var(--muted); }
+.place.done em { color: #5ad17a; }
+.place.past { opacity: .45; }
+.dungeon-raids { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 24px; align-items: baseline; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.dungeon-raids .lbl { font: 500 10px var(--mono); color: var(--dim); letter-spacing: .12em; text-transform: uppercase; }
 
 /* Talente */
 .talents { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
@@ -567,7 +559,7 @@ a.task.hot:hover { background: color-mix(in srgb, var(--accent) 25%, transparent
    Klassenfarbe, wenn das Element einem Charakter gehört, sonst der Akzent.
    Die Charakter-Kachel folgt derselben Regel, behält aber ihren eigenen 2px-Rahmen.
    Große Karten (Session, Loadout) haben keine Oberkante, nur den Rahmen wie die übrigen Abschnitte. */
-.recap-row, .route-row.now, .ev-session { --hl: var(--accent); }
+.recap-row, .ev-session { --hl: var(--accent); }
 .prep-col, .ttree { --hl: var(--cls); }
 .ttree.empty { --hl: var(--dim); }
 
@@ -579,12 +571,12 @@ a.task.hot:hover { background: color-mix(in srgb, var(--accent) 25%, transparent
   background: linear-gradient(180deg, color-mix(in srgb, var(--hl) 6%, transparent), transparent 90px), rgba(255,255,255,.02);
 }
 
-.grow, .route-row.now, .ev-session { position: relative; }
-.grow::before, .route-row.now::before, .ev-session::before {
+.grow, .ev-session { position: relative; }
+.grow::before, .ev-session::before {
   content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
   background: var(--hl); box-shadow: 0 0 10px var(--hl);
 }
-.route-row.now, .ev-session { background: linear-gradient(90deg, color-mix(in srgb, var(--hl) 8%, transparent), transparent 70%); }
+.ev-session { background: linear-gradient(90deg, color-mix(in srgb, var(--hl) 8%, transparent), transparent 70%); }
 /* In der Aktivität sitzt die Leiste im Spaltenabstand, damit die Uhrzeiten bündig bleiben. */
 .ev-session { border-radius: 6px; }
 .ev-session::before { left: -10px; }
@@ -611,7 +603,6 @@ a.task.hot:hover { background: color-mix(in srgb, var(--accent) 25%, transparent
   .drow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dlabel { grid-column: 1 / -1; }
   .talent-list { padding-left: 0; }
-  .route-head { display: none; }
   .recap-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .recap-loot { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .recap-loot .recap-label { margin-bottom: 12px; }
@@ -619,13 +610,7 @@ a.task.hot:hover { background: color-mix(in srgb, var(--accent) 25%, transparent
   /* Bei ungerader Zahl nimmt die letzte Session die ganze Breite, so bleibt kein leeres Feld. */
   .recap-older > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .grow { break-inside: avoid; }
-  .route-row { grid-template-columns: 70px minmax(0, 1fr); gap: 10px 16px; }
-  .route-row > :not(.lv) { grid-column: 2; }
-  /* Ohne Kopfzeile: Zonen und Dungeons mit eigener Beschriftung. */
-  .route-row .lv { white-space: nowrap; }
-  .route-row .route-raids { display: none; }
-  .place-list[data-label]::before { content: attr(data-label); display: block; column-span: all; font: 500 10px var(--mono); color: var(--dim); letter-spacing: .12em; text-transform: uppercase; }
-  .place-list[data-label="Dungeons"] { margin-top: 6px; }
+  .dungeon-raids { grid-template-columns: minmax(0, 1fr); }
   /* Prep als Mauerwerk: Karten laufen spaltenweise und behalten ihre eigene Höhe, so entstehen keine Lücken. */
   .prep { display: block; columns: 3; column-gap: 10px; margin-bottom: -10px; }
   .prep-col { break-inside: avoid; margin-bottom: 10px; }
@@ -696,8 +681,6 @@ a.task.hot:hover { background: color-mix(in srgb, var(--accent) 25%, transparent
   .dcell { padding: 10px 12px; }
   .dcell b { font-size: 20px; }
 
-  .route-row { padding: 12px 4px 12px 12px; grid-template-columns: 44px minmax(0, 1fr); gap: 8px 12px; }
-  .route-row .lv { font-size: 18px; white-space: nowrap; }
   .place-list { columns: auto; }
   .place.next em { display: none; }
   .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
@@ -717,15 +700,15 @@ a.task.hot:hover { background: color-mix(in srgb, var(--accent) 25%, transparent
 /* Abschnitte gleiten beim Scrollen ins Bild, die Zeilen darin folgen gestaffelt. */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
-.reveal.in :is(.route-row, .ev, .grow, .recap-row, .prep-col) { animation: rise .5s both; }
-.reveal.in :is(.route-row, .ev, .grow, .recap-row, .prep-col):nth-child(2) { animation-delay: .05s; }
-.reveal.in :is(.route-row, .ev, .grow, .recap-row, .prep-col):nth-child(3) { animation-delay: .1s; }
-.reveal.in :is(.route-row, .ev, .grow, .recap-row, .prep-col):nth-child(4) { animation-delay: .15s; }
-.reveal.in :is(.route-row, .ev, .grow, .recap-row, .prep-col):nth-child(5) { animation-delay: .2s; }
-.reveal.in :is(.route-row, .ev, .grow, .recap-row, .prep-col):nth-child(6) { animation-delay: .25s; }
-.reveal.in :is(.route-row, .ev, .grow, .recap-row, .prep-col):nth-child(n+7) { animation-delay: .3s; }
+.reveal.in :is(.place, .ev, .grow, .recap-row, .prep-col) { animation: rise .5s both; }
+.reveal.in :is(.place, .ev, .grow, .recap-row, .prep-col):nth-child(2) { animation-delay: .05s; }
+.reveal.in :is(.place, .ev, .grow, .recap-row, .prep-col):nth-child(3) { animation-delay: .1s; }
+.reveal.in :is(.place, .ev, .grow, .recap-row, .prep-col):nth-child(4) { animation-delay: .15s; }
+.reveal.in :is(.place, .ev, .grow, .recap-row, .prep-col):nth-child(5) { animation-delay: .2s; }
+.reveal.in :is(.place, .ev, .grow, .recap-row, .prep-col):nth-child(6) { animation-delay: .25s; }
+.reveal.in :is(.place, .ev, .grow, .recap-row, .prep-col):nth-child(n+7) { animation-delay: .3s; }
 /* Nach dem ersten Einblenden (settled, app.js) erscheinen neu aufgebaute Zeilen ohne Animation. Sonst blinken beim Aufklappen auch die alten. */
-.reveal.in.settled :is(.route-row, .ev, .grow, .recap-row, .prep-col) { animation: none; }
+.reveal.in.settled :is(.place, .ev, .grow, .recap-row, .prep-col) { animation: none; }
 /* Bis die Daten da sind, bleibt alles unter dem Kopf unsichtbar (body.ready, app.js). Was man schon sieht, springt dann nicht mehr. */
 body:not(.ready) main > :not(.hero), body:not(.ready) .foot { visibility: hidden; }
 
@@ -990,3 +973,10 @@ body.lust .brand-logo { filter: drop-shadow(0 0 14px #ff2a3d); animation: lust-l
 @media (max-width: 400px) {
   .gtable th button { letter-spacing: .04em; }
 }
+
+/* Ruhmeshalle unter den Sessions: dieselben Karten wie die Auszeichnungen einer Session. */
+.hall { margin-top: 10px; padding: 0 22px 16px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.hall .recap-label { border-top: 0; }
+.hall .award { cursor: help; }
+.hall-n { font: 500 12px var(--mono); color: var(--dim); }
+@media (max-width: 560px) { .hall { padding: 0 16px 14px; } }

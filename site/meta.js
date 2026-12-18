@@ -1,26 +1,20 @@
-// Spielwissen für die abgeleiteten Ansichten (Berufe, Zonen, Dungeons, Klassenaufgaben).
+// Spielwissen für die abgeleiteten Ansichten (Berufe, Dungeons, Raids, Klassenaufgaben).
 // Alles bezieht sich auf WoW Forever: 9 Klassen (Krieger, Paladin, Jäger, Schurke, Priester, Schamane,
 // Magier, Hexenmeister, Druide), Level 60. Paladin und Schamane gibt es in beiden Fraktionen.
-// Stand Forever 1.60.1 (geprüft am 08.11.2026): neue Zonen, Dungeons und Raids aus Wowhead Forever (IDs) und
+// Stand Forever 1.60.1 (geprüft am 08.11.2026): Dungeons und Raids aus Wowhead Forever (IDs) und
 // den Leveling-Guides (Stufen). Stufen ohne offizielle Angabe sind als unbestätigt markiert.
 
 window.META = (() => {
-  // Todesritter, Mönch, Dämonenjäger und Rufer gibt es in Forever nicht. Sie bleiben nur für die
-  // Farben der aktuellen Retail-Testcharaktere in der Liste.
   const CLASSES = {
     1: { name: 'Krieger', color: '#C69B6D' },
     2: { name: 'Paladin', color: '#F48CBA' },
     3: { name: 'Jäger', color: '#AAD372' },
     4: { name: 'Schurke', color: '#FFF468' },
     5: { name: 'Priester', color: '#F0F0FF' },
-    6: { name: 'Todesritter', color: '#FF3A5E' },
     7: { name: 'Schamane', color: '#2E8FFF' },
     8: { name: 'Magier', color: '#3FC7EB' },
     9: { name: 'Hexenmeister', color: '#8788EE' },
-    10: { name: 'Mönch', color: '#00FF98' },
     11: { name: 'Druide', color: '#FF7C0A' },
-    12: { name: 'Dämonenjäger', color: '#A330C9' },
-    13: { name: 'Rufer', color: '#33937F' },
   };
 
   const PROFESSIONS = {
@@ -32,34 +26,7 @@ window.META = (() => {
 
   const PRIMARY_PROFESSIONS = ['Alchemie', 'Schmiedekunst', 'Verzauberkunst', 'Ingenieurskunst', 'Kräuterkunde', 'Lederverarbeitung', 'Bergbau', 'Kürschnerei', 'Schneiderei'];
 
-  // Fraktion: A = Allianz, H = Horde, N = beide.
-  // Wir spielen Horde: Allianz-Gebiete und -Dungeons stehen nicht in der Liste.
-  const ZONES = [
-    { name: 'Durotar', id: 14, min: 1, max: 10, f: 'H' },
-    // Forever: Startgebiet der Himmelsgeborenen.
-    { name: 'Die Insel Zephras', id: 16593, min: 1, max: 12, f: 'N' },
-    { name: 'Mulgore', id: 215, min: 1, max: 10, f: 'H' }, { name: 'Tirisfal', id: 85, min: 1, max: 10, f: 'H' },
-    { name: 'Brachland', id: 17, min: 10, max: 25, f: 'H' },
-    { name: 'Silberwald', id: 130, min: 10, max: 20, f: 'H' },
-    { name: 'Steinkrallengebirge', id: 406, min: 15, max: 27, f: 'N' }, { name: 'Ashenvale', id: 331, min: 18, max: 30, f: 'N' },
-    { name: 'Vorgebirge von Hillsbrad', id: 267, min: 20, max: 30, f: 'N' }, { name: 'Tausend Nadeln', id: 400, min: 25, max: 35, f: 'N' },
-    { name: 'Alteracgebirge', id: 36, min: 30, max: 40, f: 'N' },
-    { name: 'Arathihochland', id: 45, min: 30, max: 40, f: 'N' }, { name: 'Desolace', id: 405, min: 30, max: 40, f: 'N' },
-    // Forever: Flusslande laut Blizzard Mitte 30 bis Mitte 40. Shen'dralas zwischen Mulgore und Desolace, Stufe aus der Beta (unbestätigt).
-    { name: 'Flusslande', id: 16591, min: 36, max: 44, f: 'N' }, { name: "Shen'dralas", id: 16651, min: 38, max: 43, f: 'N' },
-    { name: 'Schlingendorntal', id: 33, min: 30, max: 45, f: 'N' }, { name: 'Marschen von Dustwallow', id: 15, min: 35, max: 45, f: 'N' },
-    { name: 'Ödland', id: 3, min: 35, max: 45, f: 'N' }, { name: 'Sümpfe des Elends', id: 8, min: 35, max: 45, f: 'N' },
-    { name: 'Feralas', id: 357, min: 40, max: 50, f: 'N' }, { name: 'Tanaris', id: 440, min: 40, max: 50, f: 'N' },
-    { name: 'Hinterland', id: 47, min: 40, max: 50, f: 'N' }, { name: 'Sengende Schlucht', id: 51, min: 43, max: 50, f: 'N' },
-    { name: 'Azshara', id: 16, min: 45, max: 55, f: 'N' }, { name: 'Verwüstete Lande', id: 4, min: 45, max: 55, f: 'N' },
-    { name: "Un'Goro-Krater", id: 490, min: 48, max: 55, f: 'N' }, { name: 'Teufelswald', id: 361, min: 48, max: 55, f: 'N' },
-    { name: 'Brennende Steppe', id: 46, min: 50, max: 58, f: 'N' }, { name: 'Westliche Pestländer', id: 28, min: 51, max: 58, f: 'N' },
-    { name: 'Östliche Pestländer', id: 139, min: 53, max: 60, f: 'N' }, { name: 'Winterspring', id: 618, min: 55, max: 60, f: 'N' },
-    { name: 'Silithus', id: 1377, min: 55, max: 60, f: 'N' },
-    // Forever: Berg Hyjal nach Archimonde, Stufe laut Fanseiten (unbestätigt).
-    { name: 'Hyjal', id: 616, min: 55, max: 60, f: 'N' },
-  ];
-
+  // Fraktion: H = Horde, N = beide. Wir spielen Horde: Allianz-Dungeons stehen nicht in der Liste.
   const DUNGEONS = [
     { name: 'Ragefireabgrund', id: 2437, min: 13, max: 18, f: 'H' },
     // Forever: neun neue Dungeons. Die Halle der Thanen liegt unter Ironforge (Allianz) und fehlt deshalb.
@@ -135,8 +102,8 @@ window.META = (() => {
     Cooking: { 75: 3102, 150: 3413, 225: 18260 }, 'First Aid': { 75: 3274, 150: 7924, 225: 10846 },
   };
 
-  // Die Leveling-Route zeigt Zonen und Dungeons in dieser Reihenfolge.
-  for (const list of [ZONES, DUNGEONS]) list.sort((a, b) => a.min - b.min || a.max - b.max);
+  // Der Abschnitt Dungeons zeigt sie in dieser Reihenfolge.
+  DUNGEONS.sort((a, b) => a.min - b.min || a.max - b.max);
 
-  return { CLASSES, PROFESSIONS, PRIMARY_PROFESSIONS, ZONES, DUNGEONS, RAIDS, LEVEL_HOURS, XP_TO_NEXT, ROLES, CLASS_TASKS, PROF_RANKS, PROF_RANK_SPELLS };
+  return { CLASSES, PROFESSIONS, PRIMARY_PROFESSIONS, DUNGEONS, RAIDS, LEVEL_HOURS, XP_TO_NEXT, ROLES, CLASS_TASKS, PROF_RANKS, PROF_RANK_SPELLS };
 })();

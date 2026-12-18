@@ -9,20 +9,16 @@ Blizzard aktualisiert ein Profil erst nach dem Logout, häufiger abzufragen brin
 
 | Datei | Zweck |
 |---|---|
-| `config.json` | Region, Sprache, Namespaces, Charakterliste, Forever-Einstellungen (`forever`) |
+| `config.json` | Region, Sprache, Namespaces, Charakterliste, Gilde, Session-Baseline |
 | `scripts/fetch.mjs` | Abruf der API, schreibt `site/data.json`, Verlauf, Sessions und Aktivitäts-Feed, wandelt die 2D-Renders in WebP um |
-| `scripts/config.mjs` | Wählt ab dem Starttag die Forever-Einstellungen |
-| `scripts/switch-forever.mjs` | Übernimmt die Forever-Einstellungen fest in `config.json` (`npm run switch-forever`) |
-| `scripts/preview.mjs` | Vorschau bis zum Start: simulierte Classic-Werte und Showcase-Verlauf |
 | `scripts/build-talents.mjs` | Baut `site/talents.json` mit den Forever-Talentbäumen aus der Battle.net API (`npm run build-talents`) |
 | `scripts/mirror-models.mjs` | Spiegelt die 3D-Modelldateien von Wowhead nach `site/modelviewer/` |
 | `scripts/model-proxy.mjs` | Lokaler Proxy für 3D-Tests ohne Spiegelung |
 | `site/` | Die Seite (HTML, CSS, JS ohne Build-Schritt) |
 | `site/renders/` | 2D-Renders der Charaktere als WebP, schreibt `fetch.mjs` (mit `sharp`, nicht im Repo) |
-| `site/vote/` | Abstimmung über den Wappenrock, beendet am 12.12.2026: nur noch ein Hinweis mit Link zur Show, die 15 Designs in `designs.json`, Vorschaubilder in `wappen/` |
+| `site/vote/` | Abstimmung über den Wappenrock, beendet am 12.12.2026: nur noch ein Hinweis mit Link zur Show. Die 15 Designs in `designs.json` und die Vorschaubilder in `wappen/` braucht die Show |
 | `site/reveal/` | Modenschau zum Ergebnis der Wappen-Abstimmung, Daten aus `scripts/reveal-daten.py` (`ergebnis.json`, erst zur Bekanntgabe im Repo) |
 | `vote-wappen/` | Eigene Wappenröcke für den 3D-Viewer (Meta-Dateien und Texturen) und vier Animationsdateien der Show, die das Spiegeln nicht erfasst; die Action kopiert alles in den 3D-Spiegel |
-| `vote-api/`, `docker-compose.yml` | API für die Abstimmung (Port 8088), auf dem Pi seit 14.12. abgeschaltet; Tests mit `python3 -m unittest discover vote-api` |
 | `site/sw.js` | Service Worker: hält 3D-Modelldateien und Renders dauerhaft im Browser |
 | `site/sounds/` | Bloodlust-Sound des Schamanen (Wowhead, Datei 568812, als MP3) |
 | `site/sounds/workers/` | Arbeiter-Stimmen aus Warcraft III, deutsch: Peon, Acolyte und Peasant (aus [Old German Voice Lines](https://www.hiveworkshop.com/threads/old-german-voice-lines-alte-deutsche-voice-lines.371972/), als MP3) |
@@ -103,65 +99,40 @@ Lokal mit Testdaten: `node scripts/fetch.mjs --guild-demo` holt die echten Mitgl
 So zeigen Squad und Gilde dieselben Charaktere zum Vergleich. Dazu kommen Beispiel-Feeds für beide Seiten. `data/` bleibt unberührt. `node scripts/fetch.mjs --demo` erzeugt eine Gilde ganz ohne API.
 Danach `node scripts/mirror-models.mjs` für 3D.
 
-## Umstellung auf Forever
+## Spielversion
 
-Der Namespace wählt die Spielversion. Bis zum Start von Forever läuft die Seite mit Retail (`profile-eu`, `static-eu`).
-
-Die Werte für Forever stehen in `config.json` im Block `forever`. Ab dem Starttag (`launch`, 00:00 UTC) nutzt die Action
-sie von selbst. `forever.switchAt` (z. B. `"2026-11-04T17:00:00+01:00"`) legt bei Bedarf einen genauen Zeitpunkt fest.
-
-Vor dem Start prüfen:
-
-- `forever.namespaces` zeigt auf `profile-forever-eu` und `static-forever-eu` (seit dem Start in der API, Region „CAMWOW Europa“, Patch 1.60.1)
-- `forever.characters` mit den neuen Charakteren füllen. Bleibt die Liste leer, gilt die normale Charakterliste.
-- `forever.modelEnv` steht auf `live`. Der Classic-Viewer von Wowhead fragt Modelle als `.mo3` an, Wowhead liefert sie aber nur noch als `.m2` (geprüft am 08.11.2026). Der Live-Viewer zeigt die Forever-Charaktere richtig.
+`config.json` nennt die Spielversion (`era: "classic"` für Forever) und die Namespaces `profile-forever-eu` und `static-forever-eu`
+(Region „CAMWOW Europa“). `modelEnv` steht auf `live`: Der Classic-Viewer von Wowhead fragt Modelle als `.mo3` an, Wowhead liefert sie aber nur noch als `.m2` (geprüft am 08.11.2026).
 
 Wechselt die Spielversion (`era`), verschiebt die Action Verlauf, Sessions und Feed nach `data/archive/` und beginnt neu.
-Alte Retail-Daten zu gleichnamigen Charakteren werden nicht weiter angezeigt.
-
-Lokal lässt sich die Umstellung vorab mit `node scripts/fetch.mjs --forever` testen. Nach dem Start übernimmt
-`npm run switch-forever` die Werte fest in `config.json` und entfernt den Block `forever`.
-
-## Vorschau bis zum Start
-
-Bis zum Start zeigt die Seite unsere Retail-Charaktere als Classic-Charaktere. Das steuert `simulate` in `config.json`
-(`"levels": [25, 27]`). Echt bleiben Name, Klasse, Volk, Gilde, Aussehen, Ausrüstung und letzter Login. Simuliert sind:
-
-- **Level:** fest je Name zwischen 25 und 27
-- **Talente:** feste Leveling-Builds je Baum (`BUILDS` in `preview.mjs`), gültig nach Reihen und Voraussetzungen. Bäume ohne Build füllt das Skript von oben nach unten.
-- **Berufe:** nur Classic-Berufe, Fortschritt auf 150 umgerechnet
-- **Werte und Itemlevel:** passend zum Level, Qualität der Items eine Stufe tiefer
-- **Showcase:** sieben gemeinsame Abende in den letzten zwei Wochen mit Level-Ups, Items, Berufen und Sessions. Daraus kommen Aktivität,
-  „Level pro Session“ und der letzte Login. Der Showcase landet nur in `site/`, nie in `data/`.
-
-Die Vorschau läuft als eigene Spielversion `preview`. Feed, Sessions und Verlauf aus Retail wandern beim ersten Lauf nach `data/archive/`.
-Echte Änderungen (neue Items, Berufe) erscheinen zusätzlich zum Showcase in der Aktivität.
-Am Starttag setzt der Block `forever` die Vorschau ab (`"simulate": null`).
+Die Vorschau vor dem Start (Retail-Charaktere als Classic simuliert) und die Umstellung zum Start (Block `forever`) sind seit dem 18.12.2026 entfernt, sie liegen im Git-Verlauf.
 
 ## Sessions, Feed und Talente
 
 - **Sessions:** Die API kennt keine Spielzeit, nur den letzten Logout. Loggen sich mindestens 4 Charaktere (bei kleinerer Gruppe alle)
   innerhalb von 3 Stunden aus, zählt das als gemeinsame Session. Erkannt wird sie eine Stunde nach dem letzten Logout.
-  **Baseline:** `sessionBaseline` im Block `forever` der `config.json` zählt Sessions, die vor der Erkennung lagen (Profile erst ab Level 10
+  **Baseline:** `sessionBaseline` in `config.json` zählt Sessions, die vor der Erkennung lagen (Profile erst ab Level 10
   sichtbar): `count` Sessions mit zusammen `levels` Level. Sessions, die vor `until` enden, setzen nur den Stand und zählen nicht doppelt.
   Stand 08.11.2026: 2 Sessions, Level 1 bis 10, bis 09.11.2026 06:00. Die erste erkannte Session ist dann Session 3.
-  „Level pro Session“ rechnet die Baseline mit, solange es weniger als 10 erkannte Sessions gibt.
 - **Aktivität:** Jeder Abruf wird mit dem vorigen verglichen. Level-Ups bekommen den Zeitpunkt des Logouts, in dem sie
   passiert sind. Neue Items erscheinen ab Qualität „selten“. Grüne Items zählen nur in „Letzte Session“.
   Neue Erfolge erscheinen mit ihrem genauen Zeitpunkt, ohne Punkte. Das Profil nennt die Erfolge nur englisch, Name, Beschreibung
   und Icon kommen deutsch aus den Spieldaten von Forever (`/data/wow/achievement`, `/data/wow/media/achievement`), nur für neue Erfolge.
   Der erste Lauf nach der Umstellung legt nur den Stand fest, ohne Ereignisse.
+  Echos von Account-Erfolgen fallen weg (`achievementEcho` in `fetch.mjs`): Forever gibt Erkundungs-, Berufs- und Klassenerfolge jedem Charakter
+  des Accounts. Das Echo steht auf der vollen Minute, der echte Erfolg eines anderen Charakters folgt bis zu 2 Minuten später mit Sekunden.
   Die Liste zeigt die letzten 3 Tage mit Ereignissen, ältere Tage klappt „Vorherigen Tag zeigen“ auf (auf der Gildenseite ebenso).
 - **Letzte Session:** Je Session eine Karte mit neuen Items (ab grün), Fortschritt auf dem Weg bis 60, Berufspunkten und Level pro Char.
   Dazu bis zu vier Auszeichnungen (z. B. Größtes Upgrade, Loot-Goblin, Licht aus). Die Werte je Spieler hält die Session in `stats` fest.
-  Der Knopf „Teilen“ öffnet WhatsApp mit fertigem Text und Link.
+  Darunter die **Ruhmeshalle** (`hallHtml`): alle Auszeichnungen aller Sessions zusammengezählt, je Auszeichnung der Spitzenreiter und der Zweite, der Tooltip nennt alle.
 - **Loadout:** startet eingeklappt. Ein Klick auf eine Kachel klappt es für diesen Charakter auf, ein zweiter Klick auf dieselbe Kachel klappt es ein.
   Kopf, Levelfortschritt, Kennzahlen, Werte (aus `/statistics`), Berufe und bei Jägern die Begleiter (aus `/hunter-pets`, der aktive vorne, die im Stall blass), darunter Ausrüstung und Talentbäume.
   Werte, Berufe und Begleiter nutzen dieselben Bausteine wie das Gilden-Detail (`statRows`, `profRows`, `petRows` in `app.js`).
   Der Levelfortschritt zeigt die XP im Level (`experience` aus dem Profil, Stand beim Logout) gegen die Classic-Tabelle `XP_TO_NEXT` in `meta.js` (`xpBarHtml`, auch im Gilden-Detail).
   Die Kennzahl „Leere Slots“ zählt alle leeren Slots, ohne Schildhand. Eine leere Schildhand erscheint auch nicht als Karte (Zweihandwaffe, Jäger).
-  Item-Namen dürfen zwei Zeilen haben. Vor der ersten gemeinsamen Session zeigt die Kopfzahl „Gemeinsame Sessions“ statt „Level pro Session“.
-- **Kopfzahlen Squad:** Level pro Session, Ø Level (Mitte) und Spielzeit bis 60. Auf dem Handy stehen die drei in einer Reihe.
+  Item-Namen dürfen zwei Zeilen haben.
+- **Kopfzahlen Squad:** Level bis Reittier (Level 40, der niedrigste Charakter zählt, Spielzeit im Tooltip; ab 40 die Zahl der gemeinsamen Sessions),
+  Ø Level (Mitte) und Spielzeit bis 60. Auf dem Handy stehen die drei in einer Reihe.
 - **Crafting:** Was der Squad füreinander herstellen kann, nur aus gelernten Rezepten (`known_recipes` aller Berufe).
   Der Abruf holt zu jedem Rezept das Ergebnis aus den Spieldaten (`buildCrafts`, `recipeInfo` in `fetch.mjs`, Ablage `data/recipes.json`).
   - **Ausrüstung:** Die Seite vergleicht die Werte mit dem Item im Slot (`craftUpgrades` in `app.js`). Jeder Wert hat ein Gewicht je Spielweise
@@ -189,7 +160,10 @@ Am Starttag setzt der Block `forever` die Vorschau ab (`"simulate": null`).
   `/data/wow/quest`. Mit `--guild-demo` bekommen die Beispiel-Charaktere Teile der echten Questlogs und einen Testverlauf.
 - **Beute aus Dungeons:** vorerst weggelassen. Geprüft am 08.11.2026, mit der API nicht möglich. Forever hat noch kein Dungeon-Journal
   (`journal-instance` ist leer), und die Classic-Beute aus dem Retail-Journal gibt es in Forever nicht (0 von 158 Items).
-- **Leveling:** Eingeklappt zeigt die Route nur die Stufen, in denen jemand aus der Gruppe steht, und die Stufe danach.
+- **Dungeons:** alle Dungeons der Horde nach Level, darunter die Raids (`renderDungeons` in `app.js`). Erledigt (grüner Haken mit Zahl der Quests)
+  ist ein Dungeon, wenn der Squad dort mindestens 2 Quests abgeschlossen hat, jede von mindestens der Hälfte der Gruppe (`dungeonProgress`).
+  Liegt die Gruppe schon über dem Dungeon, reicht 1 Quest. Dungeon-Quests tragen in den Spieldaten den Namen des Dungeons als Zone.
+  Der Tooltip nennt die Quests. „Als Nächstes“ markiert den besten offenen Dungeon für die Gruppe, offene Dungeons unter dem Level der Gruppe stehen blass.
 - **Bühne der Modelle:** Hinter Kachel und Gilden-Detail pulsiert ein Schein in Klassenfarbe, Glühwürmchen steigen langsam auf und flackern
   (`stageFxHtml` in `app.js`, `.stage-fx` in `style.css`). Ein Runenkreis am Boden war im Test, er fällt weg: Die Modelle stehen je nach Größe
   unterschiedlich hoch, ein Kreis macht das sichtbar. Alles bewegt sich nur per `transform` und `opacity`.
@@ -206,11 +180,10 @@ Am Starttag setzt der Block `forever` die Vorschau ab (`"simulate": null`).
   und meldet Talente im selben Feld. Ein gewählter Rang ist nie höher als der Höchstrang des Talents.
   Bis 760 px stehen die Bäume zum Wischen nebeneinander, zuerst sichtbar ist der Baum mit den meisten Punkten.
   Der Forever-Rechner von Wowhead kodiert Builds anders als der Classic-Rechner. Der Link „Talentrechner“ öffnet darum den Rechner der Klasse ohne Build.
-- **Wowhead:** Links und Tooltips zeigen auf Wowhead Forever (`forever.wowhead: "forever"`, Pfad `/forever/de/`).
-- **Spielwissen:** `meta.js` folgt Forever 1.60.1 (Stand 08.11.2026): neue Zonen (Insel Zephras, Flusslande, Shen'dralas, Hyjal),
-  neun neue Dungeons (ohne die Halle der Thanen, sie liegt auf Allianz-Seite), die Raids Barrow Deeps und Hyjalgipfel (nach Onyxias Hort),
+- **Wowhead:** Links und Tooltips zeigen auf Wowhead Forever (`wowhead: "forever"`, Pfad `/forever/de/`).
+- **Spielwissen:** `meta.js` folgt Forever 1.60.1 (Stand 08.11.2026): neun neue Dungeons (ohne die Halle der Thanen, sie liegt auf Allianz-Seite), die Raids Barrow Deeps und Hyjalgipfel (nach Onyxias Hort),
   Buffs ohne Talentpflicht (Segen der Könige, Göttlicher Willen, verbessertes Mal der Wildnis) und neue Lehrer-Zauber für Priester und Schamanen.
-  IDs stammen aus Wowhead Forever, Stufen aus den Leveling-Guides. Shen'dralas und Hyjal haben noch keine offizielle Stufe.
+  IDs stammen aus Wowhead Forever, Stufen aus den Leveling-Guides.
 
 ## Effekte
 
@@ -218,7 +191,6 @@ Die Charakterkacheln erscheinen, sobald `data.json` geladen ist. Sessions, Aktiv
 
 - **Band:** Das schräge Band mit laufenden Streifen ist das Stilmittel der Seite (`burst()` in `app.js`). Beim Start zeigen alle
   3D-Kacheln sofort „Loading“. Das fertige Modell ersetzt den Balken. Schlägt der Aufbau fehl, erscheint der 2D-Render.
-- **Forever-Start:** Zum Start und einmal am Starttag läuft „Forever ist live“ über die Seite. `?live` zeigt das Band vorab.
 - **Charakterwechsel:** Ein Klick auf eine Kachel startet sofort das Namensband und scrollt zum Loadout. Das Loadout baut während
   des Bands neu auf und wird sichtbar, wenn das Band ausläuft.
 - **Einblenden:** Die Abschnitte gleiten beim Scrollen ins Bild. Zahlen stehen sofort fest, ohne Hochzählen.

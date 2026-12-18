@@ -7,7 +7,7 @@ const BAND_TEX = '<i class="band-tex" aria-hidden="true"></i>';
 // Das Namensband startet sofort beim Klick und deckt den Aufbau des Loadouts ab.
 const SWAP_MS = 1700;
 
-const state = { data: null, talents: {}, sessions: null, feed: { events: [] }, questLog: [], feedDays: 3, routeAll: false, craft: { who: null, dir: 'to', all: false }, recapIdx: null, chars: [], selected: null, use3d: true, tileViewers: [] };
+const state = { data: null, talents: {}, sessions: null, feed: { events: [] }, questLog: [], feedDays: 3, craft: { who: null, dir: 'to', all: false }, recapIdx: null, chars: [], selected: null, use3d: true, tileViewers: [] };
 
 let pref3d = null;
 // Das Loadout startet eingeklappt. Erst ein Klick auf eine Kachel wählt einen Charakter (select).
@@ -72,7 +72,7 @@ async function init() {
     return;
   }
 
-  // Feste Reihenfolge wie in config.json (characters bzw. forever.characters).
+  // Feste Reihenfolge wie in config.json (characters).
   state.chars = [...state.data.characters];
 
   const d = state.data;
@@ -86,10 +86,9 @@ async function init() {
 
   // Jeder Abschnitt einzeln abgesichert (safe): Ein Fehler lässt die übrigen stehen.
   [setupNav, setup3dToggle, renderKpis, renderTiles, renderCrafts, renderQuests, renderLoadout,
-    renderRecap, renderPrep, renderRoute, renderFeed, setupReveal].forEach((fn) => safe(fn));
+    renderRecap, renderPrep, renderDungeons, renderFeed, setupReveal].forEach((fn) => safe(fn));
   // Erst jetzt wird der Inhalt sichtbar. So springt beim Laden nichts (siehe style.css, body.ready).
   document.body.classList.add('ready');
-  safe(startCountdown);
   safe(setupBloodlust);
 
   const sessionsReady = sessionsPromise.then((sessions) => {
@@ -194,66 +193,45 @@ function setup3dToggle() {
 function renderKpis() {
   const ok = state.chars.filter((c) => c.level);
   document.getElementById('kpis').innerHTML = [
-    tempoKpi(),
+    mountKpi(ok),
     avgKpi(ok),
     hoursKpi(ok),
   ].join('');
 }
 
-// Durchschnittslevel der Gruppe, wie auf der Gildenseite. Vor dem Start (Retail-Charaktere) zählt es nicht.
+// Durchschnittslevel der Gruppe, wie auf der Gildenseite.
 function avgKpi(chars) {
-  if (!chars.length || state.data.era === 'retail') return kpi('?', 'Ø Level', 'txt');
+  if (!chars.length) return kpi('?', 'Ø Level', 'txt');
   return kpi(fmtDec(chars.reduce((s, c) => s + c.level, 0) / chars.length), 'Ø Level');
 }
 
-function launchTime() { return state.data.launch ? new Date(`${state.data.launch}T00:00:00`).getTime() : null; }
+// Genaues Level mit dem Fortschritt im Level (XP aus dem Profil), z. B. 33,4.
+function exactLevel(c) {
+  const need = M.XP_TO_NEXT[c.level];
+  return c.level + (need && c.xp ? Math.min(c.xp / need, 0.99) : 0);
+}
 
-// Zum Start läuft das Forever-Band über die Seite. Am Starttag sieht es jeder Besucher einmal, mit ?live auch vorab.
-function startCountdown() {
-  const launch = launchTime();
-  if (!launch) return;
-  const live = () => {
-    if (Date.now() >= launch) try { localStorage.setItem('forever-live', '1'); } catch {}
-    burst('Forever ist live', { dur: 3600 });
-  };
-  let seen = false;
-  try { seen = localStorage.getItem('forever-live') === '1'; } catch {}
-  const since = Date.now() - launch;
-  if (new URLSearchParams(location.search).has('live') || (since >= 0 && since < 864e5 && !seen)) setTimeout(live, 900);
-  if (since >= 0) return;
-
-  // Bleibt die Seite über den Start offen, springt die Kennzahl auf „Tag 1“.
-  const timer = setInterval(() => {
-    if (Date.now() < launch) return;
-    clearInterval(timer);
-    renderKpis();
-    live();
-  }, 15000);
+// Reittier: Ab Level 40 gibt es Reiten und das erste Reittier, das große Ziel der Gruppe.
+// Die Gruppe spielt zusammen, also zählt der niedrigste Charakter. Sind alle über 40, zählt die Kennzahl die Sessions.
+function mountKpi(chars) {
+  if (!chars.length) return kpi('?', 'Level bis Reittier', 'txt');
+  const lo = Math.min(...chars.map(exactLevel));
+  if (lo >= 40) {
+    const total = (state.sessions?.list ?? []).length + (state.sessions?.baseline?.count ?? 0);
+    return kpi(state.sessions ? String(total) : '…', 'Gemeinsame Sessions', state.sessions ? '' : 'txt');
+  }
+  // Die Spielzeit bis 40 steht im Tooltip, im Text wäre die Zeile zu lang.
+  const hours = Math.max(1, Math.round(hoursAt(40) - hoursAt(lo)));
+  return kpi(String(40 - Math.floor(lo)), 'Level bis Reittier').replace('<div class="kpi', `<div title="etwa ${hours} Stunden Spielzeit" class="kpi`);
 }
 
 // Spielstunden bis Level 60 laut Referenzkurve. Die Gruppe spielt zusammen, also zählt der niedrigste Charakter.
-// Vor dem Start (Retail-Charaktere über 60) zeigt die Zahl die volle Strecke ab Level 1.
 function hoursKpi(chars) {
-  const preStart = state.data.era === 'retail';
   // Ohne Charakter mit Daten (z. B. nur Platzhalter) gilt Level 1.
-  const level = preStart || !chars.length ? 1 : Math.min(...chars.map((c) => c.level));
+  const level = chars.length ? Math.min(...chars.map(exactLevel)) : 1;
   const left = Math.max(0, hoursAt(60) - hoursAt(level));
-  if (!preStart && left === 0) return kpi('60', 'Alle auf Max-Level');
-  return kpi(`~${Math.round(left)} h`, preStart ? 'Spielzeit bis 60' : 'Noch bis Level 60');
-}
-
-// Tempo: durchschnittlicher Level-Zuwachs je gemeinsamer Session (letzte 10 Sessions).
-// Die Baseline (Sessions vor der Erkennung, config sessionBaseline) zählt mit, solange es weniger als 10 erkannte Sessions gibt.
-function tempoKpi() {
-  if (!state.sessions) return kpi('…', 'Level pro Session', 'txt');
-  const list = (state.sessions.list ?? []).slice(-10);
-  const base = list.length < 10 ? state.sessions.baseline : null;
-  const count = list.length + (base?.count ?? 0);
-  const total = (state.sessions.list ?? []).length + (state.sessions.baseline?.count ?? 0);
-  // Vor der ersten gemeinsamen Session gibt es kein Tempo. Die Kennzahl zählt dann die Sessions.
-  if (!count) return kpi('0', 'Gemeinsame Sessions', 'txt');
-  const avg = (list.reduce((s, x) => s + x.gain, 0) + (base?.levels ?? 0)) / count;
-  return kpi(fmtDec(avg), `Level pro Session · ${total}×`);
+  if (left === 0) return kpi('60', 'Alle auf Max-Level');
+  return kpi(`~${Math.round(left)} h`, 'Noch bis Level 60');
 }
 
 // Anteil der Spielzeit bis 60 in Prozent, laut Referenzkurve.
@@ -1423,7 +1401,7 @@ function renderRecap() {
       <span class="recap-row-top"><b>Session ${x.nr}</b><span class="mono">${fmtDay(x.end)}</span></span>
       <span class="mono recap-sum">${plural(x.items.length, 'Item', 'Items')}${aw ? ` · ${aw.title} ${esc(aw.who.map(charName).join(', '))}` : ''}</span>
     </button>`;
-  }).join('')}</div>` : '');
+  }).join('')}</div>` : '') + hallHtml(list);
 
   // Datum und Schluss der gezeigten Session stehen oben rechts im Kopf des Abschnitts.
   const end = sessionEnd(s);
@@ -1475,6 +1453,34 @@ function recapCardHtml(s, list) {
       <b>${a.who.map((k) => `<span style="color:${classColor(charByKey(k))}">${esc(charName(k))}</span>`).join(', ')}</b>${awardDetail(a)}</div>`).join('')}</div>` : ''}
     </div>${lootHtml}</div>
   </article>`;
+}
+
+// Ruhmeshalle: alle Auszeichnungen aller Sessions zusammengezählt. Je Auszeichnung steht vorne, wer sie am häufigsten
+// bekommen hat (bei Gleichstand alle), der Tooltip nennt alle. Reihenfolge wie in awards().
+function hallHtml(list) {
+  const tally = new Map();
+  for (const s of list) for (const a of awards(s, list)) {
+    if (!tally.has(a.title)) tally.set(a.title, new Map());
+    const t = tally.get(a.title);
+    for (const k of a.who) t.set(k, (t.get(k) ?? 0) + 1);
+  }
+  if (!tally.size) return '';
+  const order = ['Größtes Upgrade', 'Loot-Goblin', 'Berufs-Streber', 'Licht aus', 'Fluchtwagen', 'Pechvogel', 'Epischer Moment', 'Umskiller'];
+  const rank = (t) => (order.includes(t) ? order.indexOf(t) : order.length);
+  const cards = [...tally].sort(([a], [b]) => rank(a) - rank(b)).map(([title, t]) => {
+    const all = [...t].sort(([ka, a], [kb, b]) => b - a || charName(ka).localeCompare(charName(kb), 'de'));
+    const best = all[0][1];
+    const lead = all.filter(([, n]) => n === best);
+    const rest = all.slice(lead.length).slice(0, 1).map(([k, n]) => `${charName(k).split(' ')[0]} ${n}×`).join(' · ');
+    const tip = [title, ...all.map(([k, n]) => `${charName(k)}: ${n}×`)].join('\n');
+    // Mehr als drei gleichauf: nur die Zahl, die Namen stehen im Tooltip.
+    const names = lead.length > 3 ? `${lead.length} gleichauf` : lead.map(([k]) => `<span style="color:${classColor(charByKey(k))}">${esc(charName(k).split(' ')[0])}</span>`).join(', ');
+    const sub = rest ? `dann ${esc(rest)}` : lead.length > 3 ? 'Namen im Tooltip' : lead.length > 1 ? 'gleichauf' : 'sonst niemand';
+    return `<div class="award" tabindex="0" data-tip-plain data-tip="${esc(tip)}"><span class="aw-title">${title}</span>
+      <b>${names} <span class="hall-n">${best}×</span></b>
+      <small>${sub}</small></div>`;
+  });
+  return `<div class="hall"><div class="recap-label">Ruhmeshalle · ${plural(list.length, 'Session', 'Sessions')}</div><div class="awards">${cards.join('')}</div></div>`;
 }
 
 // Unterzeile einer Auszeichnung. Beim größten Upgrade: das neue Item als Link mit Wowhead-Tooltip.
@@ -1603,86 +1609,68 @@ function prepTasks(c, range, trained = false) {
 }
 
 // ---------------------------------------------------------------------------
-// Leveling-Route (Forever-Zonen und -Dungeons aus meta.js)
+// Dungeons (aus meta.js) nach Level, mit Haken für erledigte Dungeons und einem Tipp für den nächsten.
 
-function renderRoute() {
+// Erledigt ist ein Dungeon, wenn der Squad dort mindestens 2 Quests abgeschlossen hat, jede von mindestens der Hälfte
+// der Gruppe. Liegt die Gruppe schon über dem Dungeon, reicht 1 Quest. Eine einzelne Quest zählt sonst nicht:
+// „Eine unheilige Allianz“ gehört zu den Hügeln von Razorfen, man bekommt sie aber im Kral.
+// Dungeon-Quests tragen in den Spieldaten den Namen des Dungeons als Zone (questInfo.z). Gleiche Titel zählen einmal (Questreihen).
+function dungeonProgress(chars) {
+  const info = state.data.questInfo ?? {};
+  const names = new Set(M.DUNGEONS.map((d) => d.name));
+  const byZone = new Map();
+  for (const c of chars) for (const id of new Set(c.quests?.done ?? [])) {
+    const q = info[id];
+    if (!q?.z || !names.has(q.z)) continue;
+    if (!byZone.has(q.z)) byZone.set(q.z, new Map());
+    const titles = byZone.get(q.z);
+    if (!titles.has(q.t)) titles.set(q.t, new Set());
+    titles.get(q.t).add(c.key);
+  }
+  const need = Math.ceil(chars.length / 2);
+  const lo = chars.length ? Math.min(...chars.map((c) => c.level)) : 0;
+  const out = new Map();
+  for (const d of M.DUNGEONS) {
+    const quests = [...(byZone.get(d.name) ?? new Map())].filter(([, who]) => who.size >= need).map(([t]) => t).sort((a, b) => a.localeCompare(b, 'de'));
+    out.set(d, { quests, done: quests.length >= 2 || (quests.length >= 1 && lo > d.max) });
+  }
+  return out;
+}
+
+function renderDungeons() {
   const ok = state.chars.filter((c) => c.level);
-  const classicLevels = state.data.era !== 'retail';
-  const bands = [[1, 10], [10, 20], [20, 30], [30, 40], [40, 50], [50, 60]];
-  const inBand = (c, a, b) => c.level >= a && (c.level < b || (b === 60 && c.level <= 60));
-
   const lvs = ok.map((c) => c.level);
   const lo = Math.min(...lvs), hi = Math.max(...lvs);
-  document.getElementById('route-note').textContent = !classicLevels ? 'AB FOREVER-START · VORSCHAU'
-    : !lvs.length ? '' : lo === hi ? `Gruppe LV ${lo}` : `Gruppe LV ${lo} bis ${hi}`;
+  const prog = dungeonProgress(ok);
+  const doneCount = [...prog.values()].filter((p) => p.done).length;
+  document.getElementById('dungeons-note').textContent = `${doneCount} von ${M.DUNGEONS.length} erledigt`;
 
-  // Tipp: je Spalte der beste Ort für die ganze Gruppe. Bewertet nach Spielern im Levelbereich,
+  // Tipp: der beste noch offene Dungeon für die ganze Gruppe. Bewertet nach Spielern im Levelbereich,
   // bei Gleichstand nach dem Abstand der Mitten. Spieler dürfen 2 Level unter dem Minimum liegen.
   const forAll = (x) => ok.every((c) => c.level >= x.min - 2 && c.level <= x.max);
   const inside = (x) => ok.filter((c) => c.level >= x.min && c.level <= x.max).length;
   const gap = (x) => Math.abs((x.min + x.max) / 2 - (lo + hi) / 2);
-  const best = (list) => list.filter(forAll).sort((x, y) => inside(y) - inside(x) || gap(x) - gap(y))[0];
-  // Steht die Gruppe schon in einer Zone (offene Quests), bleibt sie der Tipp, solange das Level passt.
-  // Zonen, die nicht über ihre Stufe hinausgehen (Brachland: Silberwald), fallen als Tipp ganz weg.
-  const inZone = classicLevels ? currentZone(ok) : null;
-  const zoneTip = inZone && lo <= inZone.max ? inZone : best(inZone ? M.ZONES.filter((z) => z.max > inZone.max) : M.ZONES);
-  const tips = new Set(classicLevels && ok.length ? [zoneTip, best(M.DUNGEONS)].filter(Boolean) : []);
+  const tip = ok.length ? M.DUNGEONS.filter((d) => !prog.get(d).done && forAll(d)).sort((x, y) => inside(y) - inside(x) || gap(x) - gap(y))[0] : null;
 
   // Ohne Wowhead-ID (neuer Raid ohne Eintrag) steht der Ort ohne Link.
-  const place = (x, range, mark = false) => {
-    const next = mark && tips.has(x);
-    const inner = `<i class="fd ${x.f === 'A' ? 'a' : x.f === 'H' ? 'h' : ''}"></i><span class="nm">${esc(x.name)}</span>${next ? `<em>${x === inZone ? 'Aktuell' : 'Als Nächstes'}</em>` : ''}<span class="rg">${range}</span>`;
+  const place = (x, cls, tag, range, title) => {
+    const inner = `<span class="nm">${esc(x.name)}</span>${tag}<span class="rg">${range}</span>`;
     return x.id
-      ? `<a class="place${next ? ' next' : ''}" title="${esc(x.name)}" href="${wh(state.data.wowhead || 'classic', `zone=${x.id}`)}" target="_blank" rel="noopener">${inner}</a>`
-      : `<span class="place">${inner}</span>`;
+      ? `<a class="place${cls}" title="${esc(title)}" href="${wh(state.data.wowhead || 'classic', `zone=${x.id}`)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<span class="place${cls}" title="${esc(title)}">${inner}</span>`;
   };
-
-  const rows = bands.map(([a, b]) => {
-    const here = classicLevels && ok.some((c) => inBand(c, a, b));
-    // Markiert wird nur in der Stufe der Gruppe, dort steht der Tipp vorne in seiner Liste.
-    const tipFirst = (x, y) => (here ? tips.has(y) - tips.has(x) : 0);
-    const zones = M.ZONES.filter((z) => z.min >= a - 5 && z.min < b && z.max > a).sort(tipFirst);
-    const dungeons = M.DUNGEONS.filter((d) => d.min >= a && d.min < b).sort(tipFirst);
-    return `<div class="route-row ${here ? 'now' : ''}">
-      <span class="lv">${a}-${b}</span>
-      <div class="place-list" data-label="Zonen">${zones.map((z) => place(z, `${z.min}-${z.max}`, here)).join('')}</div>
-      <div class="place-list single" data-label="Dungeons">${dungeons.length ? dungeons.map((d) => place(d, `${d.min}-${d.max}`, here)).join('') : '<span class="none">keine</span>'}</div>
-    </div>`;
-  });
-  const at60 = classicLevels && ok.some((c) => c.level >= 60);
-  rows.push(`<div class="route-row ${at60 ? 'now' : ''}">
-    <span class="lv">60</span>
-    <div class="place-list" data-label="Raids">${M.RAIDS.map((r) => place({ ...r, f: 'N' }, `${r.size} Sp.`)).join('')}</div>
-    <span class="none route-raids">Raids</span>
-  </div>`);
-
-  // Eingeklappt zeigt die Route nur die Stufen, in denen jemand aus der Gruppe steht, und die Stufe danach.
-  // Stufen hinter der Gruppe fallen weg, auch zwischen zwei weit auseinander liegenden Charakteren.
-  const now = rows.map((r, i) => (r.includes('route-row now') ? i : -1)).filter((i) => i >= 0);
-  const keep = now.length ? new Set([...now, Math.min(rows.length - 1, now.at(-1) + 1)]) : new Set(rows.keys());
-  const hidden = rows.length - keep.size;
-  const visible = state.routeAll ? rows : rows.filter((_, i) => keep.has(i));
-  const el = document.getElementById('route');
-  el.innerHTML = `<div class="route">
-      <div class="route-head"><span>Level</span><span>Zonen</span><span>Dungeons</span></div>
-      ${visible.join('')}
-    </div>
-    ${hidden ? `<button type="button" class="chip-btn route-more">${state.routeAll ? 'Nur aktuelle Stufen zeigen' : `Ganze Route zeigen · ${plural(hidden, 'weitere Stufe', 'weitere Stufen')}`}</button>` : ''}`;
-  el.querySelector('.route-more')?.addEventListener('click', () => { state.routeAll = !state.routeAll; renderRoute(); });
+  const dungeon = (d) => {
+    const p = prog.get(d);
+    // Blass: offen, aber die Gruppe ist schon darüber hinaus.
+    const cls = p.done ? ' done' : d === tip ? ' next' : ok.length && lo > d.max ? ' past' : '';
+    const tag = p.done ? `<em>✓ ${plural(p.quests.length, 'Quest', 'Quests')}</em>` : d === tip ? '<em>Als Nächstes</em>' : '';
+    const title = p.quests.length ? `${d.name}: ${p.quests.join(', ')}` : d.name;
+    return place(d, cls, tag, `${d.min}-${d.max}`, title);
+  };
+  document.getElementById('dungeons-list').innerHTML = `<div class="place-list dungeon-list">${M.DUNGEONS.map(dungeon).join('')}</div>
+    <div class="dungeon-raids"><span class="lbl">Raids ab 60</span><div class="place-list">${M.RAIDS.map((r) => place(r, '', '', `${r.size} Sp.`, r.name)).join('')}</div></div>`;
 }
 
-// Aktuelle Zone der Gruppe: die Zone mit den meisten offenen Quests im Questlog aller Charaktere.
-// Erst ab 5 offenen Quests, damit ein einzelner Auftrag aus einer anderen Zone nicht zählt.
-function currentZone(chars) {
-  const info = state.data.questInfo ?? {};
-  const count = new Map();
-  for (const c of chars) for (const id of c.quests?.open ?? []) {
-    const z = M.ZONES.find((x) => x.name === info[id]?.z);
-    if (z) count.set(z, (count.get(z) ?? 0) + 1);
-  }
-  const [zone, n] = [...count].sort((a, b) => b[1] - a[1])[0] ?? [];
-  return n >= 5 ? zone : null;
-}
 
 // ---------------------------------------------------------------------------
 // Aktivität: Level-Ups, neue Items, Berufe, Gilde und gemeinsame Sessions, neueste zuerst
