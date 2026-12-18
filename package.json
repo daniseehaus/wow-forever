@@ -6,7 +6,6 @@
     "fetch": "node scripts/fetch.mjs",
     "mirror": "node scripts/mirror-models.mjs",
     "proxy": "node scripts/model-proxy.mjs",
-    "switch-forever": "node scripts/switch-forever.mjs",
     "build-talents": "node scripts/build-talents.mjs",
     "build-icons": "node scripts/build-icons.mjs"
   },

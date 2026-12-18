@@ -4,56 +4,42 @@
   "region": "eu",
   "locale": "de_DE",
   "maxLevel": 60,
-  "era": "preview",
-  "simulate": {
-    "levels": [25, 27]
-  },
+  "era": "classic",
   "modelEnv": "live",
   "namespaces": {
-    "profile": "profile-eu",
-    "static": "static-eu"
+    "profile": "profile-forever-eu",
+    "static": "static-forever-eu"
   },
-  "wowhead": "",
-  "guild": { "name": "Geilbleiber", "tabardDisplay": 9950150 },
-  "forever": {
-    "namespaces": {
-      "profile": "profile-forever-eu",
-      "static": "static-forever-eu"
-    },
-    "maxLevel": 60,
-    "era": "classic",
-    "wowhead": "forever",
-    "modelEnv": "live",
-    "sessionBaseline": { "count": 2, "levels": 9, "until": "2026-11-09T06:00:00+01:00" },
-    "characters": [
-      { "name": "Wladimir", "surname": "Klatschko" },
-      { "name": "Heili", "surname": "Kabel" },
-      { "name": "Zukk", "surname": "Sturmzüngler" },
-      { "name": "Pavel", "surname": "Plattenpapst" },
-      { "name": "Orkward", "surname": "Orkbert" }
-    ],
-    "simulate": null
+  "wowhead": "forever",
+  "guild": {
+    "name": "Geilbleiber",
+    "tabardDisplay": 9950150
   },
   "characters": [
     {
-      "realm": "Blackmoore",
-      "name": "Gluzanda"
+      "name": "Wladimir",
+      "surname": "Klatschko"
     },
     {
-      "realm": "Blackmoore",
-      "name": "Lizli"
+      "name": "Heili",
+      "surname": "Kabel"
     },
     {
-      "realm": "Blackmoore",
-      "name": "Muhrice"
+      "name": "Zukk",
+      "surname": "Sturmzüngler"
     },
     {
-      "realm": "Thrall",
-      "name": "Donbratzo"
+      "name": "Pavel",
+      "surname": "Plattenpapst"
     },
     {
-      "realm": "Blackmoore",
-      "name": "Stevyfox"
+      "name": "Orkward",
+      "surname": "Orkbert"
     }
-  ]
+  ],
+  "sessionBaseline": {
+    "count": 2,
+    "levels": 9,
+    "until": "2026-11-09T06:00:00+01:00"
+  }
 }

@@ -4,17 +4,12 @@
 //   node scripts/fetch.mjs          echte Daten (braucht BLIZZARD_CLIENT_ID und BLIZZARD_CLIENT_SECRET)
 //   node scripts/fetch.mjs --demo   Beispieldaten ohne API, zum lokalen Testen der Seite
 //   node scripts/fetch.mjs --config andere.json   andere Konfiguration nutzen
-//   node scripts/fetch.mjs --forever   Forever-Einstellungen schon vor dem Start nutzen (zum Testen)
 //   node scripts/fetch.mjs --guild-demo   echte Daten, die Gilde mit Beispiel-Mitgliedern auf 15 aufgefüllt,
 //                                         der Squad mit denselben Test-Charakteren (zum Vergleich)
 //
 // Gilde: Die Mitglieder kommen aus der Mitgliederliste der API (Roster), config.guild nennt nur den Namen.
 // Der Abruf schreibt site/guild.json und hält Beitritte, Austritte und die Aktivität wie im Squad
 // (Level-Ups, Items, Berufe, Erfolge) in data/guild-feed.json fest.
-//
-// Vorschau: Mit config.simulate wandelt der Abruf die echten Retail-Charaktere in Classic-Charaktere um
-// (Level, Talentbäume, Berufe, Werte, Itemlevel) und ergänzt einen Showcase-Verlauf für Aktivität und Sessions.
-// So zeigt die Seite bis zum Start ein Bild wie in Forever. Details in preview.mjs.
 //
 // Optional: PREVIOUS_DATA_URL zeigt auf die zuletzt veröffentlichte data.json.
 // Schlägt ein Charakter fehl, bleibt dann sein letzter bekannter Stand erhalten.
@@ -24,15 +19,12 @@
 // hält Änderungen wie Level-Ups und neue Items in data/feed.json fest.
 // Das passiert nur in der GitHub Action.
 //
-// Ab dem Starttag (config.launch) gelten die Werte aus config.forever. Wechselt dabei die Spielversion
-// (era), wandern Verlauf, Sessions und Feed nach data/archive/ und beginnen neu.
+// Wechselt die Spielversion (config.era), wandern Verlauf, Sessions und Feed nach data/archive/ und beginnen neu.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { resolveConfig } from './config.mjs';
-import { simulateClassic } from './preview.mjs';
 
 const root = new URL('../', import.meta.url);
 const outFile = new URL('site/data.json', root);
@@ -47,7 +39,7 @@ loadDotEnv(new URL('.env', root));
 
 const configArg = process.argv.indexOf('--config');
 const configFile = configArg > -1 ? process.argv[configArg + 1] : 'config.json';
-const config = resolveConfig(JSON.parse(await readFile(new URL(configFile, root), 'utf8')), process.argv.includes('--forever'));
+const config = JSON.parse(await readFile(new URL(configFile, root), 'utf8'));
 const demo = process.argv.includes('--demo');
 const guildDemo = process.argv.includes('--guild-demo');
 const era = config.era ?? 'classic';
@@ -55,8 +47,7 @@ const era = config.era ?? 'classic';
 const ctx = {};
 
 const live = demo ? null : await buildLive();
-const preview = live && config.simulate ? simulateClassic(live, config.simulate, classicRole) : null;
-const data = demo ? buildDemo() : preview?.data ?? live;
+const data = demo ? buildDemo() : live;
 await mkdir(new URL('site/', root), { recursive: true });
 if (!demo) await localRenders(data.characters);
 if (ctx.api) {
@@ -66,8 +57,8 @@ if (ctx.api) {
 }
 await writeFile(outFile, JSON.stringify(data, null, 2) + '\n');
 
-// Gilde: eigene Datei, eigener Feed. In der Vorschau (Retail-Charaktere) gibt es keine Gilde.
-const guild = config.guild && !preview ? (demo ? buildDemoGuild([]) : await buildGuild(live)) : null;
+// Gilde: eigene Datei, eigener Feed.
+const guild = config.guild ? (demo ? buildDemoGuild([]) : await buildGuild(live)) : null;
 // Erfolge aller bekannten Charaktere (Squad und Gilde), für die Erkennung von Account-Echos (achievementEcho).
 noteAchievements([...data.characters, ...(guild?.members ?? [])]);
 if (guild) {
@@ -82,17 +73,15 @@ if (guild) {
 await saveItemLevels();
 const history = demo ? {} : await updateHistory(data);
 await writeFile(new URL('site/history.json', root), JSON.stringify(history) + '\n');
-// In der Vorschau stammen die Sessions nur aus dem Showcase, der Feed aus Showcase und echten Änderungen.
-const sessions = demo ? {} : preview ? { list: preview.showcase.sessions } : await updateSessions(data);
+const sessions = demo ? {} : await updateSessions(data);
 // Baseline: gemeinsame Sessions vor der Erkennung (config sessionBaseline). Die Seite zählt sie mit, zeigt aber keine Karte dafür.
 const baseline = config.sessionBaseline ? { count: config.sessionBaseline.count ?? 0, levels: config.sessionBaseline.levels ?? 0 } : null;
 // Den Verlauf der Logouts (seen) braucht nur die Erkennung, nicht die Seite.
 const { seen, ...sessionsPublic } = sessions;
 await writeFile(new URL('site/sessions.json', root), JSON.stringify({ ...sessionsPublic, baseline }) + '\n');
 // Mit --guild-demo zeigt die Aktivität Beispiele und die echten Erfolge der echten Charaktere.
-const feed = demo ? demoFeed(data) : guildDemo ? await withAchievements(demoFeed(data), data) : await updateFeed(data, preview ? {} : sessions);
-const events = preview ? [...preview.showcase.events, ...feed.events].sort((a, b) => a.t - b.t) : feed.events;
-await writeFile(new URL('site/feed.json', root), JSON.stringify({ era: feed.era, events }) + '\n');
+const feed = demo ? demoFeed(data) : guildDemo ? await withAchievements(demoFeed(data), data) : await updateFeed(data, sessions);
+await writeFile(new URL('site/feed.json', root), JSON.stringify({ era: feed.era, events: feed.events }) + '\n');
 // Quest-Verlauf: wer wann welche Quest abgeschlossen hat. Grundlage für „Verpasst“ im Abschnitt Quests.
 const questLog = demo ? { events: [] } : guildDemo ? demoQuestLog(data) : await updateQuestLog(data, history);
 await writeFile(new URL('site/quest-log.json', root), JSON.stringify({ events: questLog.events }) + '\n');
