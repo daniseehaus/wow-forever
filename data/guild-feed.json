@@ -731,7 +731,7 @@
    "classId": 2,
    "rank": 1,
    "level": 57,
-   "lastLogin": 1797578473000,
+   "lastLogin": 1797612028000,
    "items": {
     "HEAD": 13073,
     "NECK": 13085,
@@ -793,7 +793,8 @@
     61998,
     855,
     854,
-    62032
+    62032,
+    62356
    ],
    "names": {
     "HEAD": "Mugthols Helm",
@@ -8216,6 +8217,15 @@
    "ilvl": 58,
    "prev": 52,
    "prevName": "Tückische Lederstulpen"
+  },
+  {
+   "t": 1797607868000,
+   "key": "lokk-eidlöter",
+   "type": "achievement",
+   "id": 62356,
+   "name": "Erkundet den Hyjal",
+   "desc": "Erkundet den Hyjal und deckt die unbekannten Bereiche der Weltkarte auf.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/409547.jpg"
   },
   {
    "t": 1797609555000,
