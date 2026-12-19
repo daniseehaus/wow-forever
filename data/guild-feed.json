@@ -1366,8 +1366,8 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 22,
-   "lastLogin": 1797696237000,
+   "level": 23,
+   "lastLogin": 1797705948000,
    "items": {
     "HEAD": 21525,
     "SHOULDER": 4251,
@@ -1375,7 +1375,7 @@
     "WAIST": 4249,
     "LEGS": 5961,
     "FEET": 2315,
-    "WRIST": 9777,
+    "WRIST": 15331,
     "HANDS": 7285,
     "BACK": 14149,
     "MAIN_HAND": 15444
@@ -1387,7 +1387,7 @@
     "WAIST": 25,
     "LEGS": 23,
     "FEET": 20,
-    "WRIST": 19,
+    "WRIST": 23,
     "HANDS": 24,
     "BACK": 18,
     "MAIN_HAND": 18
@@ -1399,17 +1399,17 @@
     "WAIST": "Dunkler Ledergürtel",
     "LEGS": "Dunkle Lederhose",
     "FEET": "Graue Lederstiefel",
-    "WRIST": "Banditen-Armschienen der Willenskraft",
+    "WRIST": "Zänkergelenkbänder des Wolfs",
     "HANDS": "Behände Lederhandschuhe",
     "BACK": "Unterirdisches Cape",
     "MAIN_HAND": "Stab von Orgrimmar"
    },
    "profs": {
     "Alchemy": 85,
-    "Herbalism": 96,
+    "Herbalism": 104,
     "Cooking": 36,
     "Fishing": 23,
-    "First Aid": 67
+    "First Aid": 75
    },
    "achs": [
     728,
@@ -1436,7 +1436,8 @@
     9777,
     7285,
     21525,
-    4251
+    4251,
+    15331
    ]
   },
   "erwin-elemental": {
@@ -8392,6 +8393,21 @@
    "ilvl": 63,
    "prev": 45,
    "prevName": "Blutmeisterring"
+  },
+  {
+   "t": 1797705948000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 22,
+   "to": 23,
+   "max": false
+  },
+  {
+   "t": 1797705948000,
+   "key": "freddie-muhrcury",
+   "type": "prof",
+   "name": "First Aid",
+   "skill": 75
   }
  ]
 }
