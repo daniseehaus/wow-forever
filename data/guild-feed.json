@@ -733,44 +733,44 @@
    "surname": "Eidlöter",
    "classId": 2,
    "rank": 1,
-   "level": 58,
-   "lastLogin": 1797692272000,
+   "level": 59,
+   "lastLogin": 1797707422000,
    "items": {
-    "HEAD": 11124,
-    "NECK": 13085,
-    "SHOULDER": 287014,
+    "HEAD": 10379,
+    "NECK": 12036,
+    "SHOULDER": 10390,
     "SHIRT": 6125,
     "CHEST": 275832,
-    "WAIST": 281262,
+    "WAIST": 16723,
     "LEGS": 21316,
     "FEET": 275003,
-    "WRIST": 11917,
+    "WRIST": 10391,
     "HANDS": 21318,
     "FINGER_1": 17768,
     "FINGER_2": 275831,
     "TRINKET_1": 270225,
     "TRINKET_2": 276744,
     "BACK": 19121,
-    "MAIN_HAND": 275742,
+    "MAIN_HAND": 276335,
     "TABARD": 5976
    },
    "ilvls": {
-    "HEAD": 55,
-    "NECK": 51,
-    "SHOULDER": 46,
+    "HEAD": 61,
+    "NECK": 62,
+    "SHOULDER": 63,
     "SHIRT": 1,
     "CHEST": 57,
-    "WAIST": 55,
+    "WAIST": 58,
     "LEGS": 55,
     "FEET": 45,
-    "WRIST": 55,
+    "WRIST": 60,
     "HANDS": 58,
     "FINGER_1": 49,
     "FINGER_2": 58,
     "TRINKET_1": 51,
     "TRINKET_2": 55,
     "BACK": 51,
-    "MAIN_HAND": 59,
+    "MAIN_HAND": 60,
     "TABARD": 1
    },
    "profs": {
@@ -798,22 +798,22 @@
     62356
    ],
    "names": {
-    "HEAD": "Helm des Banns",
-    "NECK": "Halsschmuck des Horizonts",
-    "SHOULDER": "Kriegsplattenschulterstücke von Krol'Dok",
+    "HEAD": "Kommandanten-Helm des Gorillas",
+    "NECK": "Granithalskette des Gorillas",
+    "SHOULDER": "Hyperionschulterstücke des Gorillas",
     "SHIRT": "Muskelprotzharnisch",
     "CHEST": "Krähenfedertunika",
-    "WAIST": "Kristallgesprenkelter Taillenschutz",
+    "WAIST": "Gürtel des Lichts",
     "LEGS": "Gamaschen des Ursa",
     "FEET": "Treter des Worgbinders",
-    "WRIST": "Shizzles Mündungswischlappen",
+    "WRIST": "Hyperionunterarmschienen der Magie",
     "HANDS": "Handschuhe des Erdenwächters",
     "FINGER_1": "Ring der Waldsaat",
     "FINGER_2": "Hochfederarmreif",
     "TRINKET_1": "Juwel des Wachbefehlshabers",
     "TRINKET_2": "Zarlas Knabberbeutel",
     "BACK": "Umhang des tiefen Waldlands",
-    "MAIN_HAND": "Dämonenschreckenklinge",
+    "MAIN_HAND": "Polierte Schneide der Verdammniswache",
     "TABARD": "Gildenwappenrock"
    },
    "seen": [
@@ -891,7 +891,13 @@
     21316,
     21318,
     275831,
-    275742
+    275742,
+    10379,
+    12036,
+    10390,
+    16723,
+    10391,
+    276335
    ]
   },
   "wladimir-klatschko": {
@@ -1367,7 +1373,7 @@
    "classId": 11,
    "rank": 1,
    "level": 23,
-   "lastLogin": 1797705948000,
+   "lastLogin": 1797707438000,
    "items": {
     "HEAD": 21525,
     "SHOULDER": 4251,
@@ -1405,7 +1411,7 @@
     "MAIN_HAND": "Stab von Orgrimmar"
    },
    "profs": {
-    "Alchemy": 85,
+    "Alchemy": 113,
     "Herbalism": 104,
     "Cooking": 36,
     "Fishing": 23,
@@ -8408,6 +8414,27 @@
    "type": "prof",
    "name": "First Aid",
    "skill": 75
+  },
+  {
+   "t": 1797707422000,
+   "key": "lokk-eidlöter",
+   "type": "level",
+   "from": 58,
+   "to": 59,
+   "max": false
+  },
+  {
+   "t": 1797707422000,
+   "key": "lokk-eidlöter",
+   "type": "item",
+   "id": 16723,
+   "name": "Gürtel des Lichts",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132500.jpg",
+   "slot": "Taille",
+   "ilvl": 58,
+   "prev": 55,
+   "prevName": "Kristallgesprenkelter Taillenschutz"
   }
  ]
 }
