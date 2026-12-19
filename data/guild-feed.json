@@ -22,7 +22,7 @@
    "classId": 5,
    "rank": 0,
    "level": 33,
-   "lastLogin": 1797634143000,
+   "lastLogin": 1797702455000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -545,7 +545,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797685572000,
+   "lastLogin": 1797702508000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -560,7 +560,7 @@
     "FINGER_1": 260216,
     "FINGER_2": 276396,
     "TRINKET_1": 272440,
-    "TRINKET_2": 13966,
+    "TRINKET_2": 19812,
     "BACK": 18689,
     "MAIN_HAND": 281586,
     "OFF_HAND": 12602,
@@ -581,7 +581,7 @@
     "FINGER_1": 62,
     "FINGER_2": 59,
     "TRINKET_1": 65,
-    "TRINKET_2": 63,
+    "TRINKET_2": 61,
     "BACK": 62,
     "MAIN_HAND": 60,
     "OFF_HAND": 63,
@@ -591,7 +591,7 @@
    "profs": {
     "Mining": 300,
     "Blacksmithing": 250,
-    "Cooking": 292,
+    "Cooking": 295,
     "Fishing": 1,
     "First Aid": 129
    },
@@ -634,7 +634,7 @@
     "FINGER_1": "Ouroborosring",
     "FINGER_2": "Ezras Echtheitssiegel",
     "TRINKET_1": "Griffstabilisierer des Verteidigers",
-    "TRINKET_2": "Mal der Tyrannei",
+    "TRINKET_2": "Rune der Dämmerung",
     "BACK": "Illusionsumhang",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
     "OFF_HAND": "Drakonischer Deflektor",
