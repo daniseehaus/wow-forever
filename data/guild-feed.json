@@ -1362,9 +1362,11 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 20,
-   "lastLogin": 1797682231000,
+   "level": 22,
+   "lastLogin": 1797696237000,
    "items": {
+    "HEAD": 21525,
+    "SHOULDER": 4251,
     "CHEST": 2314,
     "WAIST": 4249,
     "LEGS": 5961,
@@ -1375,6 +1377,8 @@
     "MAIN_HAND": 15444
    },
    "ilvls": {
+    "HEAD": 1,
+    "SHOULDER": 26,
     "CHEST": 24,
     "WAIST": 25,
     "LEGS": 23,
@@ -1385,6 +1389,8 @@
     "MAIN_HAND": 18
    },
    "names": {
+    "HEAD": "Grüne Wintermütze",
+    "SHOULDER": "Schultern des Hügelwächters",
     "CHEST": "Gekräftigte Lederrüstung",
     "WAIST": "Dunkler Ledergürtel",
     "LEGS": "Dunkle Lederhose",
@@ -1396,10 +1402,10 @@
    },
    "profs": {
     "Alchemy": 85,
-    "Herbalism": 87,
-    "Cooking": 31,
+    "Herbalism": 96,
+    "Cooking": 36,
     "Fishing": 23,
-    "First Aid": 48
+    "First Aid": 67
    },
    "achs": [
     728,
@@ -1424,7 +1430,9 @@
     5961,
     2315,
     9777,
-    7285
+    7285,
+    21525,
+    4251
    ]
   },
   "erwin-elemental": {
@@ -8320,6 +8328,14 @@
    "ilvl": 55,
    "prev": 52,
    "prevName": "Mugthols Helm"
+  },
+  {
+   "t": 1797696237000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 20,
+   "to": 22,
+   "max": false
   }
  ]
 }
