@@ -545,9 +545,9 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797634100000,
+   "lastLogin": 1797685572000,
    "items": {
-    "HEAD": 16727,
+    "HEAD": 16731,
     "NECK": 275736,
     "SHOULDER": 226987,
     "SHIRT": 6125,
@@ -621,7 +621,7 @@
     62016
    ],
    "names": {
-    "HEAD": "Helm des Lichts",
+    "HEAD": "Helm der Ehre",
     "NECK": "Horn von Ve'han",
     "SHOULDER": "Schulterstücke der Seelenschmiede",
     "SHIRT": "Muskelprotzharnisch",
