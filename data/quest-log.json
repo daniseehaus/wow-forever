@@ -1305,24 +1305,6 @@
  },
  "events": [
   {
-   "t": 1795093489000,
-   "key": "zukk-sturmzüngler",
-   "id": 100,
-   "lv": 22
-  },
-  {
-   "t": 1795093489000,
-   "key": "zukk-sturmzüngler",
-   "id": 63,
-   "lv": 22
-  },
-  {
-   "t": 1795093489000,
-   "key": "zukk-sturmzüngler",
-   "id": 96,
-   "lv": 22
-  },
-  {
    "t": 1795121629000,
    "key": "wladimir-klatschko",
    "id": 1824,
