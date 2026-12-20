@@ -16,6 +16,3 @@ site/quest-log.json
 # Ergebnis der Wappen-Abstimmung: erst zur Bekanntgabe committen (git add -f)
 site/reveal/ergebnis.json
 
-# Lokales Rassen-Mockup: Daten holt scripts/retail-mockup.mjs
-mockup/retail/data.json
-mockup/retail/auswahl.json
