@@ -1464,8 +1464,8 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 28,
-   "lastLogin": 1797761857000,
+   "level": 29,
+   "lastLogin": 1797780620000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
@@ -8548,6 +8548,14 @@
    "ilvl": 64,
    "prev": 60,
    "prevName": "Konstruktionshammer von Holderwild"
+  },
+  {
+   "t": 1797780620000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 28,
+   "to": 29,
+   "max": false
   }
  ]
 }
