@@ -128,6 +128,14 @@
   .sfoot button { padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px; background: rgba(22,19,15,.85); color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
   .sfoot button:hover { border-color: var(--mc); }
   .sfoot button[aria-pressed="true"] { background: var(--mc); border-color: var(--mc); color: #140f09; font-weight: 700; }
+  .editor { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  .editor .opt { display: grid; grid-template-columns: 96px 26px 1fr 26px; align-items: center; gap: 4px; font-size: 12px; }
+  .editor .opt > span { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .editor .opt button { height: 26px; border: 1px solid var(--line); border-radius: 5px; background: #1b1712; color: var(--gold); font-size: 14px; line-height: 1; cursor: pointer; padding: 0; }
+  .editor .opt button:hover { border-color: var(--gold); }
+  .editor .opt select { min-width: 0; height: 26px; border: 1px solid var(--line); border-radius: 5px; background: #1b1712; color: var(--text); font: inherit; font-size: 12px; padding: 0 4px; }
+  .editor .opt.changed > span { color: var(--gold2); }
+  .editor .hint { color: var(--dim); font-size: 11px; margin-top: 4px; }
   @media (max-width: 1350px) { .keys { display: none; } .chars button { padding: 5px 10px; } }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 70vh auto; } aside { border-left: 0; border-top: 1px solid var(--line); } .keys { display: none; } }
 </style>
@@ -153,7 +161,7 @@
   <aside>
     <div><h2>Übersicht</h2><table class="grid" id="grid"></table><div class="sum" id="sum"></div></div>
     <div><h2>Rassen</h2><div class="filter" id="filter"></div><div class="races" id="races"></div></div>
-    <div><h2>Aussehen</h2><div class="look" id="look"></div></div>
+    <div><h2>Aussehen</h2><div class="look" id="look"></div><div class="editor" id="editor"></div></div>
     <div><h2>Original im Spiel</h2><div class="ref" id="ref"></div></div>
     <div><h2>Transmog</h2><ul class="items" id="items"></ul></div>
     <div class="foot" id="foot"></div>
@@ -186,6 +194,12 @@ const FACTION = { ALLIANCE: 'Allianz', HORDE: 'Horde' };
 const factionTag = (r) => `<span class="fr">${(r.factions ?? []).map((f) => `<i class="${f}">${FACTION[f] ?? f}</i>`).join('')}</span>`;
 const SHORT = { Dwarf: 'Dw', Draenei: 'Dr', 'Lightforged Draenei': 'LF', 'Dark Iron Dwarf': 'DI', Earthen: 'Ea', 'Kul Tiran': 'KT', Orc: 'Or', Undead: 'Ud', "Mag'har Orc": 'MO', Troll: 'Tr', 'Zandalari Troll': 'ZT' };
 const custCache = new Map();
+// Eigenes Aussehen je Charakter und Rasse ('Name|Rasse' → { optionId: choiceId }), aus dem Editor. Bleibt über ein Neuladen erhalten.
+// shown merkt je Charakter die Optionen des zuletzt geladenen Modells: Der Editor zeigt sie als Startwerte.
+const custom = (() => { try { return JSON.parse(localStorage.getItem('mockup-aussehen') ?? '{}'); } catch { return {}; } })();
+const shown = {};
+const customKey = (c, r) => `${c.name}|${r.name}`;
+const saveCustom = () => localStorage.setItem('mockup-aussehen', JSON.stringify(custom));
 
 init();
 
@@ -215,6 +229,16 @@ async function init() {
   el('anims').innerHTML = ANIMS.map(([a, l]) => `<button data-a="${a}">${l}</button>`).join('');
   el('anims').onclick = (e) => { const b = e.target.closest('button'); if (b) setAnim(b.dataset.a); };
   el('look').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.h) toggleHelm(); else setLook(b.dataset.l); };
+  el('editor').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.reset) return resetCustom();
+    const sel = el('editor').querySelector(`select[data-o="${b.dataset.o}"]`);
+    if (!sel) return;
+    sel.selectedIndex = (sel.selectedIndex + +b.dataset.d + sel.options.length) % sel.options.length;
+    editOption(+b.dataset.o, +sel.value);
+  };
+  el('editor').onchange = (e) => { if (e.target.dataset.o) editOption(+e.target.dataset.o, +e.target.value); };
   el('marks').onclick = (e) => { const b = e.target.closest('button'); if (b) setMark(b.dataset.m); };
   el('filter').onclick = (e) => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); };
   el('slots').onclick = (e) => {
@@ -239,6 +263,8 @@ async function init() {
   el('foot').textContent = `Daten vom ${new Date(data.generatedAt).toLocaleString('de-DE')} · Battle.net API, 3D von Wowhead`;
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // Pfeiltasten in einer Auswahl des Editors gehören der Auswahl.
+    if (/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     const n = data.characters.length;
     if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);
@@ -277,7 +303,7 @@ function candidates(c) {
   return list.length ? list : c.races;
 }
 const canOriginal = (c, r) => isOwnRace(c, r) && !c.female;
-const lookOf = (c) => state.looks[c.name] ?? (canOriginal(c, raceOf(c)) ? 'original' : 'default');
+const lookOf = (c) => state.looks[c.name] ?? (custom[customKey(c, raceOf(c))] ? 'custom' : canOriginal(c, raceOf(c)) ? 'original' : 'default');
 function syncRace() { state.race = Math.max(0, char().races.indexOf(raceOf(char()))); }
 function savePick() { localStorage.setItem('mockup-wahl', JSON.stringify(state.pick)); }
 
@@ -318,7 +344,7 @@ function setRace(i) {
   const prevLook = state.looks[c.name];
   state.race = (i + c.races.length) % c.races.length;
   state.pick[c.name] = race().name;
-  state.looks[c.name] = canOriginal(c, race()) ? 'original' : prevLook === 'random' ? 'random' : 'default';
+  state.looks[c.name] = custom[customKey(c, race())] ? 'custom' : canOriginal(c, race()) ? 'original' : prevLook === 'random' ? 'random' : 'default';
   savePick();
   if (state.mode === 'gruppe') { renderSide(); showSlot(state.char); } else render();
 }
@@ -353,6 +379,7 @@ function setFilter(f) {
 function setLook(l) {
   const c = char();
   if (l === 'original' && !canOriginal(c, race())) return;
+  if (l === 'custom' && !custom[customKey(c, race())]) return;
   state.looks[c.name] = l;
   if (state.mode === 'gruppe') { renderSide(); showSlot(state.char); } else render();
 }
@@ -399,8 +426,10 @@ function renderSide() {
   el('look').innerHTML = (canOrig ? `<button data-l="original" aria-pressed="${look === 'original'}">Original</button>` : '')
     + `<button data-l="default" aria-pressed="${look === 'default'}">Standard</button>`
     + `<button data-l="random" aria-pressed="${look === 'random'}">Würfeln <kbd>W</kbd></button>`
+    + (custom[customKey(c, r)] ? `<button data-l="custom" aria-pressed="${look === 'custom'}">Eigenes</button>` : '')
     + `<button data-h="1" aria-pressed="${state.noHelm}">Helm ausblenden <kbd>H</kbd></button>`
-    + `<p>${state.mode === 'gruppe' ? `Gilt für ${c.name}. Helm ausblenden gilt für alle. ` : ''}${canOrig ? 'Original: Haut, Gesicht und Haare wie im Spiel.' : 'Andere Rasse: Standardaussehen oder zufällige Optionen.'}</p>`;
+    + `<p>${state.mode === 'gruppe' ? `Gilt für ${c.name}. Helm ausblenden gilt für alle. ` : ''}${canOrig ? 'Original: Haut, Gesicht und Haare wie im Spiel.' : 'Andere Rasse: Standardaussehen oder zufällige Optionen.'} Unten jede Option einzeln einstellen.</p>`;
+  renderEditor();
   el('ref').innerHTML = c.render ? `<img src="${c.render}" alt="${c.name} im Spiel"><div>${c.name}: ${c.raceName}, ${c.female ? 'weiblich' : 'männlich'}</div>` : '<div>Kein Bild</div>';
   el('items').innerHTML = c.list.map((it) => `<li><span>${it.slot}</span>${it.name}</li>`).join('');
   if (state.mode === 'gruppe') renderSlotHeads();
@@ -468,9 +497,11 @@ function clearSlots() {
 async function showSlot(ci) {
   const s = (slots[ci] ??= { viewer: null, box: null, token: 0 });
   const my = ++s.token;
-  const c = data.characters[ci], r = raceOf(c), look = lookOf(c);
-  const options = look === 'original' ? c.options : await pickOptions(r.model, look === 'random');
+  const c = data.characters[ci], r = raceOf(c);
+  const options = await resolveOptions(c, r);
   if (my !== s.token) return;
+  shown[c.name] = { race: r.name, options };
+  if (ci === state.char) renderEditor();
   if (s.viewer) { Model3D.destroy(s.viewer); s.viewer = null; }
   s.box?.remove();
   const slot = el('slots').children[ci];
@@ -504,9 +535,11 @@ function clearSingle() {
 }
 async function showSingle() {
   const my = ++single.token;
-  const c = char(), r = race(), look = lookOf(c);
-  const options = look === 'original' ? c.options : await pickOptions(r.model, look === 'random');
+  const c = char(), r = race();
+  const options = await resolveOptions(c, r);
   if (my !== single.token) return;
+  shown[c.name] = { race: r.name, options };
+  renderEditor();
   if (single.viewer) { Model3D.destroy(single.viewer); single.viewer = null; }
   single.box?.remove();
   single.box = document.createElement('div');
@@ -524,28 +557,90 @@ async function showSingle() {
   }
 }
 
-// Aussehen aus den Wowhead-Daten der Rasse: je Option die erste Wahl (Standard) oder eine zufällige (Würfeln).
-// Bevorzugt Wahlen ohne Sonderfreischaltung (häufigste CustReqId der Rasse). Augenoptionen nur mit solchen Wahlen:
-// Sonder-Augen (etwa Todesritter) zeigen den Kopf schwarz (Lightforged Draenei). Andere Optionen ohne freie Wahl
-// (Gesicht bei Zwerg und Orc, Hautfarbe beim Untoten) nehmen alle Wahlen, sonst fehlt das Gesicht.
-async function pickOptions(model, random) {
+// Daten der Rasse für das Aussehen (Wowhead, meta/charactercustomization/<ChrModel>.json).
+function customMeta(model) {
   if (!custCache.has(model)) {
     custCache.set(model, fetch(`modelviewer/live/meta/charactercustomization/${model}.json`).then((r) => r.json()).catch(() => null));
   }
-  const meta = await custCache.get(model);
-  const opts = meta?.Options ?? [];
-  const count = new Map();
-  for (const o of opts) for (const c of o.Choices ?? []) count.set(c.CustReqId, (count.get(c.CustReqId) ?? 0) + 1);
-  const base = [...count].sort((a, b) => b[1] - a[1])[0]?.[0];
+  return custCache.get(model);
+}
+
+// Wahlen, die die Klasse im Spiel hat. ClassMask ist eine Bitmaske der Klassen (Bit Klasse - 1, -1 alle):
+// 32 nur Todesritter, 32735 alle außer Todesritter. ReqType 4 ist der Platzhalter „Transmog“.
+// ReqType 2 mit CustReqId 12 sind Wahlen nur für Todesritter (Hautfarben, Augenstile).
+// Eine Wahl der falschen Klasse zeigt den Kopf schwarz (Augen eines Nicht-Todesritters an einem Todesritter).
+function allowedChoices(o, classId) {
+  const bit = 1 << (classId - 1);
+  return [...(o.Choices ?? [])]
+    .filter((ch) => ch.ReqType !== 4)
+    .filter((ch) => ch.ClassMask == null || ch.ClassMask === -1 || (ch.ClassMask & bit))
+    .filter((ch) => !(ch.ReqType === 2 && ch.CustReqId === 12) || classId === 6)
+    .sort((a, b) => a.OrderIndex - b.OrderIndex);
+}
+
+// Optionen für das Modell nach dem gewählten Aussehen: original (aus dem Spiel), default (je Option die erste Wahl),
+// random (zufällige Wahl) oder custom (aus dem Editor).
+async function resolveOptions(c, r) {
+  const look = lookOf(c);
+  if (look === 'original') return c.options;
+  const meta = await customMeta(r.model);
+  const saved = look === 'custom' ? custom[customKey(c, r)] ?? {} : {};
   const out = [];
-  for (const o of opts) {
-    const all = [...(o.Choices ?? [])].sort((a, b) => a.OrderIndex - b.OrderIndex);
-    const free = all.filter((c) => c.CustReqId === base);
-    const choices = free.length || /^Eye/i.test(o.Name ?? '') ? free : all;
+  for (const o of meta?.Options ?? []) {
+    const choices = allowedChoices(o, c.classId);
     if (!choices.length) continue;
-    out.push({ optionId: o.Id, choiceId: choices[random ? Math.floor(Math.random() * choices.length) : 0].Id });
+    const keep = choices.find((ch) => ch.Id === saved[o.Id]);
+    const pick = keep ?? choices[look === 'random' ? Math.floor(Math.random() * choices.length) : 0];
+    out.push({ optionId: o.Id, choiceId: pick.Id });
   }
   return out;
+}
+
+// Editor: je Option eine Auswahl mit ‹ ›. Startwerte sind die Optionen des geladenen Modells.
+async function renderEditor() {
+  const c = char(), r = race();
+  const meta = await customMeta(r.model);
+  if (char() !== c || race() !== r) return;
+  const cur = new Map(((shown[c.name]?.race === r.name ? shown[c.name].options : null) ?? (lookOf(c) === 'original' ? c.options : [])).map((o) => [o.optionId, o.choiceId]));
+  const saved = custom[customKey(c, r)];
+  const rows = (meta?.Options ?? []).map((o) => {
+    const choices = allowedChoices(o, c.classId);
+    if (choices.length < 2) return '';
+    const val = cur.get(o.Id) ?? choices[0].Id;
+    const opts = choices.map((ch, i) => `<option value="${ch.Id}" ${ch.Id === val ? 'selected' : ''}>${i + 1}${ch.Name ? ` · ${ch.Name}` : ''}${ch.ReqType === 2 ? ' (Freischaltung)' : ''}</option>`).join('');
+    const changed = saved && saved[o.Id] != null && saved[o.Id] !== choices[0].Id ? ' changed' : '';
+    return `<div class="opt${changed}"><span title="${o.Name}">${o.Name}</span><button data-o="${o.Id}" data-d="-1" aria-label="Vorherige Wahl">‹</button><select data-o="${o.Id}">${opts}</select><button data-o="${o.Id}" data-d="1" aria-label="Nächste Wahl">›</button></div>`;
+  }).join('');
+  el('editor').innerHTML = rows + `<div class="hint">${choiceCount(meta, c)} · gilt für ${c.name} als ${r.name}${saved ? ' · <button data-reset="1" style="all:unset;color:var(--gold);cursor:pointer">zurücksetzen</button>' : ''}</div>`;
+}
+function choiceCount(meta, c) {
+  const n = (meta?.Options ?? []).filter((o) => allowedChoices(o, c.classId).length > 1).length;
+  return `${n} Optionen für ${c.className}`;
+}
+
+// Eine Option ändern: Das ganze aktuelle Aussehen wird zum eigenen Aussehen dieser Kombi.
+let editTimer;
+function editOption(optionId, choiceId) {
+  const c = char(), r = race(), key = customKey(c, r);
+  const base = shown[c.name]?.race === r.name ? shown[c.name].options : [];
+  custom[key] ??= Object.fromEntries(base.map((o) => [o.optionId, o.choiceId]));
+  custom[key][optionId] = choiceId;
+  saveCustom();
+  state.looks[c.name] = 'custom';
+  // Kurz warten: Mehrere schnelle Klicks laden das Modell nur einmal neu.
+  clearTimeout(editTimer);
+  editTimer = setTimeout(() => {
+    renderSide();
+    if (state.mode === 'gruppe') showSlot(state.char); else showSingle();
+  }, 250);
+}
+function resetCustom() {
+  const c = char();
+  delete custom[customKey(c, race())];
+  saveCustom();
+  delete state.looks[c.name];
+  renderSide();
+  if (state.mode === 'gruppe') showSlot(state.char); else showSingle();
 }
 </script>
 </body>
