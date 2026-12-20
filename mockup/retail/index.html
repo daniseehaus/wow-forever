@@ -128,6 +128,7 @@
   .sfoot button { padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px; background: rgba(22,19,15,.85); color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
   .sfoot button:hover { border-color: var(--mc); }
   .sfoot button[aria-pressed="true"] { background: var(--mc); border-color: var(--mc); color: #140f09; font-weight: 700; }
+  .wsel { width: 100%; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: #1b1712; color: var(--text); font: inherit; font-size: 13px; padding: 0 6px; }
   .editor { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
   .editor .opt { display: grid; grid-template-columns: 96px 26px 1fr 26px; align-items: center; gap: 4px; font-size: 12px; }
   .editor .opt > span { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -223,6 +224,7 @@
   <aside>
     <div><h2>Übersicht</h2><table class="grid" id="grid"></table><div class="sum" id="sum"></div></div>
     <div><h2>Rassen</h2><div class="filter" id="filter"></div><div class="races" id="races"></div></div>
+    <div id="weaponBox"><h2>Waffen</h2><select class="wsel" id="weapon"></select></div>
     <div><h2>Aussehen</h2><div class="look" id="look"></div><div class="editor" id="editor"></div></div>
     <div><h2>Original im Spiel</h2><div class="ref" id="ref"></div></div>
     <div><h2>Transmog</h2><ul class="items" id="items"></ul></div>
@@ -265,6 +267,40 @@ const shown = {};
 const customKey = (c, r) => `${c.name}|${r.name}`;
 const saveCustom = () => localStorage.setItem('mockup-aussehen', JSON.stringify(custom));
 
+// Waffen zum Ausprobieren statt der getragenen: [Name, [[Slot, Display-ID], ...]]. Display-IDs aus den Spieltabellen
+// (ItemModifiedAppearance, ItemAppearance). Doomhammer (Item 128819) in drei leuchtenden Varianten, in beiden Händen.
+// Slot 13 Haupthand, 22 Nebenhand, 17 Zweihand. Die erste Wahl gilt als Standard, „Original“ zeigt die getragenen Waffen.
+const WEAPONS = {
+  Gluzanda: [
+    ['Doomhammer · Blitz (2×)', [[13, 153942], [22, 153942]]],
+    ['Doomhammer · Feuer (2×)', [[13, 152637], [22, 152637]]],
+    ['Doomhammer · Eisblau (2×)', [[13, 152625], [22, 152625]]],
+  ],
+  Bigbonks: [
+    ['Gorehowl', [[17, 677854]]],
+    ['Gorehowl, Might of the Warchief', [[17, 671874]]],
+    ["Xal'atoh, Desecrated Image of Gorehowl", [[17, 124225]]],
+    ['Shadowmourne', [[17, 184920]]],
+  ],
+};
+const WEAPON_SLOTS = [13, 14, 15, 17, 21, 22, 23, 26];
+const weaponChoice = (() => { try { return JSON.parse(localStorage.getItem('mockup-waffen') ?? '{}'); } catch { return {}; } })();
+// Index in WEAPONS oder -1 für die getragenen Waffen.
+const weaponOf = (c) => (WEAPONS[c.name] ? weaponChoice[c.name] ?? 0 : -1);
+function itemsOf(c) {
+  let items = c.items;
+  const w = weaponOf(c);
+  if (w >= 0) items = items.filter(([slot]) => !WEAPON_SLOTS.includes(slot)).concat(WEAPONS[c.name][w][1]);
+  return state.noHelm ? items.filter(([slot]) => slot !== 1) : items;
+}
+function setWeapon(i) {
+  const c = char();
+  weaponChoice[c.name] = i;
+  localStorage.setItem('mockup-waffen', JSON.stringify(weaponChoice));
+  renderSide();
+  if (multi()) showSlot(state.char); else showSingle();
+}
+
 init();
 
 async function init() {
@@ -302,6 +338,7 @@ async function init() {
     sel.selectedIndex = (sel.selectedIndex + +b.dataset.d + sel.options.length) % sel.options.length;
     editOption(+b.dataset.o, +sel.value);
   };
+  el('weapon').onchange = (e) => setWeapon(+e.target.value);
   el('editor').onchange = (e) => { if (e.target.dataset.o) editOption(+e.target.dataset.o, +e.target.value); };
   el('marks').onclick = (e) => { const b = e.target.closest('button'); if (b) setMark(b.dataset.m); };
   el('filter').onclick = (e) => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); };
@@ -500,7 +537,16 @@ function renderSide() {
     + `<p>${multi() ? `Gilt für ${c.name}. Helm ausblenden gilt für alle. ` : ''}${canOrig ? 'Original: Haut, Gesicht und Haare wie im Spiel.' : 'Andere Rasse: Standardaussehen oder zufällige Optionen.'} Unten jede Option einzeln einstellen.</p>`;
   renderEditor();
   el('ref').innerHTML = c.render ? `<img src="${c.render}" alt="${c.name} im Spiel"><div>${c.name}: ${c.raceName}, ${c.female ? 'weiblich' : 'männlich'}</div>` : '<div>Kein Bild</div>';
-  el('items').innerHTML = c.list.map((it) => `<li><span>${it.slot}</span>${it.name}</li>`).join('');
+  const w = weaponOf(c);
+  el('weaponBox').style.display = WEAPONS[c.name] ? '' : 'none';
+  if (WEAPONS[c.name]) {
+    el('weapon').innerHTML = WEAPONS[c.name].map(([n], i) => `<option value="${i}" ${i === w ? 'selected' : ''}>${n}</option>`).join('')
+      + `<option value="-1" ${w < 0 ? 'selected' : ''}>Original (getragen)</option>`;
+  }
+  // Ersetzte Waffen stehen in der Liste durchgestrichen.
+  const weaponRow = /^(Main Hand|Off Hand|Ranged)$/;
+  el('items').innerHTML = c.list.map((it) => `<li${w >= 0 && weaponRow.test(it.slot) ? ' style="text-decoration:line-through;opacity:.5"' : ''}><span>${it.slot}</span>${it.name}</li>`).join('')
+    + (w >= 0 ? `<li><span>Waffe</span>${WEAPONS[c.name][w][0]}</li>` : '');
   if (multi()) renderSlotHeads();
 }
 
@@ -644,7 +690,7 @@ function campFeet(box) {
 // Wowhead lädt ein Modell über die ChrModel-ID, Model3D rechnet sie als race * 2 - 1 + gender.
 // Darum geht hier (model + 1) / 2 als race hinein, mit gender 0 (männlich).
 function modelOf(c, r, options) {
-  return { race: (r.model + 1) / 2, gender: 0, options, items: state.noHelm ? c.items.filter(([slot]) => slot !== 1) : c.items };
+  return { race: (r.model + 1) / 2, gender: 0, options, items: itemsOf(c) };
 }
 function clearSingle() {
   single.token++;
