@@ -1034,18 +1034,18 @@
    "classId": 9,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797727252000,
+   "lastLogin": 1797782373000,
    "items": {
     "HEAD": 18727,
     "NECK": 22403,
     "SHOULDER": 22412,
     "SHIRT": 270334,
     "CHEST": 20530,
-    "WAIST": 254087,
+    "WAIST": 226905,
     "LEGS": 14107,
     "FEET": 254113,
     "WRIST": 254067,
-    "HANDS": 18730,
+    "HANDS": 226911,
     "FINGER_1": 13345,
     "FINGER_2": 275738,
     "TRINKET_1": 270225,
@@ -1062,11 +1062,11 @@
     "SHOULDER": 63,
     "SHIRT": 1,
     "CHEST": 52,
-    "WAIST": 52,
+    "WAIST": 65,
     "LEGS": 55,
     "FEET": 55,
     "WRIST": 50,
-    "HANDS": 60,
+    "HANDS": 55,
     "FINGER_1": 63,
     "FINGER_2": 61,
     "TRINKET_1": 51,
@@ -1111,11 +1111,11 @@
     "SHOULDER": "Thuzadinmantel",
     "SHIRT": "Schweißbeflecktes Hemd",
     "CHEST": "Roben der Knechtschaft",
-    "WAIST": "Schwarzer Hüftgürtel",
+    "WAIST": "Gürtel des Todesnebels",
     "LEGS": "Teufelsstoffhose",
     "FEET": "Schwarze Sandalen",
     "WRIST": "Netherperlenmanschetten",
-    "HANDS": "Schattenhafte geschnürte Handlappen",
+    "HANDS": "Wickeltücher des Todesnebels",
     "FINGER_1": "Siegel von Rivendare",
     "FINGER_2": "Jeremans Schmuck",
     "TRINKET_1": "Juwel des Wachbefehlshabers",
@@ -1206,7 +1206,9 @@
     18727,
     22412,
     18730,
-    13345
+    13345,
+    226905,
+    226911
    ]
   },
   "pawris-hilton": {
@@ -1465,7 +1467,7 @@
    "classId": 7,
    "rank": 1,
    "level": 29,
-   "lastLogin": 1797780620000,
+   "lastLogin": 1797782413000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
@@ -8556,6 +8558,32 @@
    "from": 28,
    "to": 29,
    "max": false
+  },
+  {
+   "t": 1797782373000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 226905,
+   "name": "Gürtel des Todesnebels",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132501.jpg",
+   "slot": "Taille",
+   "ilvl": 65,
+   "prev": 52,
+   "prevName": "Schwarzer Hüftgürtel"
+  },
+  {
+   "t": 1797782373000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 226911,
+   "name": "Wickeltücher des Todesnebels",
+   "quality": "EPIC",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132966.jpg",
+   "slot": "Hände",
+   "ilvl": 55,
+   "prev": 60,
+   "prevName": "Schattenhafte geschnürte Handlappen"
   }
  ]
 }
