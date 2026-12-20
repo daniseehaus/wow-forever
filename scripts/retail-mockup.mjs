@@ -80,15 +80,18 @@ async function buildData() {
     return res.json();
   };
 
-  // Klassen je Rasse aus den Spieldaten. Earthen: Allianz und Horde zusammen.
+  // Klassen und Fraktion je Rasse aus den Spieldaten. Earthen: Allianz und Horde zusammen.
   const races = [];
   for (const r of RACES) {
     const classes = new Set();
+    const factions = new Set();
     for (const rid of [r.id, ...(r.also ?? [])]) {
       const pr = await api(`/data/wow/playable-race/${rid}`, 'static-eu');
       for (const c of pr.playable_classes ?? []) classes.add(c.id);
+      if (pr.faction?.type) factions.add(pr.faction.type);
     }
-    races.push({ ...r, classes: [...classes] });
+    // ALLIANCE, HORDE oder beide (Earthen).
+    races.push({ ...r, classes: [...classes], factions: [...factions].sort() });
   }
 
   const db = await loadDb2();
