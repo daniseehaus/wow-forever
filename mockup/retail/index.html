@@ -7,6 +7,7 @@
 <style>
   :root {
     --bg: #0d0b0a; --panel: #16130f; --line: #2c261e; --text: #e9e1d3; --dim: #8f8574; --gold: #d9b36a; --gold2: #f3d58e;
+    --ja: #5fb760; --vl: #e0a83a; --nein: #c8483e;
     --warrior: #c69b6d; --paladin: #f48cba; --shaman: #0070dd; --dk: #c41e3a;
   }
   * { box-sizing: border-box; }
@@ -65,6 +66,30 @@
   .items li { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid #201b15; }
   .items li span { width: 72px; flex: none; color: var(--dim); }
   .foot { margin-top: auto; color: #5a5246; font-size: 11px; }
+  .marks { display: flex; gap: 6px; margin-top: 12px; pointer-events: auto; }
+  .marks button { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: rgba(22,19,15,.85); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .marks button:hover { border-color: var(--mc); }
+  .marks button[aria-pressed="true"] { background: var(--mc); border-color: var(--mc); color: #140f09; font-weight: 700; }
+  .marks button[aria-pressed="true"] kbd { color: #140f09; border-color: rgba(0,0,0,.3); }
+  .m-ja { --mc: var(--ja); } .m-vielleicht { --mc: var(--vl); } .m-nein { --mc: var(--nein); }
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #140f09; background: var(--mc); }
+  .races button .r { display: flex; align-items: center; gap: 8px; }
+  .races button.out { opacity: .35; }
+  .filter { display: flex; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .filter button { flex: 1; padding: 5px 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: 12px; cursor: pointer; }
+  .filter button + button { border-left: 1px solid var(--line); }
+  .filter button[aria-pressed="true"] { background: #2a2219; color: var(--gold2); }
+  .grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; }
+  .grid th { color: var(--dim); font-weight: 500; padding: 0 0 4px; text-align: center; }
+  .grid th:first-child, .grid td:first-child { width: 64px; text-align: left; }
+  .grid td { padding: 1px; text-align: center; }
+  .grid td:first-child { color: var(--text); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid .cell { display: block; width: 100%; height: 20px; border: 1px solid transparent; border-radius: 3px; background: #3a3127; color: #140f09; font-size: 11px; font-weight: 700; line-height: 18px; cursor: pointer; padding: 0; }
+  .grid .cell.na { background: none; cursor: default; color: #4a4237; font-weight: 400; }
+  .grid .cell.ja { background: var(--ja); } .grid .cell.vielleicht { background: var(--vl); } .grid .cell.nein { background: #4a201c; color: #c8483e; }
+  .grid .cell.cur { border-color: var(--gold2); box-shadow: 0 0 0 1px var(--gold2); }
+  .sum { margin-top: 8px; color: var(--dim); font-size: 12px; }
+  .sum b { color: var(--text); font-weight: 600; }
   @media (max-width: 1350px) { .keys { display: none; } .chars button { padding: 5px 10px; } }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 70vh auto; } aside { border-left: 0; border-top: 1px solid var(--line); } .keys { display: none; } }
 </style>
@@ -73,19 +98,20 @@
 <header>
   <h1>Rassen-Mockup</h1>
   <nav class="chars" id="chars"></nav>
-  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> Rasse · <kbd>↑</kbd> <kbd>↓</kbd> Charakter · <kbd>W</kbd> würfeln · <kbd>H</kbd> Helm · <kbd>D</kbd> tanzen</div>
+  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> Rasse · <kbd>↑</kbd> <kbd>↓</kbd> Charakter · <kbd>W</kbd> würfeln · <kbd>J</kbd> <kbd>V</kbd> <kbd>N</kbd> markieren · <kbd>F</kbd> Filter · <kbd>H</kbd> Helm · <kbd>D</kbd> tanzen</div>
 </header>
 <main>
   <section class="stage" id="stage">
     <div class="loading">Modell lädt …</div>
-    <div class="title"><div class="race" id="tRace"></div><div class="sub" id="tSub"></div><div id="tTag"></div></div>
+    <div class="title"><div class="race" id="tRace"></div><div class="sub" id="tSub"></div><div id="tTag"></div><div class="marks" id="marks"></div></div>
     <div class="count" id="count"></div>
     <button class="nav prev" id="prev" aria-label="Vorherige Rasse">‹</button>
     <button class="nav next" id="next" aria-label="Nächste Rasse">›</button>
     <div class="bar" id="anims"></div>
   </section>
   <aside>
-    <div><h2>Rassen</h2><div class="races" id="races"></div></div>
+    <div><h2>Übersicht</h2><table class="grid" id="grid"></table><div class="sum" id="sum"></div></div>
+    <div><h2>Rassen</h2><div class="filter" id="filter"></div><div class="races" id="races"></div></div>
     <div><h2>Aussehen</h2><div class="look" id="look"></div></div>
     <div><h2>Original im Spiel</h2><div class="ref" id="ref"></div></div>
     <div><h2>Transmog</h2><ul class="items" id="items"></ul></div>
@@ -100,12 +126,22 @@ const el = (id) => document.getElementById(id);
 // Helm ausblenden: bleibt beim Wechsel von Rasse und Charakter und über ein Neuladen erhalten.
 const state = { char: 0, race: 0, look: 'default', anim: 'Stand', seed: 0, noHelm: localStorage.getItem('mockup-ohne-helm') === '1' };
 let data, viewer = null, box = null, token = 0;
+// Markierungen je Charakter und Rasse: ja, vielleicht, nein. Der lokale Server speichert sie in auswahl.json.
+// Filter: alle, ohne Nein, nur Ja. Die Pfeiltasten springen nur zwischen Rassen, die der Filter zeigt.
+let marks = {};
+const MARKS = [['ja', '✓', 'Ja', 'J'], ['vielleicht', '?', 'Vielleicht', 'V'], ['nein', '✗', 'Nein', 'N']];
+const FILTERS = [['alle', 'Alle'], ['ohne-nein', 'Ohne Nein'], ['ja', 'Nur Ja']];
+state.filter = localStorage.getItem('mockup-filter') ?? 'alle';
+const SHORT = { Dwarf: 'Dw', Draenei: 'Dr', 'Lightforged Draenei': 'LF', 'Dark Iron Dwarf': 'DI', Earthen: 'Ea', 'Kul Tiran': 'KT', Orc: 'Or', Undead: 'Ud', "Mag'har Orc": 'MO', Troll: 'Tr', 'Zandalari Troll': 'ZT' };
 const custCache = new Map();
 
 init();
 
 async function init() {
-  data = await fetch('data.json').then((r) => r.json());
+  [data, marks] = await Promise.all([
+    fetch('data.json').then((r) => r.json()),
+    fetch('auswahl').then((r) => r.json()).catch(() => ({})),
+  ]);
   for (const c of data.characters) c.races = data.races.filter((r) => r.classes.includes(c.classId));
   // Stand aus der Adresse übernehmen (#Name/Rasse), damit ein Neuladen die Stelle hält.
   const [n, r] = decodeURIComponent(location.hash.slice(1)).split('/');
@@ -122,6 +158,14 @@ async function init() {
   el('anims').innerHTML = ANIMS.map(([a, l]) => `<button data-a="${a}">${l}</button>`).join('');
   el('anims').onclick = (e) => { const b = e.target.closest('button'); if (b) setAnim(b.dataset.a); };
   el('look').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.h) toggleHelm(); else setLook(b.dataset.l); };
+  el('marks').onclick = (e) => { const b = e.target.closest('button'); if (b) setMark(b.dataset.m); };
+  el('filter').onclick = (e) => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); };
+  el('grid').onclick = (e) => {
+    const b = e.target.closest('button.cell:not(.na)');
+    if (!b) return;
+    if (+b.dataset.c !== state.char) setChar(+b.dataset.c, b.dataset.r);
+    else setRace(char().races.findIndex((r) => r.name === b.dataset.r));
+  };
   el('foot').textContent = `Daten vom ${new Date(data.generatedAt).toLocaleString('de-DE')} · Battle.net API, 3D von Wowhead`;
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -131,11 +175,19 @@ async function init() {
     else if (e.key === 'ArrowUp') setChar((state.char + data.characters.length - 1) % data.characters.length);
     else if (e.key === 'w' || e.key === 'W') setLook('random');
     else if (e.key === 'h' || e.key === 'H') toggleHelm();
+    else if (/^[jJyY]$/.test(e.key)) setMark('ja');
+    else if (e.key === 'v' || e.key === 'V') setMark('vielleicht');
+    else if (/^[nNxX]$/.test(e.key)) setMark('nein');
+    else if (e.key === 'Backspace' || e.key === '0') setMark(null);
+    else if (e.key === 'f' || e.key === 'F') setFilter(FILTERS[(FILTERS.findIndex(([f]) => f === state.filter) + 1) % FILTERS.length][0]);
     else if (e.key === 'd' || e.key === 'D') setAnim(state.anim === 'EmoteDance' ? 'Stand' : 'EmoteDance');
     else if (/^[1-9]$/.test(e.key) && +e.key <= data.characters.length) setChar(+e.key - 1);
     else return;
     e.preventDefault();
   });
+  // Der Viewer passt seine Größe nicht selbst an. Nach einer Größenänderung des Fensters das Modell neu aufbauen.
+  let resizeTimer;
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(show, 400); });
   render();
 }
 
@@ -144,9 +196,9 @@ const race = () => char().races[state.race];
 const ownIndex = () => Math.max(0, char().races.findIndex((r) => r.id === char().race || (r.also ?? []).includes(char().race)));
 const isOwn = () => race().id === char().race || (race().also ?? []).includes(char().race);
 
-function setChar(i) {
+function setChar(i, raceName) {
   if (i === state.char) return;
-  const prevRace = race().name;
+  const prevRace = raceName ?? race().name;
   state.char = i;
   // Gleiche Rasse behalten, wenn die Klasse sie auch spielen kann. Sonst die eigene Rasse.
   const same = char().races.findIndex((r) => r.name === prevRace);
@@ -159,7 +211,34 @@ function setRace(i) {
   state.look = isOwn() && !char().female ? 'original' : state.look === 'random' ? 'random' : 'default';
   render();
 }
-function step(d) { setRace(state.race + d); }
+function step(d) {
+  const n = char().races.length;
+  for (let k = 1; k <= n; k++) {
+    const i = (state.race + d * k + n * n) % n;
+    if (visible(char(), char().races[i])) return setRace(i);
+  }
+}
+const markOf = (c, r) => marks[c.name]?.[r.name] ?? null;
+function visible(c, r) {
+  const m = markOf(c, r);
+  return state.filter === 'alle' || (state.filter === 'ohne-nein' && m !== 'nein') || (state.filter === 'ja' && m === 'ja');
+}
+// Gleiche Markierung noch einmal: Markierung entfernen.
+function setMark(m) {
+  const c = char(), r = race();
+  const cur = markOf(c, r);
+  marks[c.name] ??= {};
+  if (!m || m === cur) delete marks[c.name][r.name];
+  else marks[c.name][r.name] = m;
+  fetch('auswahl', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(marks) })
+    .catch((err) => console.warn('Auswahl nicht gespeichert', err));
+  renderMarks();
+}
+function setFilter(f) {
+  state.filter = f;
+  localStorage.setItem('mockup-filter', f);
+  renderMarks();
+}
 function setLook(l) {
   if (l === 'original' && !(isOwn() && !char().female)) return;
   state.look = l;
@@ -190,10 +269,7 @@ function render() {
   el('tRace').textContent = r.name;
   el('tSub').textContent = `${c.name} · ${c.spec} ${c.className} · männlich`;
   el('tTag').innerHTML = isOwn() ? `<span class="tag">${c.female ? 'Eigene Rasse (Original weiblich)' : 'Eigene Rasse'}</span>` : '';
-  el('count').textContent = `${state.race + 1} / ${c.races.length}`;
-  const no = data.races.filter((x) => !c.races.includes(x));
-  el('races').innerHTML = c.races.map((x, i) => `<button data-i="${i}" aria-current="${i === state.race}">${x.name}${x.id === c.race || (x.also ?? []).includes(c.race) ? '<small>aktuell</small>' : ''}</button>`).join('')
-    + no.map((x) => `<div class="no" title="Als ${c.className} im Spiel nicht wählbar">${x.name}</div>`).join('');
+  renderMarks();
   const canOrig = isOwn() && !c.female;
   el('look').innerHTML = (canOrig ? `<button data-l="original" aria-pressed="${state.look === 'original'}">Original</button>` : '')
     + `<button data-l="default" aria-pressed="${state.look === 'default'}">Standard</button>`
@@ -204,6 +280,32 @@ function render() {
   el('items').innerHTML = c.list.map((it) => `<li><span>${it.slot}</span>${it.name}</li>`).join('');
   markAnims();
   show();
+}
+
+// Alles, was von den Markierungen abhängt, ohne das Modell neu zu laden.
+function renderMarks() {
+  const c = char(), r = race(), m = markOf(c, r);
+  el('marks').innerHTML = MARKS.map(([k, sym, label, key]) => `<button class="m-${k}" data-m="${k}" aria-pressed="${m === k}">${sym} ${label} <kbd>${key}</kbd></button>`).join('');
+  el('filter').innerHTML = FILTERS.map(([f, l]) => `<button data-f="${f}" aria-pressed="${state.filter === f}">${l}</button>`).join('');
+  const badge = (mk) => { const d = MARKS.find(([k]) => k === mk); return d ? `<span class="badge m-${d[0]}">${d[1]}</span>` : ''; };
+  const no = data.races.filter((x) => !c.races.includes(x));
+  el('races').innerHTML = c.races.map((x, i) => `<button data-i="${i}" aria-current="${i === state.race}" class="${visible(c, x) ? '' : 'out'}"><span class="r">${badge(markOf(c, x))}${x.name}</span>${x.id === c.race || (x.also ?? []).includes(c.race) ? '<small>aktuell</small>' : ''}</button>`).join('')
+    + no.map((x) => `<div class="no" title="Als ${c.className} im Spiel nicht wählbar">${x.name}</div>`).join('');
+  const shown = c.races.filter((x) => visible(c, x));
+  const pos = shown.indexOf(r);
+  el('count').textContent = state.filter === 'alle' ? `${state.race + 1} / ${c.races.length}` : `${pos >= 0 ? pos + 1 : '–'} / ${shown.length} im Filter`;
+  // Übersicht: Zeile je Charakter, Spalte je Rasse.
+  el('grid').innerHTML = `<tr><th></th>${data.races.map((x) => `<th title="${x.name}">${SHORT[x.name] ?? x.name.slice(0, 2)}</th>`).join('')}</tr>`
+    + data.characters.map((ch, ci) => `<tr><td title="${ch.name}">${ch.name}</td>${data.races.map((x) => {
+      if (!ch.races.includes(x)) return `<td><span class="cell na" title="Als ${ch.className} nicht wählbar">·</span></td>`;
+      const mk = markOf(ch, x);
+      const sym = MARKS.find(([k]) => k === mk)?.[1] ?? '';
+      const cur = ci === state.char && x === r ? ' cur' : '';
+      return `<td><button class="cell ${mk ?? ''}${cur}" data-c="${ci}" data-r="${x.name}" title="${ch.name} als ${x.name}">${sym}</button></td>`;
+    }).join('')}</tr>`).join('');
+  const count = (k) => c.races.filter((x) => markOf(c, x) === k).length;
+  const open = c.races.filter((x) => !markOf(c, x)).length;
+  el('sum').innerHTML = `${c.name}: <b>${count('ja')}</b> Ja · <b>${count('vielleicht')}</b> Vielleicht · <b>${count('nein')}</b> Nein · <b>${open}</b> offen`;
 }
 
 // Wowhead lädt ein Modell über die ChrModel-ID, Model3D rechnet sie als race * 2 - 1 + gender.

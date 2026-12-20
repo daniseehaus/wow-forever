@@ -7,6 +7,7 @@
 //   node scripts/retail-mockup.mjs --data     nur Daten neu holen
 //
 // Seite: http://localhost:8090 (anderer Port mit PORT=...)
+// Die Markierungen der Seite (Ja, Vielleicht, Nein je Kombi) speichert der Server in mockup/retail/auswahl.json.
 // Braucht BLIZZARD_CLIENT_ID und BLIZZARD_CLIENT_SECRET in .env (Worktree oder Haupt-Checkout).
 // Die 3D-Dateien holt der Server von Wowhead (wow.zamimg.com) und legt sie in .model-cache/ ab.
 
@@ -19,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pageDir = join(root, 'mockup/retail');
 const dataFile = join(pageDir, 'data.json');
+const choiceFile = join(pageDir, 'auswahl.json');
 const cacheDir = join(root, '.model-cache');
 const PORT = Number(process.env.PORT ?? 8090);
 const REALM = 'blackmoore';
@@ -187,6 +189,7 @@ function serve() {
     const url = new URL(req.url, 'http://x');
     try {
       if (url.pathname.startsWith('/modelviewer/live/')) return await proxy(url.pathname, req, res);
+      if (url.pathname === '/auswahl') return await choices(req, res);
       // model3d.js kommt aus der Seite, damit Mockup und Seite denselben Viewer-Code nutzen.
       const file = url.pathname === '/model3d.js'
         ? join(root, 'site/model3d.js')
@@ -200,6 +203,20 @@ function serve() {
       res.end(String(err));
     }
   }).listen(PORT, () => console.log(`Mockup auf http://localhost:${PORT}`));
+}
+
+// Markierungen lesen (GET) oder ganz ersetzen (PUT). Nur gültiges JSON wird gespeichert.
+async function choices(req, res) {
+  res.setHeader('Content-Type', 'application/json');
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'PUT') {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    const json = JSON.parse(body);
+    await writeFile(choiceFile, JSON.stringify(json, null, 1) + '\n');
+    return res.end('{"ok":true}');
+  }
+  res.end(existsSync(choiceFile) ? await readFile(choiceFile) : '{}');
 }
 
 // Wowhead sendet keine CORS-Header. Der Server holt die Dateien darum selbst und merkt sie sich in .model-cache/.

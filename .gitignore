@@ -18,3 +18,4 @@ site/reveal/ergebnis.json
 
 # Lokales Rassen-Mockup: Daten holt scripts/retail-mockup.mjs
 mockup/retail/data.json
+mockup/retail/auswahl.json
