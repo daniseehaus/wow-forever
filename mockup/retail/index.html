@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rassen-Mockup · Blackmoore</title>
+<style>
+  :root {
+    --bg: #0d0b0a; --panel: #16130f; --line: #2c261e; --text: #e9e1d3; --dim: #8f8574; --gold: #d9b36a; --gold2: #f3d58e;
+    --warrior: #c69b6d; --paladin: #f48cba; --shaman: #0070dd; --dk: #c41e3a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.4 "Inter", system-ui, -apple-system, sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: center; gap: 24px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #110e0b; }
+  header h1 { margin: 0; font: 600 15px/1 Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .chars { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chars button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); cursor: pointer; font: inherit; border-left: 3px solid var(--c); }
+  .chars button b { font-size: 14px; }
+  .chars button span { font-size: 11px; color: var(--dim); }
+  .chars button[aria-pressed="true"] { background: #231d15; border-color: var(--gold); border-left-color: var(--c); }
+  .keys { margin-left: auto; color: var(--dim); font-size: 12px; white-space: nowrap; }
+  kbd { display: inline-block; padding: 1px 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; font: 11px ui-monospace, monospace; color: var(--text); }
+
+  main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+  .stage { position: relative; min-height: 0; overflow: hidden;
+    background: radial-gradient(ellipse 55% 45% at 50% 62%, #3a2c1c 0%, #1a140e 55%, var(--bg) 100%); }
+  .stage::after { content: ""; position: absolute; left: 50%; bottom: 7%; width: 40%; height: 7%; transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.6), transparent 70%); pointer-events: none; }
+  .mv { position: absolute; inset: 0 0 64px 0; opacity: 0; transition: opacity .35s; z-index: 1; }
+  .mv.ready { opacity: 1; }
+  .loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--dim); font-size: 13px; z-index: 0; }
+  .loading::before { content: ""; display: block; width: 28px; height: 28px; margin: 0 auto 10px; border: 2px solid var(--line); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+  .stage:has(.mv.ready) .loading { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .title { position: absolute; left: 28px; top: 22px; z-index: 2; pointer-events: none; }
+  .title .race { font: 600 34px/1.1 Georgia, serif; color: var(--gold2); text-shadow: 0 2px 12px #000; }
+  .title .sub { margin-top: 4px; color: var(--dim); font-size: 14px; }
+  .title .tag { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 99px; background: var(--gold); color: #1a130a; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .count { position: absolute; right: 24px; top: 22px; z-index: 2; color: var(--dim); font-size: 13px; }
+  .nav { position: absolute; top: 50%; z-index: 3; width: 46px; height: 46px; transform: translateY(-50%); border: 1px solid var(--line); border-radius: 50%; background: rgba(22,19,15,.8); color: var(--gold); font-size: 22px; cursor: pointer; }
+  .nav:hover { border-color: var(--gold); }
+  .nav.prev { left: 20px; } .nav.next { right: 20px; }
+  .bar { position: absolute; left: 50%; bottom: 22px; z-index: 3; transform: translateX(-50%); display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .bar button, .look button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: rgba(22,19,15,.85); color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+  .bar button:hover, .look button:hover { border-color: var(--gold); }
+  .bar button[aria-pressed="true"], .look button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold2); }
+
+  aside { border-left: 1px solid var(--line); background: var(--panel); overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 20px; }
+  aside h2 { margin: 0 0 8px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  .races { display: flex; flex-direction: column; gap: 3px; }
+  .races button { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .races button:hover { background: #1f1a14; }
+  .races button[aria-current="true"] { background: #2a2219; border-color: var(--gold); color: var(--gold2); }
+  .races button small { color: var(--gold); font-size: 11px; }
+  .races .no { padding: 4px 10px; color: #5a5246; font-size: 12px; text-decoration: line-through; }
+  .look { display: flex; gap: 6px; flex-wrap: wrap; }
+  .look p { margin: 6px 0 0; width: 100%; color: var(--dim); font-size: 12px; }
+  .ref { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #0f0c09; }
+  .ref img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transform: scale(1.7); transform-origin: 50% 45%; }
+  .ref { position: relative; } .ref div { position: relative; background: #0f0c09; }
+  .ref div { padding: 6px 10px; color: var(--dim); font-size: 12px; }
+  .items { margin: 0; padding: 0; list-style: none; font-size: 12px; }
+  .items li { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid #201b15; }
+  .items li span { width: 72px; flex: none; color: var(--dim); }
+  .foot { margin-top: auto; color: #5a5246; font-size: 11px; }
+  @media (max-width: 1350px) { .keys { display: none; } .chars button { padding: 5px 10px; } }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 70vh auto; } aside { border-left: 0; border-top: 1px solid var(--line); } .keys { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rassen-Mockup</h1>
+  <nav class="chars" id="chars"></nav>
+  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> Rasse · <kbd>↑</kbd> <kbd>↓</kbd> Charakter · <kbd>W</kbd> würfeln · <kbd>D</kbd> tanzen</div>
+</header>
+<main>
+  <section class="stage" id="stage">
+    <div class="loading">Modell lädt …</div>
+    <div class="title"><div class="race" id="tRace"></div><div class="sub" id="tSub"></div><div id="tTag"></div></div>
+    <div class="count" id="count"></div>
+    <button class="nav prev" id="prev" aria-label="Vorherige Rasse">‹</button>
+    <button class="nav next" id="next" aria-label="Nächste Rasse">›</button>
+    <div class="bar" id="anims"></div>
+  </section>
+  <aside>
+    <div><h2>Rassen</h2><div class="races" id="races"></div></div>
+    <div><h2>Aussehen</h2><div class="look" id="look"></div></div>
+    <div><h2>Original im Spiel</h2><div class="ref" id="ref"></div></div>
+    <div><h2>Transmog</h2><ul class="items" id="items"></ul></div>
+    <div class="foot" id="foot"></div>
+  </aside>
+</main>
+<script src="model3d.js"></script>
+<script>
+const CLASS_COLOR = { 1: 'var(--warrior)', 2: 'var(--paladin)', 6: 'var(--dk)', 7: 'var(--shaman)' };
+const ANIMS = [['Stand', 'Stehen'], ['EmoteDance', 'Tanzen'], ['EmoteRoar', 'Brüllen'], ['EmoteFlex', 'Posen'], ['EmoteCheer', 'Jubeln'], ['Run', 'Laufen'], ['AttackUnarmed', 'Angriff']];
+const el = (id) => document.getElementById(id);
+const state = { char: 0, race: 0, look: 'default', anim: 'Stand', seed: 0 };
+let data, viewer = null, box = null, token = 0;
+const custCache = new Map();
+
+init();
+
+async function init() {
+  data = await fetch('data.json').then((r) => r.json());
+  for (const c of data.characters) c.races = data.races.filter((r) => r.classes.includes(c.classId));
+  // Stand aus der Adresse übernehmen (#Name/Rasse), damit ein Neuladen die Stelle hält.
+  const [n, r] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const ci = data.characters.findIndex((c) => c.name === n);
+  if (ci >= 0) state.char = ci;
+  const ri = data.characters[state.char].races.findIndex((x) => x.name === r);
+  state.race = ri >= 0 ? ri : ownIndex();
+  state.look = isOwn() ? 'original' : 'default';
+  el('chars').innerHTML = data.characters.map((c, i) => `<button data-i="${i}" style="--c:${CLASS_COLOR[c.classId] ?? 'var(--gold)'}"><b>${c.name}</b><span>${c.raceName} · ${c.spec} ${c.className}</span></button>`).join('');
+  el('chars').onclick = (e) => { const b = e.target.closest('button'); if (b) setChar(+b.dataset.i); };
+  el('races').onclick = (e) => { const b = e.target.closest('button'); if (b) setRace(+b.dataset.i); };
+  el('prev').onclick = () => step(-1);
+  el('next').onclick = () => step(1);
+  el('anims').innerHTML = ANIMS.map(([a, l]) => `<button data-a="${a}">${l}</button>`).join('');
+  el('anims').onclick = (e) => { const b = e.target.closest('button'); if (b) setAnim(b.dataset.a); };
+  el('look').onclick = (e) => { const b = e.target.closest('button'); if (b) setLook(b.dataset.l); };
+  el('foot').textContent = `Daten vom ${new Date(data.generatedAt).toLocaleString('de-DE')} · Battle.net API, 3D von Wowhead`;
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowDown') setChar((state.char + 1) % data.characters.length);
+    else if (e.key === 'ArrowUp') setChar((state.char + data.characters.length - 1) % data.characters.length);
+    else if (e.key === 'w' || e.key === 'W') setLook('random');
+    else if (e.key === 'd' || e.key === 'D') setAnim(state.anim === 'EmoteDance' ? 'Stand' : 'EmoteDance');
+    else if (/^[1-9]$/.test(e.key) && +e.key <= data.characters.length) setChar(+e.key - 1);
+    else return;
+    e.preventDefault();
+  });
+  render();
+}
+
+const char = () => data.characters[state.char];
+const race = () => char().races[state.race];
+const ownIndex = () => Math.max(0, char().races.findIndex((r) => r.id === char().race || (r.also ?? []).includes(char().race)));
+const isOwn = () => race().id === char().race || (race().also ?? []).includes(char().race);
+
+function setChar(i) {
+  if (i === state.char) return;
+  const prevRace = race().name;
+  state.char = i;
+  // Gleiche Rasse behalten, wenn die Klasse sie auch spielen kann. Sonst die eigene Rasse.
+  const same = char().races.findIndex((r) => r.name === prevRace);
+  state.race = same >= 0 ? same : ownIndex();
+  state.look = isOwn() && !char().female ? 'original' : 'default';
+  render();
+}
+function setRace(i) {
+  state.race = (i + char().races.length) % char().races.length;
+  state.look = isOwn() && !char().female ? 'original' : state.look === 'random' ? 'random' : 'default';
+  render();
+}
+function step(d) { setRace(state.race + d); }
+function setLook(l) {
+  if (l === 'original' && !(isOwn() && !char().female)) return;
+  state.look = l;
+  if (l === 'random') state.seed++;
+  render();
+}
+function setAnim(a) {
+  state.anim = a;
+  if (viewer) Model3D.play(viewer, a);
+  markAnims();
+}
+function markAnims() {
+  for (const b of el('anims').children) b.setAttribute('aria-pressed', b.dataset.a === state.anim);
+}
+
+function render() {
+  const c = char(), r = race();
+  history.replaceState(null, '', `#${encodeURIComponent(c.name)}/${encodeURIComponent(r.name)}`);
+  document.title = `${c.name} als ${r.name} · Rassen-Mockup`;
+  for (const b of el('chars').children) b.setAttribute('aria-pressed', +b.dataset.i === state.char);
+  el('tRace').textContent = r.name;
+  el('tSub').textContent = `${c.name} · ${c.spec} ${c.className} · männlich`;
+  el('tTag').innerHTML = isOwn() ? `<span class="tag">${c.female ? 'Eigene Rasse (Original weiblich)' : 'Eigene Rasse'}</span>` : '';
+  el('count').textContent = `${state.race + 1} / ${c.races.length}`;
+  const no = data.races.filter((x) => !c.races.includes(x));
+  el('races').innerHTML = c.races.map((x, i) => `<button data-i="${i}" aria-current="${i === state.race}">${x.name}${x.id === c.race || (x.also ?? []).includes(c.race) ? '<small>aktuell</small>' : ''}</button>`).join('')
+    + no.map((x) => `<div class="no" title="Als ${c.className} im Spiel nicht wählbar">${x.name}</div>`).join('');
+  const canOrig = isOwn() && !c.female;
+  el('look').innerHTML = (canOrig ? `<button data-l="original" aria-pressed="${state.look === 'original'}">Original</button>` : '')
+    + `<button data-l="default" aria-pressed="${state.look === 'default'}">Standard</button>`
+    + `<button data-l="random" aria-pressed="${state.look === 'random'}">Würfeln <kbd>W</kbd></button>`
+    + `<p>${canOrig ? 'Original: Haut, Gesicht und Haare wie im Spiel.' : 'Andere Rasse: Standardaussehen oder zufällige Optionen.'}</p>`;
+  el('ref').innerHTML = c.render ? `<img src="${c.render}" alt="${c.name} im Spiel"><div>${c.raceName}, ${c.female ? 'weiblich' : 'männlich'}</div>` : '<div>Kein Bild</div>';
+  el('items').innerHTML = c.list.map((it) => `<li><span>${it.slot}</span>${it.name}</li>`).join('');
+  markAnims();
+  show();
+}
+
+// Wowhead lädt ein Modell über die ChrModel-ID, Model3D rechnet sie als race * 2 - 1 + gender.
+// Darum geht hier (model + 1) / 2 als race hinein, mit gender 0 (männlich).
+async function show() {
+  const my = ++token;
+  const c = char(), r = race();
+  const options = state.look === 'original' ? c.options : await pickOptions(r.model, state.look === 'random');
+  if (my !== token) return;
+  if (viewer) { Model3D.destroy(viewer); viewer = null; }
+  box?.remove();
+  box = document.createElement('div');
+  box.className = 'mv';
+  el('stage').prepend(box);
+  try {
+    const v = await Model3D.mount(box, { race: (r.model + 1) / 2, gender: 0, options, items: c.items }, 'live', { priority: true });
+    if (my !== token) { Model3D.destroy(v); return; }
+    viewer = v;
+    // Etwas weiter weg als der Standard des Viewers: Kopf, Schulterteile und Füße bleiben im Bild.
+    viewer.setZoom(-1.8);
+    if (state.anim !== 'Stand') Model3D.play(viewer, state.anim);
+  } catch (err) {
+    if (my === token) console.warn(err);
+  }
+}
+
+// Aussehen aus den Wowhead-Daten der Rasse: je Option die erste Wahl (Standard) oder eine zufällige (Würfeln).
+// Bevorzugt Wahlen ohne Sonderfreischaltung (häufigste CustReqId der Rasse). Augenoptionen nur mit solchen Wahlen:
+// Sonder-Augen (etwa Todesritter) zeigen den Kopf schwarz (Lightforged Draenei). Andere Optionen ohne freie Wahl
+// (Gesicht bei Zwerg und Orc, Hautfarbe beim Untoten) nehmen alle Wahlen, sonst fehlt das Gesicht.
+async function pickOptions(model, random) {
+  if (!custCache.has(model)) {
+    custCache.set(model, fetch(`modelviewer/live/meta/charactercustomization/${model}.json`).then((r) => r.json()).catch(() => null));
+  }
+  const meta = await custCache.get(model);
+  const opts = meta?.Options ?? [];
+  const count = new Map();
+  for (const o of opts) for (const c of o.Choices ?? []) count.set(c.CustReqId, (count.get(c.CustReqId) ?? 0) + 1);
+  const base = [...count].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const out = [];
+  for (const o of opts) {
+    const all = [...(o.Choices ?? [])].sort((a, b) => a.OrderIndex - b.OrderIndex);
+    const free = all.filter((c) => c.CustReqId === base);
+    const choices = free.length || /^Eye/i.test(o.Name ?? '') ? free : all;
+    if (!choices.length) continue;
+    out.push({ optionId: o.Id, choiceId: choices[random ? Math.floor(Math.random() * choices.length) : 0].Id });
+  }
+  return out;
+}
+</script>
+</body>
+</html>
