@@ -552,7 +552,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797775845000,
+   "lastLogin": 1797787470000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -631,7 +631,9 @@
     62033,
     851,
     850,
-    736
+    736,
+    62018,
+    849
    ],
    "names": {
     "HEAD": "Helm der Ehre",
@@ -8607,6 +8609,15 @@
    "type": "prof",
    "name": "Enchanting",
    "skill": 150
+  },
+  {
+   "t": 1797787224000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 849,
+   "name": "Erforscht Feralas",
+   "desc": "Erforscht Feralas und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236764.jpg"
   }
  ]
 }
