@@ -1458,23 +1458,22 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 27,
-   "lastLogin": 1797693067000,
+   "level": 28,
+   "lastLogin": 1797731928000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
     "SHIRT": 6134,
     "CHEST": 270043,
-    "WAIST": 15110,
+    "WAIST": 6911,
     "LEGS": 6903,
-    "FEET": 9802,
-    "WRIST": 251486,
-    "HANDS": 888,
+    "FEET": 16977,
+    "WRIST": 270032,
+    "HANDS": 720,
     "FINGER_1": 6414,
     "FINGER_2": 17694,
     "BACK": 6901,
-    "MAIN_HAND": 272996,
-    "OFF_HAND": 273137,
+    "MAIN_HAND": 3191,
     "RANGED": 263412
    },
    "ilvls": {
@@ -1482,16 +1481,15 @@
     "SHOULDER": 27,
     "SHIRT": 1,
     "CHEST": 32,
-    "WAIST": 20,
+    "WAIST": 30,
     "LEGS": 28,
-    "FEET": 26,
-    "WRIST": 24,
-    "HANDS": 27,
+    "FEET": 27,
+    "WRIST": 29,
+    "HANDS": 28,
     "FINGER_1": 29,
     "FINGER_2": 28,
     "BACK": 29,
-    "MAIN_HAND": 18,
-    "OFF_HAND": 22,
+    "MAIN_HAND": 26,
     "RANGED": 10
    },
    "names": {
@@ -1499,16 +1497,15 @@
     "SHOULDER": "Gegerbte Schulterpolster",
     "SHIRT": "Primitiver Mantel",
     "CHEST": "Brustschutz des Träumers",
-    "WAIST": "Starrer Gürtel der Heilung",
+    "WAIST": "Moos-Sattelgurt",
     "LEGS": "Gazeträumer-Hose",
-    "FEET": "Überragende Stiefel der Willenskraft",
-    "WRIST": "Tabithas Manschetten",
-    "HANDS": "Nagakampfhandschuhe",
+    "FEET": "Warsongstiefel",
+    "WRIST": "Armschützer des Kultisten",
+    "HANDS": "Muskelprotzhandschuhe",
     "FINGER_1": "Siegel von Sylvanas",
     "FINGER_2": "Band der Faust",
     "BACK": "Leuchtendes Dreschercape",
-    "MAIN_HAND": "Troggzepter",
-    "OFF_HAND": "Skums Eimer",
+    "MAIN_HAND": "Gekrümmte Kriegsaxt",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
@@ -1583,7 +1580,9 @@
     6901,
     15110,
     888,
-    17694
+    17694,
+    16977,
+    720
    ]
   }
  },
@@ -8459,6 +8458,40 @@
    "name": "Erforscht die brennende Steppe",
    "desc": "Erforscht die brennende Steppe und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236734.jpg"
+  },
+  {
+   "t": 1797731928000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 27,
+   "to": 28,
+   "max": false
+  },
+  {
+   "t": 1797731928000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 16977,
+   "name": "Warsongstiefel",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132539.jpg",
+   "slot": "Füße",
+   "ilvl": 27,
+   "prev": 26,
+   "prevName": "Überragende Stiefel der Willenskraft"
+  },
+  {
+   "t": 1797731928000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 720,
+   "name": "Muskelprotzhandschuhe",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
+   "slot": "Hände",
+   "ilvl": 28,
+   "prev": 27,
+   "prevName": "Nagakampfhandschuhe"
   }
  ]
 }
