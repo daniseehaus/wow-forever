@@ -545,7 +545,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797722201000,
+   "lastLogin": 1797771912000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -560,7 +560,7 @@
     "FINGER_1": 260216,
     "FINGER_2": 276396,
     "TRINKET_1": 272440,
-    "TRINKET_2": 19812,
+    "TRINKET_2": 13966,
     "BACK": 18689,
     "MAIN_HAND": 281586,
     "OFF_HAND": 12602,
@@ -581,7 +581,7 @@
     "FINGER_1": 62,
     "FINGER_2": 59,
     "TRINKET_1": 65,
-    "TRINKET_2": 61,
+    "TRINKET_2": 63,
     "BACK": 62,
     "MAIN_HAND": 60,
     "OFF_HAND": 63,
@@ -590,7 +590,7 @@
    },
    "profs": {
     "Mining": 300,
-    "Blacksmithing": 259,
+    "Blacksmithing": 270,
     "Cooking": 295,
     "Fishing": 1,
     "First Aid": 129
@@ -620,7 +620,8 @@
     856,
     62016,
     773,
-    775
+    775,
+    62033
    ],
    "names": {
     "HEAD": "Helm der Ehre",
@@ -636,7 +637,7 @@
     "FINGER_1": "Ouroborosring",
     "FINGER_2": "Ezras Echtheitssiegel",
     "TRINKET_1": "Griffstabilisierer des Verteidigers",
-    "TRINKET_2": "Rune der Dämmerung",
+    "TRINKET_2": "Mal der Tyrannei",
     "BACK": "Illusionsumhang",
     "MAIN_HAND": "Konstruktionshammer von Holderwild",
     "OFF_HAND": "Drakonischer Deflektor",
