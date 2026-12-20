@@ -98,6 +98,36 @@
   .grid th.ALLIANCE { color: #9cc4f5; } .grid th.HORDE { color: #f0948d; } .grid th.BOTH { color: var(--gold2); }
   .sum { margin-top: 8px; color: var(--dim); font-size: 12px; }
   .sum b { color: var(--text); font-weight: 600; }
+  .mode { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; flex: none; }
+  .mode button { padding: 7px 14px; border: 0; background: none; color: var(--dim); font: inherit; font-size: 13px; cursor: pointer; }
+  .mode button + button { border-left: 1px solid var(--line); }
+  .mode button[aria-pressed="true"] { background: #2a2219; color: var(--gold2); }
+  .slots { position: absolute; inset: 40px 0 0 0; display: none; grid-template-columns: repeat(4, 1fr); z-index: 1; }
+  .stage.group .slots { display: grid; }
+  .stage.group::after { display: none; }
+  .stage.group > .title, .stage.group > .count, .stage.group > .nav, .stage.group > .mv, .stage.group > .loading { display: none; }
+  .gsum { position: absolute; top: 12px; left: 0; right: 0; z-index: 2; display: none; text-align: center; font-size: 13px; color: var(--dim); }
+  .stage.group .gsum { display: block; }
+  .gsum b { color: var(--text); font-weight: 600; }
+  .gsum .ok { color: var(--ja); } .gsum .bad { color: var(--nein); }
+  .slot { position: relative; min-width: 0; cursor: pointer; border-top: 2px solid transparent; }
+  .slot + .slot { border-left: 1px solid rgba(255,255,255,.04); }
+  .slot.sel { border-top-color: var(--c); background: radial-gradient(ellipse 70% 45% at 50% 62%, rgba(217,179,106,.10), transparent 75%); }
+  .slot .mv { inset: 118px 0 118px 0; }
+  .slot .sload { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--dim); font-size: 12px; }
+  .slot .sload::before { content: ""; display: block; width: 22px; height: 22px; margin: 0 auto 8px; border: 2px solid var(--line); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+  .slot:has(.mv.ready) .sload { display: none; }
+  .shead { position: absolute; top: 10px; left: 6px; right: 6px; z-index: 2; text-align: center; }
+  .shead .n { font-size: 12px; font-weight: 700; color: var(--c); letter-spacing: .03em; }
+  .shead .rn { margin: 2px 0 4px; font: 600 19px/1.15 Georgia, serif; color: var(--gold2); text-shadow: 0 2px 10px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shead .row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
+  .shead .row button { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; background: rgba(22,19,15,.85); color: var(--gold); font-size: 17px; line-height: 1; cursor: pointer; }
+  .shead .row button:hover { border-color: var(--gold); }
+  .shead .row span { min-width: 34px; color: var(--dim); font-size: 12px; }
+  .sfoot { position: absolute; bottom: 72px; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; gap: 4px; }
+  .sfoot button { padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px; background: rgba(22,19,15,.85); color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+  .sfoot button:hover { border-color: var(--mc); }
+  .sfoot button[aria-pressed="true"] { background: var(--mc); border-color: var(--mc); color: #140f09; font-weight: 700; }
   @media (max-width: 1350px) { .keys { display: none; } .chars button { padding: 5px 10px; } }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 70vh auto; } aside { border-left: 0; border-top: 1px solid var(--line); } .keys { display: none; } }
 </style>
@@ -105,8 +135,9 @@
 <body>
 <header>
   <h1>Rassen-Mockup</h1>
+  <div class="mode" id="mode"><button data-mode="einzeln">Einzeln</button><button data-mode="gruppe">Gruppe <kbd>G</kbd></button></div>
   <nav class="chars" id="chars"></nav>
-  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> Rasse · <kbd>↑</kbd> <kbd>↓</kbd> Charakter · <kbd>W</kbd> würfeln · <kbd>J</kbd> <kbd>V</kbd> <kbd>N</kbd> markieren · <kbd>F</kbd> Filter · <kbd>H</kbd> Helm · <kbd>D</kbd> tanzen</div>
+  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> Rasse · <kbd>↑</kbd> <kbd>↓</kbd> Charakter · <kbd>W</kbd> würfeln · <kbd>J</kbd> <kbd>V</kbd> <kbd>N</kbd> markieren · <kbd>F</kbd> Filter · <kbd>G</kbd> Gruppe · <kbd>H</kbd> Helm · <kbd>D</kbd> tanzen</div>
 </header>
 <main>
   <section class="stage" id="stage">
@@ -115,6 +146,8 @@
     <div class="count" id="count"></div>
     <button class="nav prev" id="prev" aria-label="Vorherige Rasse">‹</button>
     <button class="nav next" id="next" aria-label="Nächste Rasse">›</button>
+    <div class="gsum" id="gsum"></div>
+    <div class="slots" id="slots"></div>
     <div class="bar" id="anims"></div>
   </section>
   <aside>
@@ -131,15 +164,24 @@
 const CLASS_COLOR = { 1: 'var(--warrior)', 2: 'var(--paladin)', 6: 'var(--dk)', 7: 'var(--shaman)' };
 const ANIMS = [['Stand', 'Stehen'], ['EmoteDance', 'Tanzen'], ['EmoteRoar', 'Brüllen'], ['EmoteFlex', 'Posen'], ['EmoteCheer', 'Jubeln'], ['Run', 'Laufen'], ['AttackUnarmed', 'Angriff']];
 const el = (id) => document.getElementById(id);
-// Helm ausblenden: bleibt beim Wechsel von Rasse und Charakter und über ein Neuladen erhalten.
-const state = { char: 0, race: 0, look: 'default', anim: 'Stand', seed: 0, noHelm: localStorage.getItem('mockup-ohne-helm') === '1' };
-let data, viewer = null, box = null, token = 0;
+// Zwei Ansichten: einzeln (ein großes Modell) und Gruppe (alle vier nebeneinander).
+// pick merkt je Charakter die gewählte Rasse, looks das Aussehen (original, default, random). Beides gilt in beiden Ansichten.
+// Helm ausblenden und Ansicht bleiben über ein Neuladen erhalten.
+const state = {
+  char: 0, race: 0, anim: 'Stand', pick: {}, looks: {},
+  mode: localStorage.getItem('mockup-ansicht') ?? 'gruppe',
+  noHelm: localStorage.getItem('mockup-ohne-helm') === '1',
+};
+let data;
+// Einzelansicht: ein Viewer. Gruppe: ein Viewer je Charakter (slots[ci]).
+let single = { viewer: null, box: null, token: 0 };
+const slots = [];
 // Markierungen je Charakter und Rasse: ja, vielleicht, nein. Der lokale Server speichert sie in auswahl.json.
-// Filter: alle, ohne Nein, nur Ja. Die Pfeiltasten springen nur zwischen Rassen, die der Filter zeigt.
+// Filter der Einzelansicht: alle, ohne Nein, nur Ja. Die Gruppe zeigt nie Rassen mit Nein.
 let marks = {};
 const MARKS = [['ja', '✓', 'Ja', 'J'], ['vielleicht', '?', 'Vielleicht', 'V'], ['nein', '✗', 'Nein', 'N']];
 const FILTERS = [['alle', 'Alle'], ['ohne-nein', 'Ohne Nein'], ['ja', 'Nur Ja']];
-state.filter = localStorage.getItem('mockup-filter') ?? 'alle';
+state.filter = localStorage.getItem('mockup-filter-2') ?? 'ohne-nein';
 const FACTION = { ALLIANCE: 'Allianz', HORDE: 'Horde' };
 const factionTag = (r) => `<span class="fr">${(r.factions ?? []).map((f) => `<i class="${f}">${FACTION[f] ?? f}</i>`).join('')}</span>`;
 const SHORT = { Dwarf: 'Dw', Draenei: 'Dr', 'Lightforged Draenei': 'LF', 'Dark Iron Dwarf': 'DI', Earthen: 'Ea', 'Kul Tiran': 'KT', Orc: 'Or', Undead: 'Ud', "Mag'har Orc": 'MO', Troll: 'Tr', 'Zandalari Troll': 'ZT' };
@@ -153,15 +195,20 @@ async function init() {
     fetch('auswahl').then((r) => r.json()).catch(() => ({})),
   ]);
   for (const c of data.characters) c.races = data.races.filter((r) => r.classes.includes(c.classId));
+  try { Object.assign(state.pick, JSON.parse(localStorage.getItem('mockup-wahl') ?? '{}')); } catch {}
   // Stand aus der Adresse übernehmen (#Name/Rasse), damit ein Neuladen die Stelle hält.
   const [n, r] = decodeURIComponent(location.hash.slice(1)).split('/');
   const ci = data.characters.findIndex((c) => c.name === n);
   if (ci >= 0) state.char = ci;
-  const ri = data.characters[state.char].races.findIndex((x) => x.name === r);
-  state.race = ri >= 0 ? ri : ownIndex();
-  state.look = isOwn() ? 'original' : 'default';
+  if (ci >= 0 && r) state.pick[n] = r;
+  for (const c of data.characters) {
+    const i = c.races.findIndex((x) => x.name === state.pick[c.name]);
+    state.pick[c.name] = (i >= 0 && markOf(c, c.races[i]) !== 'nein' ? c.races[i] : startRace(c)).name;
+  }
+  syncRace();
   el('chars').innerHTML = data.characters.map((c, i) => `<button data-i="${i}" style="--c:${CLASS_COLOR[c.classId] ?? 'var(--gold)'}"><b>${c.name}</b><span>${c.raceName} · ${c.spec} ${c.className}</span></button>`).join('');
   el('chars').onclick = (e) => { const b = e.target.closest('button'); if (b) setChar(+b.dataset.i); };
+  el('mode').onclick = (e) => { const b = e.target.closest('button'); if (b) setMode(b.dataset.mode); };
   el('races').onclick = (e) => { const b = e.target.closest('button'); if (b) setRace(+b.dataset.i); };
   el('prev').onclick = () => step(-1);
   el('next').onclick = () => step(1);
@@ -170,19 +217,34 @@ async function init() {
   el('look').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.h) toggleHelm(); else setLook(b.dataset.l); };
   el('marks').onclick = (e) => { const b = e.target.closest('button'); if (b) setMark(b.dataset.m); };
   el('filter').onclick = (e) => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); };
+  el('slots').onclick = (e) => {
+    const slot = e.target.closest('.slot');
+    if (!slot) return;
+    const ci = +slot.dataset.c;
+    if (ci !== state.char) selectSlot(ci);
+    const b = e.target.closest('button');
+    if (b?.dataset.step) step(+b.dataset.step);
+    else if (b?.dataset.m) setMark(b.dataset.m);
+  };
   el('grid').onclick = (e) => {
     const b = e.target.closest('button.cell:not(.na)');
     if (!b) return;
+    if (state.mode === 'gruppe') {
+      selectSlot(+b.dataset.c);
+      return setRace(char().races.findIndex((r) => r.name === b.dataset.r));
+    }
     if (+b.dataset.c !== state.char) setChar(+b.dataset.c, b.dataset.r);
     else setRace(char().races.findIndex((r) => r.name === b.dataset.r));
   };
   el('foot').textContent = `Daten vom ${new Date(data.generatedAt).toLocaleString('de-DE')} · Battle.net API, 3D von Wowhead`;
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const n = data.characters.length;
     if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);
-    else if (e.key === 'ArrowDown') setChar((state.char + 1) % data.characters.length);
-    else if (e.key === 'ArrowUp') setChar((state.char + data.characters.length - 1) % data.characters.length);
+    else if (e.key === 'ArrowDown') setChar((state.char + 1) % n);
+    else if (e.key === 'ArrowUp') setChar((state.char + n - 1) % n);
+    else if (e.key === 'g' || e.key === 'G') setMode(state.mode === 'gruppe' ? 'einzeln' : 'gruppe');
     else if (e.key === 'w' || e.key === 'W') setLook('random');
     else if (e.key === 'h' || e.key === 'H') toggleHelm();
     else if (/^[jJyY]$/.test(e.key)) setMark('ja');
@@ -191,44 +253,82 @@ async function init() {
     else if (e.key === 'Backspace' || e.key === '0') setMark(null);
     else if (e.key === 'f' || e.key === 'F') setFilter(FILTERS[(FILTERS.findIndex(([f]) => f === state.filter) + 1) % FILTERS.length][0]);
     else if (e.key === 'd' || e.key === 'D') setAnim(state.anim === 'EmoteDance' ? 'Stand' : 'EmoteDance');
-    else if (/^[1-9]$/.test(e.key) && +e.key <= data.characters.length) setChar(+e.key - 1);
+    else if (/^[1-9]$/.test(e.key) && +e.key <= n) setChar(+e.key - 1);
     else return;
     e.preventDefault();
   });
-  // Der Viewer passt seine Größe nicht selbst an. Nach einer Größenänderung des Fensters das Modell neu aufbauen.
+  // Der Viewer passt seine Größe nicht selbst an. Nach einer Größenänderung des Fensters die Modelle neu aufbauen.
   let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(show, 400); });
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(rebuild, 400); });
   render();
 }
 
 const char = () => data.characters[state.char];
 const race = () => char().races[state.race];
-const ownIndex = () => Math.max(0, char().races.findIndex((r) => r.id === char().race || (r.also ?? []).includes(char().race)));
-const isOwn = () => race().id === char().race || (race().also ?? []).includes(char().race);
+const isOwnRace = (c, r) => r.id === c.race || (r.also ?? []).includes(c.race);
+const isOwn = () => isOwnRace(char(), race());
+const markOf = (c, r) => marks[c.name]?.[r.name] ?? null;
+const raceOf = (c) => c.races.find((x) => x.name === state.pick[c.name]) ?? c.races[0];
+// Startrasse: die eigene, wenn sie nicht ausgeschlossen ist, sonst die erste ohne Nein.
+const startRace = (c) => c.races.find((x) => isOwnRace(c, x) && markOf(c, x) !== 'nein') ?? candidates(c)[0];
+// Rassen der Gruppe: alle ohne Nein. Sind alle ausgeschlossen, bleiben alle.
+function candidates(c) {
+  const list = c.races.filter((x) => markOf(c, x) !== 'nein');
+  return list.length ? list : c.races;
+}
+const canOriginal = (c, r) => isOwnRace(c, r) && !c.female;
+const lookOf = (c) => state.looks[c.name] ?? (canOriginal(c, raceOf(c)) ? 'original' : 'default');
+function syncRace() { state.race = Math.max(0, char().races.indexOf(raceOf(char()))); }
+function savePick() { localStorage.setItem('mockup-wahl', JSON.stringify(state.pick)); }
 
+function setMode(m) {
+  if (m === state.mode) return;
+  state.mode = m;
+  localStorage.setItem('mockup-ansicht', m);
+  // Die Gruppe zeigt nie Rassen mit Nein.
+  if (m === 'gruppe') {
+    for (const c of data.characters) if (markOf(c, raceOf(c)) === 'nein') { state.pick[c.name] = startRace(c).name; delete state.looks[c.name]; }
+    syncRace();
+  }
+  rebuild();
+}
+function rebuild() {
+  clearSingle();
+  clearSlots();
+  render();
+}
+function selectSlot(ci) {
+  state.char = ci;
+  syncRace();
+  renderSide();
+}
 function setChar(i, raceName) {
   if (i === state.char) return;
+  if (state.mode === 'gruppe') return selectSlot(i);
   const prevRace = raceName ?? race().name;
   state.char = i;
-  // Gleiche Rasse behalten, wenn die Klasse sie auch spielen kann. Sonst die eigene Rasse.
-  const same = char().races.findIndex((r) => r.name === prevRace);
-  state.race = same >= 0 ? same : ownIndex();
-  state.look = isOwn() && !char().female ? 'original' : 'default';
+  // Einzelansicht: gleiche Rasse behalten, wenn die Klasse sie auch spielen kann. Sonst die gemerkte Rasse.
+  if (char().races.some((r) => r.name === prevRace)) { state.pick[char().name] = prevRace; delete state.looks[char().name]; }
+  syncRace();
+  savePick();
   render();
 }
 function setRace(i) {
-  state.race = (i + char().races.length) % char().races.length;
-  state.look = isOwn() && !char().female ? 'original' : state.look === 'random' ? 'random' : 'default';
-  render();
+  const c = char();
+  const prevLook = state.looks[c.name];
+  state.race = (i + c.races.length) % c.races.length;
+  state.pick[c.name] = race().name;
+  state.looks[c.name] = canOriginal(c, race()) ? 'original' : prevLook === 'random' ? 'random' : 'default';
+  savePick();
+  if (state.mode === 'gruppe') { renderSide(); showSlot(state.char); } else render();
 }
 function step(d) {
-  const n = char().races.length;
+  const c = char(), n = c.races.length;
   for (let k = 1; k <= n; k++) {
     const i = (state.race + d * k + n * n) % n;
-    if (visible(char(), char().races[i])) return setRace(i);
+    if (state.mode === 'gruppe' ? candidates(c).includes(c.races[i]) : visible(c, c.races[i])) return setRace(i);
   }
 }
-const markOf = (c, r) => marks[c.name]?.[r.name] ?? null;
 function visible(c, r) {
   const m = markOf(c, r);
   return state.filter === 'alle' || (state.filter === 'ohne-nein' && m !== 'nein') || (state.filter === 'ja' && m === 'ja');
@@ -243,28 +343,28 @@ function setMark(m) {
   fetch('auswahl', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(marks) })
     .catch((err) => console.warn('Auswahl nicht gespeichert', err));
   renderMarks();
+  if (state.mode === 'gruppe') renderSlotHeads();
 }
 function setFilter(f) {
   state.filter = f;
-  localStorage.setItem('mockup-filter', f);
+  localStorage.setItem('mockup-filter-2', f);
   renderMarks();
 }
 function setLook(l) {
-  if (l === 'original' && !(isOwn() && !char().female)) return;
-  state.look = l;
-  if (l === 'random') state.seed++;
-  render();
+  const c = char();
+  if (l === 'original' && !canOriginal(c, race())) return;
+  state.looks[c.name] = l;
+  if (state.mode === 'gruppe') { renderSide(); showSlot(state.char); } else render();
 }
 function toggleHelm() {
-  if (!hasHelm()) return;
   state.noHelm = !state.noHelm;
   localStorage.setItem('mockup-ohne-helm', state.noHelm ? '1' : '0');
-  render();
+  rebuild();
 }
-const hasHelm = () => char().items.some(([slot]) => slot === 1);
+const hasHelm = (c = char()) => c.items.some(([slot]) => slot === 1);
 function setAnim(a) {
   state.anim = a;
-  if (viewer) Model3D.play(viewer, a);
+  for (const v of [single.viewer, ...slots.map((s) => s?.viewer)]) if (v) Model3D.play(v, a);
   markAnims();
 }
 function markAnims() {
@@ -272,46 +372,62 @@ function markAnims() {
 }
 
 function render() {
+  el('stage').classList.toggle('group', state.mode === 'gruppe');
+  for (const b of el('mode').children) b.setAttribute('aria-pressed', b.dataset.mode === state.mode);
+  renderSide();
+  markAnims();
+  if (state.mode === 'gruppe') {
+    renderSlots();
+    data.characters.forEach((_, ci) => showSlot(ci));
+  } else {
+    showSingle();
+  }
+}
+
+// Seitenleiste, Kopf und Titel: alles, was vom gewählten Charakter abhängt, ohne Modell.
+function renderSide() {
   const c = char(), r = race();
   history.replaceState(null, '', `#${encodeURIComponent(c.name)}/${encodeURIComponent(r.name)}`);
-  document.title = `${c.name} als ${r.name} · Rassen-Mockup`;
+  document.title = state.mode === 'gruppe' ? 'Gruppe · Rassen-Mockup' : `${c.name} als ${r.name} · Rassen-Mockup`;
   for (const b of el('chars').children) b.setAttribute('aria-pressed', +b.dataset.i === state.char);
   el('tRace').textContent = r.name;
   el('tFaction').innerHTML = factionTag(r);
   el('tSub').textContent = `${c.name} · ${c.spec} ${c.className} · männlich`;
   el('tTag').innerHTML = isOwn() ? `<span class="tag">${c.female ? 'Eigene Rasse (Original weiblich)' : 'Eigene Rasse'}</span>` : '';
   renderMarks();
-  const canOrig = isOwn() && !c.female;
-  el('look').innerHTML = (canOrig ? `<button data-l="original" aria-pressed="${state.look === 'original'}">Original</button>` : '')
-    + `<button data-l="default" aria-pressed="${state.look === 'default'}">Standard</button>`
-    + `<button data-l="random" aria-pressed="${state.look === 'random'}">Würfeln <kbd>W</kbd></button>`
-    + `<button data-h="1" aria-pressed="${state.noHelm && hasHelm()}" ${hasHelm() ? '' : 'disabled title="Trägt keinen Helm"'}>Helm ausblenden <kbd>H</kbd></button>`
-    + `<p>${canOrig ? 'Original: Haut, Gesicht und Haare wie im Spiel.' : 'Andere Rasse: Standardaussehen oder zufällige Optionen.'}</p>`;
-  el('ref').innerHTML = c.render ? `<img src="${c.render}" alt="${c.name} im Spiel"><div>${c.raceName}, ${c.female ? 'weiblich' : 'männlich'}</div>` : '<div>Kein Bild</div>';
+  const canOrig = canOriginal(c, r), look = lookOf(c);
+  el('look').innerHTML = (canOrig ? `<button data-l="original" aria-pressed="${look === 'original'}">Original</button>` : '')
+    + `<button data-l="default" aria-pressed="${look === 'default'}">Standard</button>`
+    + `<button data-l="random" aria-pressed="${look === 'random'}">Würfeln <kbd>W</kbd></button>`
+    + `<button data-h="1" aria-pressed="${state.noHelm}">Helm ausblenden <kbd>H</kbd></button>`
+    + `<p>${state.mode === 'gruppe' ? `Gilt für ${c.name}. Helm ausblenden gilt für alle. ` : ''}${canOrig ? 'Original: Haut, Gesicht und Haare wie im Spiel.' : 'Andere Rasse: Standardaussehen oder zufällige Optionen.'}</p>`;
+  el('ref').innerHTML = c.render ? `<img src="${c.render}" alt="${c.name} im Spiel"><div>${c.name}: ${c.raceName}, ${c.female ? 'weiblich' : 'männlich'}</div>` : '<div>Kein Bild</div>';
   el('items').innerHTML = c.list.map((it) => `<li><span>${it.slot}</span>${it.name}</li>`).join('');
-  markAnims();
-  show();
+  if (state.mode === 'gruppe') renderSlotHeads();
 }
 
 // Alles, was von den Markierungen abhängt, ohne das Modell neu zu laden.
 function renderMarks() {
   const c = char(), r = race(), m = markOf(c, r);
+  const group = state.mode === 'gruppe';
   el('marks').innerHTML = MARKS.map(([k, sym, label, key]) => `<button class="m-${k}" data-m="${k}" aria-pressed="${m === k}">${sym} ${label} <kbd>${key}</kbd></button>`).join('');
-  el('filter').innerHTML = FILTERS.map(([f, l]) => `<button data-f="${f}" aria-pressed="${state.filter === f}">${l}</button>`).join('');
+  el('filter').innerHTML = group ? '' : FILTERS.map(([f, l]) => `<button data-f="${f}" aria-pressed="${state.filter === f}">${l}</button>`).join('');
+  el('filter').style.display = group ? 'none' : '';
+  const shownIn = (x) => (group ? candidates(c).includes(x) : visible(c, x));
   const badge = (mk) => { const d = MARKS.find(([k]) => k === mk); return d ? `<span class="badge m-${d[0]}">${d[1]}</span>` : ''; };
   const no = data.races.filter((x) => !c.races.includes(x));
-  el('races').innerHTML = c.races.map((x, i) => `<button data-i="${i}" aria-current="${i === state.race}" class="${visible(c, x) ? '' : 'out'}"><span class="r">${badge(markOf(c, x))}${x.name}</span><span class="side">${x.id === c.race || (x.also ?? []).includes(c.race) ? '<small>aktuell</small>' : ''}${factionTag(x)}</span></button>`).join('')
+  el('races').innerHTML = c.races.map((x, i) => `<button data-i="${i}" aria-current="${i === state.race}" class="${shownIn(x) ? '' : 'out'}"><span class="r">${badge(markOf(c, x))}${x.name}</span><span class="side">${isOwnRace(c, x) ? '<small>aktuell</small>' : ''}${factionTag(x)}</span></button>`).join('')
     + no.map((x) => `<div class="no" title="Als ${c.className} im Spiel nicht wählbar">${x.name}</div>`).join('');
-  const shown = c.races.filter((x) => visible(c, x));
+  const shown = c.races.filter(shownIn);
   const pos = shown.indexOf(r);
   el('count').textContent = state.filter === 'alle' ? `${state.race + 1} / ${c.races.length}` : `${pos >= 0 ? pos + 1 : '–'} / ${shown.length} im Filter`;
-  // Übersicht: Zeile je Charakter, Spalte je Rasse.
+  // Übersicht: Zeile je Charakter, Spalte je Rasse. Markiert ist die gewählte Rasse jedes Charakters.
   el('grid').innerHTML = `<tr><th></th>${data.races.map((x) => `<th class="${(x.factions ?? []).length > 1 ? 'BOTH' : x.factions?.[0] ?? ''}" title="${x.name} · ${(x.factions ?? []).map((f) => FACTION[f]).join(' und ')}">${SHORT[x.name] ?? x.name.slice(0, 2)}</th>`).join('')}</tr>`
     + data.characters.map((ch, ci) => `<tr><td title="${ch.name}">${ch.name}</td>${data.races.map((x) => {
       if (!ch.races.includes(x)) return `<td><span class="cell na" title="Als ${ch.className} nicht wählbar">·</span></td>`;
       const mk = markOf(ch, x);
       const sym = MARKS.find(([k]) => k === mk)?.[1] ?? '';
-      const cur = ci === state.char && x === r ? ' cur' : '';
+      const cur = (group ? raceOf(ch) === x : ci === state.char && x === r) ? ' cur' : '';
       return `<td><button class="cell ${mk ?? ''}${cur}" data-c="${ci}" data-r="${x.name}" title="${ch.name} als ${x.name}">${sym}</button></td>`;
     }).join('')}</tr>`).join('');
   const count = (k) => c.races.filter((x) => markOf(c, x) === k).length;
@@ -319,27 +435,92 @@ function renderMarks() {
   el('sum').innerHTML = `${c.name}: <b>${count('ja')}</b> Ja · <b>${count('vielleicht')}</b> Vielleicht · <b>${count('nein')}</b> Nein · <b>${open}</b> offen`;
 }
 
+// ---- Gruppe ---------------------------------------------------------------
+
+function renderSlots() {
+  el('slots').innerHTML = data.characters.map((c, ci) => `<div class="slot" data-c="${ci}" style="--c:${CLASS_COLOR[c.classId] ?? 'var(--gold)'}">
+    <div class="shead"></div><div class="sload">Modell lädt …</div><div class="sfoot"></div></div>`).join('');
+  renderSlotHeads();
+}
+function renderSlotHeads() {
+  const els = el('slots').children;
+  data.characters.forEach((c, ci) => {
+    const slot = els[ci];
+    if (!slot) return;
+    const r = raceOf(c), list = candidates(c), m = markOf(c, r);
+    slot.classList.toggle('sel', ci === state.char);
+    slot.querySelector('.shead').innerHTML = `<div class="n">${c.name} · ${c.className}</div><div class="rn" title="${r.name}">${r.name}</div>${factionTag(r)}
+      <div class="row"><button data-step="-1" aria-label="Vorherige Rasse">‹</button><span>${Math.max(1, list.indexOf(r) + 1)} / ${list.length}</span><button data-step="1" aria-label="Nächste Rasse">›</button></div>`;
+    slot.querySelector('.sfoot').innerHTML = MARKS.map(([k, sym, label]) => `<button class="m-${k}" data-m="${k}" aria-pressed="${m === k}" title="${label}">${sym}</button>`).join('');
+  });
+  // Gemeinsame Fraktion der Gruppe. Earthen passt zu beiden.
+  const sets = data.characters.map((c) => raceOf(c).factions ?? []);
+  const common = ['ALLIANCE', 'HORDE'].filter((f) => sets.every((s) => s.includes(f)));
+  const counts = ['ALLIANCE', 'HORDE'].map((f) => `${FACTION[f]} <b>${sets.filter((s) => s.length === 1 && s[0] === f).length}</b>`).join(' · ');
+  el('gsum').innerHTML = common.length
+    ? `<span class="ok">✓ Gemeinsame Fraktion: ${common.map((f) => FACTION[f]).join(' oder ')}</span>`
+    : `<span class="bad">✗ Keine gemeinsame Fraktion</span> · ${counts}`;
+}
+function clearSlots() {
+  for (const s of slots) { if (s?.viewer) Model3D.destroy(s.viewer); s?.box?.remove(); if (s) s.token++; }
+  slots.length = 0;
+}
+async function showSlot(ci) {
+  const s = (slots[ci] ??= { viewer: null, box: null, token: 0 });
+  const my = ++s.token;
+  const c = data.characters[ci], r = raceOf(c), look = lookOf(c);
+  const options = look === 'original' ? c.options : await pickOptions(r.model, look === 'random');
+  if (my !== s.token) return;
+  if (s.viewer) { Model3D.destroy(s.viewer); s.viewer = null; }
+  s.box?.remove();
+  const slot = el('slots').children[ci];
+  if (!slot) return;
+  s.box = document.createElement('div');
+  s.box.className = 'mv';
+  slot.prepend(s.box);
+  try {
+    const v = await Model3D.mount(s.box, modelOf(c, r, options), 'live', { priority: ci === state.char });
+    if (my !== s.token) { Model3D.destroy(v); return; }
+    s.viewer = v;
+    v.setZoom(-1.5);
+    if (state.anim !== 'Stand') Model3D.play(v, state.anim);
+  } catch (err) {
+    if (my === s.token) console.warn(err);
+  }
+}
+
+// ---- Einzeln --------------------------------------------------------------
+
 // Wowhead lädt ein Modell über die ChrModel-ID, Model3D rechnet sie als race * 2 - 1 + gender.
 // Darum geht hier (model + 1) / 2 als race hinein, mit gender 0 (männlich).
-async function show() {
-  const my = ++token;
-  const c = char(), r = race();
-  const options = state.look === 'original' ? c.options : await pickOptions(r.model, state.look === 'random');
-  if (my !== token) return;
-  if (viewer) { Model3D.destroy(viewer); viewer = null; }
-  box?.remove();
-  box = document.createElement('div');
-  box.className = 'mv';
-  el('stage').prepend(box);
+function modelOf(c, r, options) {
+  return { race: (r.model + 1) / 2, gender: 0, options, items: state.noHelm ? c.items.filter(([slot]) => slot !== 1) : c.items };
+}
+function clearSingle() {
+  single.token++;
+  if (single.viewer) Model3D.destroy(single.viewer);
+  single.box?.remove();
+  single.viewer = single.box = null;
+}
+async function showSingle() {
+  const my = ++single.token;
+  const c = char(), r = race(), look = lookOf(c);
+  const options = look === 'original' ? c.options : await pickOptions(r.model, look === 'random');
+  if (my !== single.token) return;
+  if (single.viewer) { Model3D.destroy(single.viewer); single.viewer = null; }
+  single.box?.remove();
+  single.box = document.createElement('div');
+  single.box.className = 'mv';
+  el('stage').prepend(single.box);
   try {
-    const v = await Model3D.mount(box, { race: (r.model + 1) / 2, gender: 0, options, items: state.noHelm ? c.items.filter(([slot]) => slot !== 1) : c.items }, 'live', { priority: true });
-    if (my !== token) { Model3D.destroy(v); return; }
-    viewer = v;
+    const v = await Model3D.mount(single.box, modelOf(c, r, options), 'live', { priority: true });
+    if (my !== single.token) { Model3D.destroy(v); return; }
+    single.viewer = v;
     // Etwas weiter weg als der Standard des Viewers: Kopf, Schulterteile und Füße bleiben im Bild.
-    viewer.setZoom(-1.8);
-    if (state.anim !== 'Stand') Model3D.play(viewer, state.anim);
+    v.setZoom(-1.8);
+    if (state.anim !== 'Stand') Model3D.play(v, state.anim);
   } catch (err) {
-    if (my === token) console.warn(err);
+    if (my === single.token) console.warn(err);
   }
 }
 
