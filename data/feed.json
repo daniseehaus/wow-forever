@@ -296,7 +296,7 @@
   },
   "heili-kabel": {
    "level": 33,
-   "lastLogin": 1797702455000,
+   "lastLogin": 1797784659000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -415,8 +415,8 @@
     9623
    ],
    "profs": {
-    "Tailoring": 157,
-    "Enchanting": 88,
+    "Tailoring": 158,
+    "Enchanting": 150,
     "Cooking": 54,
     "Fishing": 1,
     "First Aid": 20
@@ -444,7 +444,14 @@
     62356,
     770,
     856,
-    62016
+    62016,
+    773,
+    775,
+    62033,
+    851,
+    850,
+    736,
+    62018
    ],
    "guild": "Geilbleiber"
   },
@@ -5160,6 +5167,22 @@
    "ilvl": 36,
    "prev": 32,
    "prevName": "Bogenschützen-Langbogen"
+  },
+  {
+   "t": 1797782040000,
+   "key": "heili-kabel",
+   "type": "achievement",
+   "id": 62018,
+   "name": "Verzauberkunstgeselle",
+   "desc": "Erzielt zum ersten Mal 150 Fertigkeitspunkte in Verzauberkunst.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/136244.jpg"
+  },
+  {
+   "t": 1797784659000,
+   "key": "heili-kabel",
+   "type": "prof",
+   "name": "Enchanting",
+   "skill": 150
   }
  ]
 }
