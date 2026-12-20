@@ -14,7 +14,7 @@ Blizzard aktualisiert ein Profil erst nach dem Logout, häufiger abzufragen brin
 | `scripts/build-talents.mjs` | Baut `site/talents.json` mit den Forever-Talentbäumen aus der Battle.net API (`npm run build-talents`) |
 | `scripts/mirror-models.mjs` | Spiegelt die 3D-Modelldateien von Wowhead nach `site/modelviewer/` |
 | `scripts/model-proxy.mjs` | Lokaler Proxy für 3D-Tests ohne Spiegelung |
-| `scripts/retail-mockup.mjs`, `mockup/retail/` | Lokales Rassen-Mockup für Retail-Charaktere auf Blackmoore (Port 8090). Transmog-Varianten über die Spieltabellen ItemModifiedAppearance und ItemAppearance von wago.tools |
+| `scripts/retail-mockup.mjs`, `mockup/retail/` | Lokales Rassen-Mockup für Retail-Charaktere auf Blackmoore (Port 8090), `vergleich.html` stellt zwei Rassen eines Charakters gegenüber. Transmog-Varianten über die Spieltabellen ItemModifiedAppearance und ItemAppearance von wago.tools |
 | `site/` | Die Seite (HTML, CSS, JS ohne Build-Schritt) |
 | `site/renders/` | 2D-Renders der Charaktere als WebP, schreibt `fetch.mjs` (mit `sharp`, nicht im Repo) |
 | `site/vote/` | Abstimmung über den Wappenrock, beendet am 12.12.2026: nur noch ein Hinweis mit Link zur Show. Die 15 Designs in `designs.json` und die Vorschaubilder in `wappen/` braucht die Show |
