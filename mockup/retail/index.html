@@ -128,6 +128,8 @@
   .sfoot button { padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px; background: rgba(22,19,15,.85); color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
   .sfoot button:hover { border-color: var(--mc); }
   .sfoot button[aria-pressed="true"] { background: var(--mc); border-color: var(--mc); color: #140f09; font-weight: 700; }
+  .winfo { margin: 6px 0 0; color: var(--dim); font-size: 12px; }
+  .winfo:empty { display: none; }
   .wsel { width: 100%; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: #1b1712; color: var(--text); font: inherit; font-size: 13px; padding: 0 6px; }
   .editor { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
   .editor .opt { display: grid; grid-template-columns: 96px 26px 1fr 26px; align-items: center; gap: 4px; font-size: 12px; }
@@ -224,7 +226,7 @@
   <aside>
     <div><h2>Übersicht</h2><table class="grid" id="grid"></table><div class="sum" id="sum"></div></div>
     <div><h2>Rassen</h2><div class="filter" id="filter"></div><div class="races" id="races"></div></div>
-    <div id="weaponBox"><h2>Waffen</h2><select class="wsel" id="weapon"></select></div>
+    <div id="weaponBox"><h2>Waffen</h2><select class="wsel" id="weapon"></select><p class="winfo" id="weaponInfo"></p></div>
     <div><h2>Aussehen</h2><div class="look" id="look"></div><div class="editor" id="editor"></div></div>
     <div><h2>Original im Spiel</h2><div class="ref" id="ref"></div></div>
     <div><h2>Transmog</h2><ul class="items" id="items"></ul></div>
@@ -267,24 +269,27 @@ const shown = {};
 const customKey = (c, r) => `${c.name}|${r.name}`;
 const saveCustom = () => localStorage.setItem('mockup-aussehen', JSON.stringify(custom));
 
-// Waffen zum Ausprobieren statt der getragenen: [Name, [[Slot, Display-ID], ...]]. Display-IDs aus den Spieltabellen
-// (ItemModifiedAppearance, ItemAppearance). Doomhammer (Item 128819) in drei leuchtenden Varianten, in beiden Händen.
+// Waffen zum Ausprobieren statt der getragenen: [Name, [[Slot, Display-ID], ...], Herkunft].
+// Display-IDs aus den Spieldaten (ItemModifiedAppearance, ItemAppearance, Artefakt-Tabellen von wago.tools).
+// Doomhammer: Artefakt der Verstärker-Schamanen (Legion), Haupthand Item 128819, Nebenhand Fury of the Stonemother
+// Item 128873. Je Set Haupt- und Nebenhand mit demselben Modifier. Herkunft laut warcraft.wiki.gg (Stand Oktober 2025).
 // Slot 13 Haupthand, 22 Nebenhand, 17 Zweihand. Die erste Wahl gilt als Standard, „Original“ zeigt die getragenen Waffen.
 const WEAPONS = {
   Gluzanda: [
-    ['Doomhammer · Blitz (2×)', [[13, 153942], [22, 153942]]],
-    ['Doomhammer · Feuer (2×)', [[13, 152637], [22, 152637]]],
-    ['Doomhammer · Eisblau (2×)', [[13, 152625], [22, 152625]]],
+    ['Doomhammer · Zandalar Champion', [[13, 153942], [22, 158057]], 'Artefakt-Aussehen „Hidden“ (Legion): The Warmace of Shirvallah finden, Farbvarianten über 30 Legion-Dungeons, 200 Weltquests, 1.000 getötete Spieler.'],
+    ["Doomhammer · Blackhand's Fate", [[13, 152637], [22, 158066]], 'Artefakt-Aussehen „War-torn“ (Legion): PvP, Ehrenstufe 10, 30, 50 und 80.'],
+    ["Doomhammer · Legion's Doom", [[13, 152625], [22, 158072]], 'Artefakt-Aussehen „Valorous“ (Legion): Questreihe Balance of Power, Farbvarianten über Weltbosse, Mythisch+ 15 und Glory of the Legion Hero.'],
   ],
   Bigbonks: [
-    ['Gorehowl', [[17, 677854]]],
-    ['Gorehowl, Might of the Warchief', [[17, 671874]]],
-    ["Xal'atoh, Desecrated Image of Gorehowl", [[17, 124225]]],
-    ['Shadowmourne', [[17, 184920]]],
+    ["Fyr'alath the Dreamrender", [[17, 670081]], 'Legendäre Zweihandaxt (Dragonflight): Beute von Fyrakk in Amirdrassil, danach Questreihe „The Shadowflame Axe“. Nur Krieger, Paladin und Todesritter.'],
+    ['Gorehowl', [[17, 677854]], ''],
+    ['Gorehowl, Might of the Warchief', [[17, 671874]], ''],
+    ["Xal'atoh, Desecrated Image of Gorehowl", [[17, 124225]], ''],
+    ['Shadowmourne', [[17, 184920]], ''],
   ],
 };
 const WEAPON_SLOTS = [13, 14, 15, 17, 21, 22, 23, 26];
-const weaponChoice = (() => { try { return JSON.parse(localStorage.getItem('mockup-waffen') ?? '{}'); } catch { return {}; } })();
+const weaponChoice = (() => { try { return JSON.parse(localStorage.getItem('mockup-waffen-2') ?? '{}'); } catch { return {}; } })();
 // Index in WEAPONS oder -1 für die getragenen Waffen.
 const weaponOf = (c) => (WEAPONS[c.name] ? weaponChoice[c.name] ?? 0 : -1);
 function itemsOf(c) {
@@ -296,7 +301,7 @@ function itemsOf(c) {
 function setWeapon(i) {
   const c = char();
   weaponChoice[c.name] = i;
-  localStorage.setItem('mockup-waffen', JSON.stringify(weaponChoice));
+  localStorage.setItem('mockup-waffen-2', JSON.stringify(weaponChoice));
   renderSide();
   if (multi()) showSlot(state.char); else showSingle();
 }
@@ -542,6 +547,7 @@ function renderSide() {
   if (WEAPONS[c.name]) {
     el('weapon').innerHTML = WEAPONS[c.name].map(([n], i) => `<option value="${i}" ${i === w ? 'selected' : ''}>${n}</option>`).join('')
       + `<option value="-1" ${w < 0 ? 'selected' : ''}>Original (getragen)</option>`;
+    el('weaponInfo').textContent = w >= 0 ? WEAPONS[c.name][w][2] ?? '' : '';
   }
   // Ersetzte Waffen stehen in der Liste durchgestrichen.
   const weaponRow = /^(Main Hand|Off Hand|Ranged)$/;
@@ -628,6 +634,7 @@ async function showSlot(ci) {
     const v = await Model3D.mount(s.box, modelOf(c, r, options), 'live', { priority: ci === state.char });
     if (my !== s.token) { Model3D.destroy(v); return; }
     s.viewer = v;
+    attachRotate(s.box, () => s.viewer);
     if (state.mode === 'lager' && v.renderer) campCamera(v, s.box, ci);
     else v.setZoom(-1.5);
     if (state.anim !== 'Stand') Model3D.play(v, state.anim);
@@ -685,6 +692,27 @@ function campFeet(box) {
   return null;
 }
 
+// Drehen mit der Maus: Der Wowhead-Viewer hört Mausbewegungen nur für einen Viewer ab (ein gemeinsamer Handler am
+// Dokument). Bei mehreren Figuren drehte sich darum keine. Hier dreht jede Figur selbst, der Viewer bekommt den Klick nicht.
+function attachRotate(box, getViewer) {
+  const stop = (e) => e.stopPropagation();
+  box.addEventListener('mousedown', stop, true);
+  box.addEventListener('touchstart', stop, true);
+  box.addEventListener('pointerdown', (e) => {
+    const r = getViewer()?.renderer;
+    if (!r || e.button !== 0) return;
+    const x0 = e.clientX, az0 = r.azimuth;
+    box.setPointerCapture(e.pointerId);
+    const move = (ev) => { r.azimuth = az0 - (ev.clientX - x0) * 0.01; };
+    const up = () => { box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up); };
+    box.addEventListener('pointermove', move);
+    box.addEventListener('pointerup', up);
+    box.addEventListener('pointercancel', up);
+  });
+  box.style.touchAction = 'pan-y';
+  box.style.cursor = 'grab';
+}
+
 // ---- Einzeln --------------------------------------------------------------
 
 // Wowhead lädt ein Modell über die ChrModel-ID, Model3D rechnet sie als race * 2 - 1 + gender.
@@ -714,6 +742,7 @@ async function showSingle() {
     const v = await Model3D.mount(single.box, modelOf(c, r, options), 'live', { priority: true });
     if (my !== single.token) { Model3D.destroy(v); return; }
     single.viewer = v;
+    attachRotate(single.box, () => single.viewer);
     // Etwas weiter weg als der Standard des Viewers: Kopf, Schulterteile und Füße bleiben im Bild.
     v.setZoom(-1.8);
     if (state.anim !== 'Stand') Model3D.play(v, state.anim);
