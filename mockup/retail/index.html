@@ -136,16 +136,71 @@
   .editor .opt select { min-width: 0; height: 26px; border: 1px solid var(--line); border-radius: 5px; background: #1b1712; color: var(--text); font: inherit; font-size: 12px; padding: 0 4px; }
   .editor .opt.changed > span { color: var(--gold2); }
   .editor .hint { color: var(--dim); font-size: 11px; margin-top: 4px; }
-  @media (max-width: 1350px) { .keys { display: none; } .chars button { padding: 5px 10px; } }
+  /* Lagerfeuer: eigene Szene, alle vier im Halbkreis um ein Feuer. */
+  .scene, .firelight { display: none; }
+  .stage.camp { background: #07070a; }
+  .stage.camp .scene { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  .stage.camp .firelight { display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    background: radial-gradient(ellipse 38% 60% at 50% 80%, rgba(255,150,60,.30), transparent 70%);
+    mix-blend-mode: soft-light; animation: flicker 2.6s ease-in-out infinite; }
+  .stage.camp .firelight::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 75% 85% at 50% 70%, transparent 55%, rgba(0,0,0,.65) 100%); }
+  .sky { position: absolute; inset: 0;
+    background: radial-gradient(1px 1px at 12% 18%, #c9c3b6 50%, transparent 51%), radial-gradient(1px 1px at 27% 9%, #8d877c 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 41% 22%, #d9d2c2 50%, transparent 51%), radial-gradient(1px 1px at 63% 12%, #a39c8f 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 25%, #c9c3b6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 8%, #8d877c 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 4%, #c9c3b6 50%, transparent 51%), radial-gradient(1px 1px at 6% 33%, #8d877c 50%, transparent 51%),
+      linear-gradient(#04050a 0%, #0b0b14 45%, #18110c 70%, #0c0806 100%); }
+  .ground { position: absolute; left: -10%; right: -10%; bottom: 0; height: 42%;
+    background: radial-gradient(ellipse 55% 60% at 50% 35%, #2b1a0e 0%, #160e08 55%, #080504 100%); border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
+  .groundglow { position: absolute; left: 50%; bottom: 4%; width: 70%; height: 30%; transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,140,50,.42), rgba(255,110,30,.12) 45%, transparent 70%); animation: flicker 2.6s ease-in-out infinite; }
+  .fire { position: absolute; left: 50%; bottom: 16%; width: 130px; height: 190px; transform: translateX(-50%); z-index: 2; }
+  .stones { position: absolute; left: 50%; bottom: -6px; width: 150px; height: 34px; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 40%, transparent 52%, #3b342d 54%, #1f1b17 70%, transparent 72%); }
+  .log { position: absolute; left: 50%; bottom: 6px; width: 110px; height: 16px; margin-left: -55px; border-radius: 8px;
+    background: linear-gradient(#5a3a22, #2a1a0e); box-shadow: inset 0 -3px 0 rgba(0,0,0,.4), 0 0 14px rgba(255,120,40,.35); }
+  .log.a { transform: rotate(18deg); } .log.b { transform: rotate(-18deg); }
+  .flame { position: absolute; left: 50%; bottom: 14px; transform-origin: 50% 100%; border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    filter: blur(1.5px); mix-blend-mode: screen; animation: burn var(--sp, 1.1s) ease-in-out infinite alternate; }
+  .f1 { width: 74px; height: 120px; margin-left: -37px; background: radial-gradient(ellipse at 50% 80%, #ff8a1f 0%, #e0420e 45%, transparent 72%); --sp: 1.3s; }
+  .f2 { width: 54px; height: 150px; margin-left: -30px; background: radial-gradient(ellipse at 50% 85%, #ffb347 0%, #ff6a1a 40%, transparent 70%); --sp: .9s; animation-delay: -.3s; }
+  .f3 { width: 36px; height: 96px; margin-left: -10px; background: radial-gradient(ellipse at 50% 85%, #fff2b0 0%, #ffc24a 35%, transparent 70%); --sp: .7s; animation-delay: -.5s; }
+  .f4 { width: 26px; height: 70px; margin-left: -18px; background: radial-gradient(ellipse at 50% 85%, #fffbe0 0%, #ffd56a 40%, transparent 72%); --sp: .6s; }
+  .embers i { position: absolute; left: 50%; bottom: 60px; width: var(--s); height: var(--s); border-radius: 50%; background: #ffc069;
+    box-shadow: 0 0 6px #ff8a2a; opacity: 0; animation: ember var(--d) linear var(--t) infinite; }
+  @keyframes burn { 0% { transform: scale(1, 1) skewX(0deg); } 50% { transform: scale(.92, 1.08) skewX(3deg); } 100% { transform: scale(1.05, .94) skewX(-3deg); } }
+  @keyframes ember { 0% { opacity: 0; transform: translate(0, 0); } 10% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -220px); } }
+  @keyframes flicker { 0%, 100% { opacity: 1; } 30% { opacity: .82; } 55% { opacity: .95; } 75% { opacity: .78; } }
+  .stage.camp .gsum { z-index: 6; }
+  .stage.camp .bar { z-index: 6; }
+  .stage.camp .slots { display: block; inset: 0; z-index: 3; }
+  .stage.camp .slot { position: absolute; width: 25%; height: 84%; bottom: 3%; border: 0; background: none; }
+  .stage.camp .slot:nth-child(1) { left: 0%; z-index: 4; }
+  .stage.camp .slot:nth-child(2) { left: 21%; bottom: 11%; height: 76%; z-index: 3; }
+  .stage.camp .slot:nth-child(3) { left: 54%; bottom: 11%; height: 76%; z-index: 3; }
+  .stage.camp .slot:nth-child(4) { left: 75%; z-index: 4; }
+  .stage.camp .slot + .slot { border-left: 0; }
+  .stage.camp .slot .mv { inset: 0 0 70px 0; }
+  .stage.camp .slot .sfoot { display: none; }
+  .stage.camp .shead { top: auto; bottom: 6px; }
+  .stage.camp .shead .rn { font-size: 16px; margin: 0; }
+  .stage.camp .shead .fr { display: none; }
+  .stage.camp .shead .row { margin-top: 2px; }
+  .stage.camp .slot.sel .shead .rn { color: #fff1c9; text-shadow: 0 0 12px rgba(255,170,80,.7), 0 2px 8px #000; }
+  .stage.camp .slot.sel::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 64px; height: 26px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255,200,120,.30), transparent 70%); pointer-events: none; }
+  @media (max-width: 1800px) { .keys { display: none; } }
+  @media (max-width: 1350px) { .chars button { padding: 5px 10px; } }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 70vh auto; } aside { border-left: 0; border-top: 1px solid var(--line); } .keys { display: none; } }
 </style>
 </head>
 <body>
 <header>
   <h1>Rassen-Mockup</h1>
-  <div class="mode" id="mode"><button data-mode="einzeln">Einzeln</button><button data-mode="gruppe">Gruppe <kbd>G</kbd></button></div>
+  <div class="mode" id="mode"><button data-mode="einzeln">Einzeln</button><button data-mode="gruppe">Gruppe <kbd>G</kbd></button><button data-mode="lager">Lagerfeuer <kbd>L</kbd></button></div>
   <nav class="chars" id="chars"></nav>
-  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> Rasse · <kbd>↑</kbd> <kbd>↓</kbd> Charakter · <kbd>W</kbd> würfeln · <kbd>J</kbd> <kbd>V</kbd> <kbd>N</kbd> markieren · <kbd>F</kbd> Filter · <kbd>G</kbd> Gruppe · <kbd>H</kbd> Helm · <kbd>D</kbd> tanzen</div>
+  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> Rasse · <kbd>↑</kbd> <kbd>↓</kbd> Charakter · <kbd>W</kbd> würfeln · <kbd>J</kbd> <kbd>V</kbd> <kbd>N</kbd> markieren · <kbd>F</kbd> Filter · <kbd>G</kbd> Gruppe · <kbd>L</kbd> Lagerfeuer · <kbd>H</kbd> Helm · <kbd>D</kbd> tanzen</div>
 </header>
 <main>
   <section class="stage" id="stage">
@@ -154,6 +209,13 @@
     <div class="count" id="count"></div>
     <button class="nav prev" id="prev" aria-label="Vorherige Rasse">‹</button>
     <button class="nav next" id="next" aria-label="Nächste Rasse">›</button>
+    <div class="scene" aria-hidden="true">
+      <div class="sky"></div><div class="ground"></div><div class="groundglow"></div>
+      <div class="fire"><div class="stones"></div><div class="log a"></div><div class="log b"></div>
+        <div class="flame f1"></div><div class="flame f2"></div><div class="flame f3"></div><div class="flame f4"></div>
+        <div class="embers" id="embers"></div></div>
+    </div>
+    <div class="firelight" aria-hidden="true"></div>
     <div class="gsum" id="gsum"></div>
     <div class="slots" id="slots"></div>
     <div class="bar" id="anims"></div>
@@ -192,6 +254,8 @@ const FILTERS = [['alle', 'Alle'], ['ohne-nein', 'Ohne Nein'], ['ja', 'Nur Ja']]
 state.filter = localStorage.getItem('mockup-filter-2') ?? 'ohne-nein';
 const FACTION = { ALLIANCE: 'Allianz', HORDE: 'Horde' };
 const factionTag = (r) => `<span class="fr">${(r.factions ?? []).map((f) => `<i class="${f}">${FACTION[f] ?? f}</i>`).join('')}</span>`;
+// Lagerfeuer: Drehung je Platz (links nach rechts). Positiv dreht die Figur nach rechts.
+const CAMP_TURN = [0.5, 0.28, -0.28, -0.5];
 const SHORT = { Dwarf: 'Dw', Draenei: 'Dr', 'Lightforged Draenei': 'LF', 'Dark Iron Dwarf': 'DI', Earthen: 'Ea', 'Kul Tiran': 'KT', Orc: 'Or', Undead: 'Ud', "Mag'har Orc": 'MO', Troll: 'Tr', 'Zandalari Troll': 'ZT' };
 const custCache = new Map();
 // Eigenes Aussehen je Charakter und Rasse ('Name|Rasse' → { optionId: choiceId }), aus dem Editor. Bleibt über ein Neuladen erhalten.
@@ -253,13 +317,14 @@ async function init() {
   el('grid').onclick = (e) => {
     const b = e.target.closest('button.cell:not(.na)');
     if (!b) return;
-    if (state.mode === 'gruppe') {
+    if (multi()) {
       selectSlot(+b.dataset.c);
       return setRace(char().races.findIndex((r) => r.name === b.dataset.r));
     }
     if (+b.dataset.c !== state.char) setChar(+b.dataset.c, b.dataset.r);
     else setRace(char().races.findIndex((r) => r.name === b.dataset.r));
   };
+  el('embers').innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="--x:${Math.round(Math.random() * 60 - 30)}px;--d:${(2.2 + Math.random() * 2.2).toFixed(2)}s;--t:${(Math.random() * 3).toFixed(2)}s;--s:${(2 + Math.random() * 2).toFixed(1)}px"></i>`).join('');
   el('foot').textContent = `Daten vom ${new Date(data.generatedAt).toLocaleString('de-DE')} · Battle.net API, 3D von Wowhead`;
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -271,6 +336,7 @@ async function init() {
     else if (e.key === 'ArrowDown') setChar((state.char + 1) % n);
     else if (e.key === 'ArrowUp') setChar((state.char + n - 1) % n);
     else if (e.key === 'g' || e.key === 'G') setMode(state.mode === 'gruppe' ? 'einzeln' : 'gruppe');
+    else if (e.key === 'l' || e.key === 'L') setMode(state.mode === 'lager' ? 'gruppe' : 'lager');
     else if (e.key === 'w' || e.key === 'W') setLook('random');
     else if (e.key === 'h' || e.key === 'H') toggleHelm();
     else if (/^[jJyY]$/.test(e.key)) setMark('ja');
@@ -290,6 +356,8 @@ async function init() {
 }
 
 const char = () => data.characters[state.char];
+// Gruppe und Lagerfeuer zeigen alle vier, je mit eigenem Viewer.
+const multi = () => state.mode !== 'einzeln';
 const race = () => char().races[state.race];
 const isOwnRace = (c, r) => r.id === c.race || (r.also ?? []).includes(c.race);
 const isOwn = () => isOwnRace(char(), race());
@@ -312,7 +380,7 @@ function setMode(m) {
   state.mode = m;
   localStorage.setItem('mockup-ansicht', m);
   // Die Gruppe zeigt nie Rassen mit Nein.
-  if (m === 'gruppe') {
+  if (m !== 'einzeln') {
     for (const c of data.characters) if (markOf(c, raceOf(c)) === 'nein') { state.pick[c.name] = startRace(c).name; delete state.looks[c.name]; }
     syncRace();
   }
@@ -330,7 +398,7 @@ function selectSlot(ci) {
 }
 function setChar(i, raceName) {
   if (i === state.char) return;
-  if (state.mode === 'gruppe') return selectSlot(i);
+  if (multi()) return selectSlot(i);
   const prevRace = raceName ?? race().name;
   state.char = i;
   // Einzelansicht: gleiche Rasse behalten, wenn die Klasse sie auch spielen kann. Sonst die gemerkte Rasse.
@@ -346,13 +414,13 @@ function setRace(i) {
   state.pick[c.name] = race().name;
   state.looks[c.name] = custom[customKey(c, race())] ? 'custom' : canOriginal(c, race()) ? 'original' : prevLook === 'random' ? 'random' : 'default';
   savePick();
-  if (state.mode === 'gruppe') { renderSide(); showSlot(state.char); } else render();
+  if (multi()) { renderSide(); showSlot(state.char); } else render();
 }
 function step(d) {
   const c = char(), n = c.races.length;
   for (let k = 1; k <= n; k++) {
     const i = (state.race + d * k + n * n) % n;
-    if (state.mode === 'gruppe' ? candidates(c).includes(c.races[i]) : visible(c, c.races[i])) return setRace(i);
+    if (multi() ? candidates(c).includes(c.races[i]) : visible(c, c.races[i])) return setRace(i);
   }
 }
 function visible(c, r) {
@@ -369,7 +437,7 @@ function setMark(m) {
   fetch('auswahl', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(marks) })
     .catch((err) => console.warn('Auswahl nicht gespeichert', err));
   renderMarks();
-  if (state.mode === 'gruppe') renderSlotHeads();
+  if (multi()) renderSlotHeads();
 }
 function setFilter(f) {
   state.filter = f;
@@ -381,7 +449,7 @@ function setLook(l) {
   if (l === 'original' && !canOriginal(c, race())) return;
   if (l === 'custom' && !custom[customKey(c, race())]) return;
   state.looks[c.name] = l;
-  if (state.mode === 'gruppe') { renderSide(); showSlot(state.char); } else render();
+  if (multi()) { renderSide(); showSlot(state.char); } else render();
 }
 function toggleHelm() {
   state.noHelm = !state.noHelm;
@@ -399,11 +467,12 @@ function markAnims() {
 }
 
 function render() {
-  el('stage').classList.toggle('group', state.mode === 'gruppe');
+  el('stage').classList.toggle('group', multi());
+  el('stage').classList.toggle('camp', state.mode === 'lager');
   for (const b of el('mode').children) b.setAttribute('aria-pressed', b.dataset.mode === state.mode);
   renderSide();
   markAnims();
-  if (state.mode === 'gruppe') {
+  if (multi()) {
     renderSlots();
     data.characters.forEach((_, ci) => showSlot(ci));
   } else {
@@ -415,7 +484,7 @@ function render() {
 function renderSide() {
   const c = char(), r = race();
   history.replaceState(null, '', `#${encodeURIComponent(c.name)}/${encodeURIComponent(r.name)}`);
-  document.title = state.mode === 'gruppe' ? 'Gruppe · Rassen-Mockup' : `${c.name} als ${r.name} · Rassen-Mockup`;
+  document.title = multi() ? `${state.mode === 'lager' ? 'Lagerfeuer' : 'Gruppe'} · Rassen-Mockup` : `${c.name} als ${r.name} · Rassen-Mockup`;
   for (const b of el('chars').children) b.setAttribute('aria-pressed', +b.dataset.i === state.char);
   el('tRace').textContent = r.name;
   el('tFaction').innerHTML = factionTag(r);
@@ -428,17 +497,17 @@ function renderSide() {
     + `<button data-l="random" aria-pressed="${look === 'random'}">Würfeln <kbd>W</kbd></button>`
     + (custom[customKey(c, r)] ? `<button data-l="custom" aria-pressed="${look === 'custom'}">Eigenes</button>` : '')
     + `<button data-h="1" aria-pressed="${state.noHelm}">Helm ausblenden <kbd>H</kbd></button>`
-    + `<p>${state.mode === 'gruppe' ? `Gilt für ${c.name}. Helm ausblenden gilt für alle. ` : ''}${canOrig ? 'Original: Haut, Gesicht und Haare wie im Spiel.' : 'Andere Rasse: Standardaussehen oder zufällige Optionen.'} Unten jede Option einzeln einstellen.</p>`;
+    + `<p>${multi() ? `Gilt für ${c.name}. Helm ausblenden gilt für alle. ` : ''}${canOrig ? 'Original: Haut, Gesicht und Haare wie im Spiel.' : 'Andere Rasse: Standardaussehen oder zufällige Optionen.'} Unten jede Option einzeln einstellen.</p>`;
   renderEditor();
   el('ref').innerHTML = c.render ? `<img src="${c.render}" alt="${c.name} im Spiel"><div>${c.name}: ${c.raceName}, ${c.female ? 'weiblich' : 'männlich'}</div>` : '<div>Kein Bild</div>';
   el('items').innerHTML = c.list.map((it) => `<li><span>${it.slot}</span>${it.name}</li>`).join('');
-  if (state.mode === 'gruppe') renderSlotHeads();
+  if (multi()) renderSlotHeads();
 }
 
 // Alles, was von den Markierungen abhängt, ohne das Modell neu zu laden.
 function renderMarks() {
   const c = char(), r = race(), m = markOf(c, r);
-  const group = state.mode === 'gruppe';
+  const group = multi();
   el('marks').innerHTML = MARKS.map(([k, sym, label, key]) => `<button class="m-${k}" data-m="${k}" aria-pressed="${m === k}">${sym} ${label} <kbd>${key}</kbd></button>`).join('');
   el('filter').innerHTML = group ? '' : FILTERS.map(([f, l]) => `<button data-f="${f}" aria-pressed="${state.filter === f}">${l}</button>`).join('');
   el('filter').style.display = group ? 'none' : '';
@@ -513,11 +582,61 @@ async function showSlot(ci) {
     const v = await Model3D.mount(s.box, modelOf(c, r, options), 'live', { priority: ci === state.char });
     if (my !== s.token) { Model3D.destroy(v); return; }
     s.viewer = v;
-    v.setZoom(-1.5);
+    if (state.mode === 'lager' && v.renderer) campCamera(v, s.box, ci);
+    else v.setZoom(-1.5);
     if (state.anim !== 'Stand') Model3D.play(v, state.anim);
   } catch (err) {
     if (my === s.token) console.warn(err);
   }
+}
+
+// Lagerfeuer: gleiche Kamera für alle, damit die Größen echt bleiben (ein Zwerg ist kleiner als ein Troll).
+// Der Viewer passt jedes Modell sonst an seinen Rahmen an. Die Figuren drehen sich leicht zum Feuer (3π/2 ist frontal).
+// Danach stehen die Füße je nach Modell unterschiedlich hoch. Nach dem ersten Bild sucht campFeet die unterste
+// sichtbare Zeile im Bild und schiebt den Rahmen, bis die Füße auf der Bodenlinie stehen.
+// Der Viewer setzt Abstand und Höhe beim Nachladen selbst neu. Darum gelten sie vor jedem Bild.
+function campCamera(v, box, ci) {
+  const r = v.renderer;
+  r.zoom.target = r.zoom.current = 0;
+  r.azimuth = 1.5 * Math.PI + CAMP_TURN[ci];
+  const draw = r.draw;
+  let measured = 0;
+  let quiet = 0;
+  r.draw = (t) => {
+    r.distance = 7.4;
+    r.viewOffset[1] = -1.35;
+    draw(t);
+    // Ein paar Mal messen, bis zwei Messungen gleich sind (Texturen laden nach).
+    if (quiet < 2 && measured < 120) {
+      measured++;
+      const y = campFeet(box);
+      if (y != null) { quiet = box.dataset.feet === String(y) ? quiet + 1 : 0; box.dataset.feet = y; }
+    }
+  };
+}
+function campFeet(box) {
+  let gl = null, canvas = null;
+  for (const c of box.querySelectorAll('canvas')) {
+    const ctx = c.getContext('webgl2') ?? c.getContext('webgl');
+    if (ctx && c.width * c.height > (canvas ? canvas.width * canvas.height : 0)) { gl = ctx; canvas = c; }
+  }
+  if (!gl) return null;
+  const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+  const px = new Uint8Array(w * h * 4);
+  gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  // readPixels liest von unten nach oben. Erste Zeile mit sichtbaren Pixeln von unten = Füße.
+  for (let y = 0; y < h; y++) {
+    const row = y * w * 4;
+    for (let x = 0; x < w; x++) {
+      if (px[row + x * 4 + 3] > 40) {
+        const scale = canvas.clientHeight / h;
+        const shift = Math.round((y - 4 / scale) * scale);
+        box.style.transform = `translateY(${shift}px)`;
+        return shift;
+      }
+    }
+  }
+  return null;
 }
 
 // ---- Einzeln --------------------------------------------------------------
@@ -631,7 +750,7 @@ function editOption(optionId, choiceId) {
   clearTimeout(editTimer);
   editTimer = setTimeout(() => {
     renderSide();
-    if (state.mode === 'gruppe') showSlot(state.char); else showSingle();
+    if (multi()) showSlot(state.char); else showSingle();
   }, 250);
 }
 function resetCustom() {
@@ -640,7 +759,7 @@ function resetCustom() {
   saveCustom();
   delete state.looks[c.name];
   renderSide();
-  if (state.mode === 'gruppe') showSlot(state.char); else showSingle();
+  if (multi()) showSlot(state.char); else showSingle();
 }
 </script>
 </body>
