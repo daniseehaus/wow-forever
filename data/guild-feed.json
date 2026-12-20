@@ -545,7 +545,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797771912000,
+   "lastLogin": 1797775845000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -562,7 +562,7 @@
     "TRINKET_1": 272440,
     "TRINKET_2": 13966,
     "BACK": 18689,
-    "MAIN_HAND": 281586,
+    "MAIN_HAND": 22383,
     "OFF_HAND": 12602,
     "RANGED": 272435,
     "TABARD": 5976
@@ -583,7 +583,7 @@
     "TRINKET_1": 65,
     "TRINKET_2": 63,
     "BACK": 62,
-    "MAIN_HAND": 60,
+    "MAIN_HAND": 64,
     "OFF_HAND": 63,
     "RANGED": 65,
     "TABARD": 1
@@ -621,7 +621,10 @@
     62016,
     773,
     775,
-    62033
+    62033,
+    851,
+    850,
+    736
    ],
    "names": {
     "HEAD": "Helm der Ehre",
@@ -639,7 +642,7 @@
     "TRINKET_1": "Griffstabilisierer des Verteidigers",
     "TRINKET_2": "Mal der Tyrannei",
     "BACK": "Illusionsumhang",
-    "MAIN_HAND": "Konstruktionshammer von Holderwild",
+    "MAIN_HAND": "Weisenklinge",
     "OFF_HAND": "Drakonischer Deflektor",
     "RANGED": "Buchband des Gesetzes",
     "TABARD": "Gildenwappenrock"
@@ -727,7 +730,8 @@
     5976,
     226987,
     226988,
-    226991
+    226991,
+    22383
    ]
   },
   "lokk-eidlöter": {
@@ -8504,6 +8508,46 @@
    "name": "Erforscht das Steinkrallengebirge",
    "desc": "Erforscht das Steinkrallengebirge und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236831.jpg"
+  },
+  {
+   "t": 1797773108000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 851,
+   "name": "Erkundet Tanaris",
+   "desc": "Erkundet Tanaris und enthüllt die verborgenen Gebiete der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236846.jpg"
+  },
+  {
+   "t": 1797773904000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 850,
+   "name": "Erforscht die Düstermarschen",
+   "desc": "Erforscht die Düstermarschen und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236758.jpg"
+  },
+  {
+   "t": 1797775685000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 736,
+   "name": "Erforscht Mulgore",
+   "desc": "Erforscht Mulgore und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236809.jpg"
+  },
+  {
+   "t": 1797775845000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 22383,
+   "name": "Weisenklinge",
+   "quality": "EPIC",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135361.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 64,
+   "prev": 60,
+   "prevName": "Konstruktionshammer von Holderwild"
   }
  ]
 }
