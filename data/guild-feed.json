@@ -1460,13 +1460,13 @@
    "classId": 7,
    "rank": 1,
    "level": 28,
-   "lastLogin": 1797731928000,
+   "lastLogin": 1797761857000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
     "SHIRT": 6134,
     "CHEST": 270043,
-    "WAIST": 6911,
+    "WAIST": 16987,
     "LEGS": 6903,
     "FEET": 16977,
     "WRIST": 270032,
@@ -1482,7 +1482,7 @@
     "SHOULDER": 27,
     "SHIRT": 1,
     "CHEST": 32,
-    "WAIST": 30,
+    "WAIST": 27,
     "LEGS": 28,
     "FEET": 27,
     "WRIST": 29,
@@ -1498,7 +1498,7 @@
     "SHOULDER": "Gegerbte Schulterpolster",
     "SHIRT": "Primitiver Mantel",
     "CHEST": "Brustschutz des Träumers",
-    "WAIST": "Moos-Sattelgurt",
+    "WAIST": "Kreischergürtel",
     "LEGS": "Gazeträumer-Hose",
     "FEET": "Warsongstiefel",
     "WRIST": "Armschützer des Kultisten",
@@ -1583,7 +1583,8 @@
     888,
     17694,
     16977,
-    720
+    720,
+    16987
    ]
   }
  },
