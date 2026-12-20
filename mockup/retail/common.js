@@ -1,5 +1,4 @@
-// Gemeinsamer Code der Mockup-Seiten (index.html und vergleich.html): Waffen, eigenes Aussehen, Editor-Daten, Drehen.
-// Beide Seiten teilen die Speicher im Browser (eigenes Aussehen, Waffenwahl, Helm), eine Änderung gilt auf beiden.
+// Grundlagen der Mockup-Seite: Waffen, eigenes Aussehen, Editor-Daten, Drehen.
 
 const CLASS_COLOR = { 1: 'var(--warrior)', 2: 'var(--paladin)', 6: 'var(--dk)', 7: 'var(--shaman)' };
 const ANIMS = [['Stand', 'Stehen'], ['EmoteDance', 'Tanzen'], ['EmoteRoar', 'Brüllen'], ['EmoteFlex', 'Posen'], ['EmoteCheer', 'Jubeln'], ['Run', 'Laufen'], ['AttackUnarmed', 'Angriff']];
@@ -92,7 +91,7 @@ const modelFor = (r, options, items) => ({ race: (r.model + 1) / 2, gender: 0, o
 
 // Drehen mit der Maus: Der Wowhead-Viewer hört Mausbewegungen nur für einen Viewer ab (ein gemeinsamer Handler am
 // Dokument). Bei mehreren Figuren drehte sich darum keine. Hier dreht jede Figur selbst, der Viewer bekommt den Klick nicht.
-// onTurn bekommt die Änderung des Winkels seit dem Start des Ziehens (für gemeinsames Drehen).
+// onTurn (optional) bekommt 'start' und danach die Änderung des Winkels seit dem Start des Ziehens.
 function attachRotate(box, getViewer, onTurn) {
   const stop = (e) => e.stopPropagation();
   box.addEventListener('mousedown', stop, true);

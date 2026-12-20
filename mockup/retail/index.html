@@ -102,8 +102,6 @@
   .mode button { padding: 7px 14px; border: 0; background: none; color: var(--dim); font: inherit; font-size: 13px; cursor: pointer; }
   .mode button + button { border-left: 1px solid var(--line); }
   .mode button[aria-pressed="true"] { background: #2a2219; color: var(--gold2); }
-  .cmp { flex: none; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--dim); font-size: 13px; text-decoration: none; }
-  .cmp:hover { border-color: var(--gold); color: var(--gold2); }
   .slots { position: absolute; inset: 40px 0 0 0; display: none; grid-template-columns: repeat(4, 1fr); z-index: 1; }
   .stage.group .slots { display: grid; }
   .stage.group::after { display: none; }
@@ -204,7 +202,6 @@
 <header>
   <h1>Rassen-Mockup</h1>
   <div class="mode" id="mode"><button data-mode="einzeln">Einzeln</button><button data-mode="gruppe">Gruppe <kbd>G</kbd></button><button data-mode="lager">Lagerfeuer <kbd>L</kbd></button></div>
-  <a class="cmp" href="vergleich.html" title="Einen Charakter in zwei Rassen nebeneinander">Vergleich ⇄</a>
   <nav class="chars" id="chars"></nav>
   <div class="keys"><kbd>←</kbd> <kbd>→</kbd> Rasse · <kbd>↑</kbd> <kbd>↓</kbd> Charakter · <kbd>W</kbd> würfeln · <kbd>J</kbd> <kbd>V</kbd> <kbd>N</kbd> markieren · <kbd>F</kbd> Filter · <kbd>G</kbd> Gruppe · <kbd>L</kbd> Lagerfeuer · <kbd>H</kbd> Helm · <kbd>D</kbd> tanzen</div>
 </header>
