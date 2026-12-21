@@ -1307,42 +1307,6 @@
  },
  "events": [
   {
-   "t": 1795274786000,
-   "key": "heili-kabel",
-   "id": 1098,
-   "lv": 24
-  },
-  {
-   "t": 1795274786000,
-   "key": "heili-kabel",
-   "id": 1013,
-   "lv": 24
-  },
-  {
-   "t": 1795274786000,
-   "key": "heili-kabel",
-   "id": 1014,
-   "lv": 24
-  },
-  {
-   "t": 1795274796000,
-   "key": "orkward-orkbert",
-   "id": 1098,
-   "lv": 24
-  },
-  {
-   "t": 1795274796000,
-   "key": "orkward-orkbert",
-   "id": 1013,
-   "lv": 24
-  },
-  {
-   "t": 1795274796000,
-   "key": "orkward-orkbert",
-   "id": 1014,
-   "lv": 24
-  },
-  {
    "t": 1795276259000,
    "key": "wladimir-klatschko",
    "id": 1098,
