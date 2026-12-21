@@ -397,8 +397,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 53,
-   "lastLogin": 1797799418000,
+   "level": 54,
+   "lastLogin": 1797843744000,
    "items": {
     "HEAD": 9479,
     "NECK": 19159,
@@ -8656,6 +8656,14 @@
    "ilvl": 52,
    "prev": 51,
    "prevName": "Umhang des tiefen Waldlands"
+  },
+  {
+   "t": 1797843744000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 53,
+   "to": 54,
+   "max": false
   }
  ]
 }
