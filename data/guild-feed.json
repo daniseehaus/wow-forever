@@ -1044,7 +1044,7 @@
    "classId": 9,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797802438000,
+   "lastLogin": 1797873327000,
    "items": {
     "HEAD": 18727,
     "NECK": 22403,
@@ -1088,11 +1088,11 @@
     "TABARD": 1
    },
    "profs": {
-    "Tailoring": 260,
+    "Tailoring": 262,
     "Herbalism": 300,
     "Cooking": 300,
     "Fishing": 225,
-    "First Aid": 210
+    "First Aid": 255
    },
    "achs": [
     62009,
@@ -8699,6 +8699,13 @@
    "name": "Erforscht Tirisfal",
    "desc": "Erforscht Tirisfal und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236849.jpg"
+  },
+  {
+   "t": 1797873327000,
+   "key": "dennis-dotalot",
+   "type": "prof",
+   "name": "First Aid",
+   "skill": 255
   }
  ]
 }
