@@ -1,24 +1,25 @@
 {
  "era": "classic",
- "lastEnd": 1797462854000,
+ "lastEnd": 1797893340000,
  "levels": {
-  "wladimir-klatschko": 34,
-  "heili-kabel": 33,
-  "zukk-sturmzüngler": 33,
-  "pavel-plattenpapst": 33,
-  "orkward-orkbert": 33
+  "wladimir-klatschko": 35,
+  "heili-kabel": 35,
+  "zukk-sturmzüngler": 35,
+  "pavel-plattenpapst": 34,
+  "orkward-orkbert": 34
  },
  "base": {
   "wladimir-klatschko": {
    "ilvl": 28,
    "profs": {
-    "Mining": 159,
+    "Mining": 173,
     "Blacksmithing": 137,
     "Cooking": 3,
     "First Aid": 1
    },
    "talents": {
     "135492": 3,
+    "135493": 1,
     "135495": 1,
     "135496": 1,
     "135497": 1,
@@ -34,15 +35,15 @@
   "heili-kabel": {
    "ilvl": 32,
    "profs": {
-    "Tailoring": 157,
-    "Enchanting": 88,
+    "Tailoring": 158,
+    "Enchanting": 150,
     "Cooking": 54,
     "Fishing": 1,
     "First Aid": 20
    },
    "talents": {
     "135380": 2,
-    "135383": 1,
+    "135383": 3,
     "135384": 1,
     "135388": 3,
     "135389": 2,
@@ -54,17 +55,18 @@
    }
   },
   "zukk-sturmzüngler": {
-   "ilvl": 26,
+   "ilvl": 32,
    "profs": {
     "Alchemy": 225,
-    "Herbalism": 158,
+    "Herbalism": 160,
     "Cooking": 21
    },
    "talents": {
+    "134202": 1,
     "134203": 2,
     "134204": 1,
     "134206": 1,
-    "134208": 3,
+    "134208": 4,
     "134210": 1,
     "134211": 3,
     "134213": 2,
@@ -76,7 +78,7 @@
   "pavel-plattenpapst": {
    "ilvl": 29,
    "profs": {
-    "Mining": 185,
+    "Mining": 201,
     "Engineering": 211,
     "Cooking": 225,
     "Fishing": 142,
@@ -96,10 +98,10 @@
    }
   },
   "orkward-orkbert": {
-   "ilvl": 22,
+   "ilvl": 24,
    "profs": {
-    "Leatherworking": 140,
-    "Skinning": 222,
+    "Leatherworking": 145,
+    "Skinning": 227,
     "Cooking": 138,
     "Fishing": 1,
     "First Aid": 15
@@ -109,7 +111,7 @@
     "134425": 2,
     "134426": 1,
     "134428": 1,
-    "134429": 2,
+    "134429": 4,
     "134431": 4,
     "134432": 1,
     "134434": 2,
@@ -1467,6 +1469,102 @@
      "logout": 1797458061000,
      "respec": false,
      "since": 1796745993000
+    }
+   }
+  },
+  {
+   "start": 1797890390000,
+   "end": 1797893340000,
+   "gain": 1.2,
+   "players": [
+    "wladimir-klatschko",
+    "heili-kabel",
+    "zukk-sturmzüngler",
+    "pavel-plattenpapst",
+    "orkward-orkbert"
+   ],
+   "stats": {
+    "wladimir-klatschko": {
+     "level": [
+      34,
+      35
+     ],
+     "ilvl": [
+      28,
+      28
+     ],
+     "prof": 14,
+     "profs": {
+      "Mining": 14
+     },
+     "logout": 1797891038000,
+     "respec": false,
+     "since": 1797462854000
+    },
+    "heili-kabel": {
+     "level": [
+      33,
+      35
+     ],
+     "ilvl": [
+      32,
+      32
+     ],
+     "prof": 0,
+     "profs": {},
+     "logout": 1797890974000,
+     "respec": false,
+     "since": 1797784659000
+    },
+    "zukk-sturmzüngler": {
+     "level": [
+      34,
+      35
+     ],
+     "ilvl": [
+      32,
+      32
+     ],
+     "prof": 0,
+     "profs": {},
+     "logout": 1797890419000,
+     "respec": false,
+     "since": 1797878069000
+    },
+    "pavel-plattenpapst": {
+     "level": [
+      33,
+      34
+     ],
+     "ilvl": [
+      29,
+      29
+     ],
+     "prof": 16,
+     "profs": {
+      "Mining": 16
+     },
+     "logout": 1797893340000,
+     "respec": false,
+     "since": 1797459118000
+    },
+    "orkward-orkbert": {
+     "level": [
+      33,
+      34
+     ],
+     "ilvl": [
+      22,
+      24
+     ],
+     "prof": 5,
+     "profs": {
+      "Leatherworking": 1,
+      "Skinning": 4
+     },
+     "logout": 1797890390000,
+     "respec": false,
+     "since": 1797878952000
     }
    }
   }

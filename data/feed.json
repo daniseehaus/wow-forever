@@ -5332,6 +5332,19 @@
    "ilvl": 36,
    "prev": 31,
    "prevName": "Gleißende Panzerhelmkappe"
+  },
+  {
+   "t": 1797893340000,
+   "type": "session",
+   "start": 1797890390000,
+   "gain": 1.2,
+   "players": [
+    "wladimir-klatschko",
+    "heili-kabel",
+    "zukk-sturmzüngler",
+    "pavel-plattenpapst",
+    "orkward-orkbert"
+   ]
   }
  ]
 }
