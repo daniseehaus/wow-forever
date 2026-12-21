@@ -932,8 +932,8 @@
    "surname": "Klatschko",
    "classId": 1,
    "rank": 1,
-   "level": 34,
-   "lastLogin": 1797462854000,
+   "level": 35,
+   "lastLogin": 1797891038000,
    "items": {
     "HEAD": 250498,
     "NECK": 274068,
@@ -973,7 +973,7 @@
     "AMMO": 5
    },
    "profs": {
-    "Mining": 159,
+    "Mining": 173,
     "Blacksmithing": 137,
     "Cooking": 3,
     "First Aid": 1
@@ -8830,6 +8830,14 @@
    "key": "heili-kabel",
    "type": "level",
    "from": 33,
+   "to": 35,
+   "max": false
+  },
+  {
+   "t": 1797891038000,
+   "key": "wladimir-klatschko",
+   "type": "level",
+   "from": 34,
    "to": 35,
    "max": false
   }
