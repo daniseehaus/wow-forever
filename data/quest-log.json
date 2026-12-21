@@ -1307,24 +1307,6 @@
  },
  "events": [
   {
-   "t": 1795274116000,
-   "key": "zukk-sturmzüngler",
-   "id": 1098,
-   "lv": 25
-  },
-  {
-   "t": 1795274116000,
-   "key": "zukk-sturmzüngler",
-   "id": 1013,
-   "lv": 25
-  },
-  {
-   "t": 1795274116000,
-   "key": "zukk-sturmzüngler",
-   "id": 1014,
-   "lv": 25
-  },
-  {
    "t": 1795274786000,
    "key": "heili-kabel",
    "id": 1098,
