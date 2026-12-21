@@ -1397,8 +1397,8 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 23,
-   "lastLogin": 1797867931000,
+   "level": 24,
+   "lastLogin": 1797874412000,
    "items": {
     "HEAD": 21525,
     "SHOULDER": 4251,
@@ -1408,6 +1408,8 @@
     "FEET": 2315,
     "WRIST": 15331,
     "HANDS": 7285,
+    "FINGER_1": 281252,
+    "FINGER_2": 11968,
     "BACK": 14149,
     "MAIN_HAND": 15444
    },
@@ -1420,6 +1422,8 @@
     "FEET": 20,
     "WRIST": 23,
     "HANDS": 24,
+    "FINGER_1": 26,
+    "FINGER_2": 26,
     "BACK": 18,
     "MAIN_HAND": 18
    },
@@ -1432,12 +1436,14 @@
     "FEET": "Graue Lederstiefel",
     "WRIST": "Zänkergelenkbänder des Wolfs",
     "HANDS": "Behände Lederhandschuhe",
+    "FINGER_1": "Harpyienklauenring",
+    "FINGER_2": "Bernsteinreifen des Banditen",
     "BACK": "Unterirdisches Cape",
     "MAIN_HAND": "Stab von Orgrimmar"
    },
    "profs": {
     "Alchemy": 113,
-    "Herbalism": 110,
+    "Herbalism": 114,
     "Cooking": 36,
     "Fishing": 23,
     "First Aid": 75
@@ -1469,7 +1475,9 @@
     7285,
     21525,
     4251,
-    15331
+    15331,
+    281252,
+    11968
    ]
   },
   "erwin-elemental": {
@@ -8706,6 +8714,14 @@
    "type": "prof",
    "name": "First Aid",
    "skill": 255
+  },
+  {
+   "t": 1797874412000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 23,
+   "to": 24,
+   "max": false
   }
  ]
 }
