@@ -457,14 +457,14 @@
   },
   "zukk-sturmzüngler": {
    "level": 34,
-   "lastLogin": 1797577795000,
+   "lastLogin": 1797878069000,
    "items": {
     "HEAD": 15134,
     "NECK": 12020,
     "SHOULDER": 4197,
     "CHEST": 9854,
     "WAIST": 7448,
-    "LEGS": 10410,
+    "LEGS": 9862,
     "FEET": 9856,
     "WRIST": 7447,
     "HANDS": 17721,
@@ -481,7 +481,7 @@
     "SHOULDER": 36,
     "CHEST": 38,
     "WAIST": 36,
-    "LEGS": 22,
+    "LEGS": 37,
     "FEET": 36,
     "WRIST": 36,
     "HANDS": 38,
@@ -498,7 +498,7 @@
     "SHOULDER": "Beryllpolster",
     "CHEST": "Bogenschützen-Wams des Gorillas",
     "WAIST": "Schildwachengurt der Macht",
-    "LEGS": "Gamaschen des Giftzahns",
+    "LEGS": "Bogenschützen-Beinkleider der Stärke",
     "FEET": "Bogenschützen-Stiefel der Macht",
     "WRIST": "Schildwachenarmschienen des Gorillas",
     "HANDS": "Handschuhe des Altvaters",
@@ -578,7 +578,8 @@
     9877,
     937,
     280604,
-    17721
+    17721,
+    9862
    ],
    "profs": {
     "Alchemy": 225,
@@ -600,7 +601,9 @@
     61998,
     855,
     854,
-    62032
+    62032,
+    62356,
+    768
    ],
    "guild": "Geilbleiber"
   },
@@ -5183,6 +5186,19 @@
    "type": "prof",
    "name": "Enchanting",
    "skill": 150
+  },
+  {
+   "t": 1797878069000,
+   "key": "zukk-sturmzüngler",
+   "type": "item",
+   "id": 9862,
+   "name": "Bogenschützen-Beinkleider der Stärke",
+   "quality": "UNCOMMON",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134587.jpg",
+   "slot": "Beine",
+   "ilvl": 37,
+   "prev": 22,
+   "prevName": "Gamaschen des Giftzahns"
   }
  ]
 }

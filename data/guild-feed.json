@@ -165,14 +165,14 @@
    "classId": 7,
    "rank": 1,
    "level": 34,
-   "lastLogin": 1797577795000,
+   "lastLogin": 1797878069000,
    "items": {
     "HEAD": 15134,
     "NECK": 12020,
     "SHOULDER": 4197,
     "CHEST": 9854,
     "WAIST": 7448,
-    "LEGS": 10410,
+    "LEGS": 9862,
     "FEET": 9856,
     "WRIST": 7447,
     "HANDS": 17721,
@@ -189,7 +189,7 @@
     "SHOULDER": 36,
     "CHEST": 38,
     "WAIST": 36,
-    "LEGS": 22,
+    "LEGS": 37,
     "FEET": 36,
     "WRIST": 36,
     "HANDS": 38,
@@ -220,7 +220,9 @@
     61998,
     855,
     854,
-    62032
+    62032,
+    62356,
+    768
    ],
    "names": {
     "HEAD": "Halsabschneider-Hut der Stärke",
@@ -228,7 +230,7 @@
     "SHOULDER": "Beryllpolster",
     "CHEST": "Bogenschützen-Wams des Gorillas",
     "WAIST": "Schildwachengurt der Macht",
-    "LEGS": "Gamaschen des Giftzahns",
+    "LEGS": "Bogenschützen-Beinkleider der Stärke",
     "FEET": "Bogenschützen-Stiefel der Macht",
     "WRIST": "Schildwachenarmschienen des Gorillas",
     "HANDS": "Handschuhe des Altvaters",
@@ -281,7 +283,8 @@
     9877,
     937,
     280604,
-    17721
+    17721,
+    9862
    ]
   },
   "pavel-plattenpapst": {
