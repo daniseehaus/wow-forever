@@ -556,7 +556,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797804259000,
+   "lastLogin": 1797879563000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -1402,7 +1402,7 @@
    "classId": 11,
    "rank": 1,
    "level": 24,
-   "lastLogin": 1797874412000,
+   "lastLogin": 1797879666000,
    "items": {
     "HEAD": 21525,
     "SHOULDER": 4251,
@@ -1448,7 +1448,7 @@
    "profs": {
     "Alchemy": 113,
     "Herbalism": 114,
-    "Cooking": 36,
+    "Cooking": 46,
     "Fishing": 23,
     "First Aid": 75
    },
