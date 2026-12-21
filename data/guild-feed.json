@@ -1487,53 +1487,56 @@
    "classId": 7,
    "rank": 1,
    "level": 29,
-   "lastLogin": 1797782413000,
+   "lastLogin": 1797877469000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
     "SHIRT": 6134,
-    "CHEST": 270043,
-    "WAIST": 16987,
+    "CHEST": 273026,
+    "WAIST": 15110,
     "LEGS": 6903,
-    "FEET": 16977,
-    "WRIST": 270032,
-    "HANDS": 720,
-    "FINGER_1": 6414,
-    "FINGER_2": 17694,
+    "FEET": 9802,
+    "WRIST": 251486,
+    "HANDS": 888,
+    "FINGER_1": 4999,
+    "FINGER_2": 281252,
     "BACK": 6901,
-    "MAIN_HAND": 3191,
+    "MAIN_HAND": 272996,
+    "OFF_HAND": 273137,
     "RANGED": 263412
    },
    "ilvls": {
     "NECK": 22,
     "SHOULDER": 27,
     "SHIRT": 1,
-    "CHEST": 32,
-    "WAIST": 27,
+    "CHEST": 31,
+    "WAIST": 20,
     "LEGS": 28,
-    "FEET": 27,
-    "WRIST": 29,
-    "HANDS": 28,
-    "FINGER_1": 29,
-    "FINGER_2": 28,
+    "FEET": 26,
+    "WRIST": 24,
+    "HANDS": 27,
+    "FINGER_1": 27,
+    "FINGER_2": 26,
     "BACK": 29,
-    "MAIN_HAND": 26,
+    "MAIN_HAND": 18,
+    "OFF_HAND": 22,
     "RANGED": 10
    },
    "names": {
     "NECK": "Zaubererhalsband",
     "SHOULDER": "Gegerbte Schulterpolster",
     "SHIRT": "Primitiver Mantel",
-    "CHEST": "Brustschutz des Träumers",
-    "WAIST": "Kreischergürtel",
+    "CHEST": "Überreich verziertes Federgewand",
+    "WAIST": "Starrer Gürtel der Heilung",
     "LEGS": "Gazeträumer-Hose",
-    "FEET": "Warsongstiefel",
-    "WRIST": "Armschützer des Kultisten",
-    "HANDS": "Muskelprotzhandschuhe",
-    "FINGER_1": "Siegel von Sylvanas",
-    "FINGER_2": "Band der Faust",
+    "FEET": "Überragende Stiefel der Willenskraft",
+    "WRIST": "Tabithas Manschetten",
+    "HANDS": "Nagakampfhandschuhe",
+    "FINGER_1": "Azoras Testament",
+    "FINGER_2": "Harpyienklauenring",
     "BACK": "Leuchtendes Dreschercape",
-    "MAIN_HAND": "Gekrümmte Kriegsaxt",
+    "MAIN_HAND": "Troggzepter",
+    "OFF_HAND": "Skums Eimer",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
@@ -1560,7 +1563,8 @@
     854,
     62356,
     62011,
-    62019
+    62019,
+    62031
    ],
    "seen": [
     15445,
@@ -1611,7 +1615,10 @@
     17694,
     16977,
     720,
-    16987
+    16987,
+    273026,
+    4999,
+    281252
    ]
   }
  },
@@ -8722,6 +8729,19 @@
    "from": 23,
    "to": 24,
    "max": false
+  },
+  {
+   "t": 1797877469000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 273026,
+   "name": "Überreich verziertes Federgewand",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133684.jpg",
+   "slot": "Brust",
+   "ilvl": 31,
+   "prev": 32,
+   "prevName": "Brustschutz des Träumers"
   }
  ]
 }
