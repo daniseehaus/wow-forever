@@ -615,10 +615,10 @@
    "guild": "Geilbleiber"
   },
   "pavel-plattenpapst": {
-   "level": 33,
-   "lastLogin": 1797459118000,
+   "level": 34,
+   "lastLogin": 1797893340000,
    "items": {
-    "HEAD": 6389,
+    "HEAD": 274291,
     "NECK": 273049,
     "SHOULDER": 279842,
     "SHIRT": 6125,
@@ -635,7 +635,7 @@
     "TABARD": 5976
    },
    "ilvls": {
-    "HEAD": 31,
+    "HEAD": 36,
     "NECK": 35,
     "SHOULDER": 36,
     "SHIRT": 1,
@@ -652,7 +652,7 @@
     "TABARD": 1
    },
    "names": {
-    "HEAD": "Gleißende Panzerhelmkappe",
+    "HEAD": "Polierte Schädelkappe",
     "NECK": "Facettierter Anhänger des Erzmagisters",
     "SHOULDER": "Kampfschiftung",
     "SHIRT": "Muskelprotzharnisch",
@@ -716,10 +716,11 @@
     6742,
     9625,
     9445,
-    9588
+    9588,
+    274291
    ],
    "profs": {
-    "Mining": 185,
+    "Mining": 201,
     "Engineering": 211,
     "Cooking": 225,
     "Fishing": 142,
@@ -5310,6 +5311,27 @@
    "from": 34,
    "to": 35,
    "max": false
+  },
+  {
+   "t": 1797893340000,
+   "key": "pavel-plattenpapst",
+   "type": "level",
+   "from": 33,
+   "to": 34,
+   "max": false
+  },
+  {
+   "t": 1797893340000,
+   "key": "pavel-plattenpapst",
+   "type": "item",
+   "id": 274291,
+   "name": "Polierte Schädelkappe",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133118.jpg",
+   "slot": "Kopf",
+   "ilvl": 36,
+   "prev": 31,
+   "prevName": "Gleißende Panzerhelmkappe"
   }
  ]
 }
