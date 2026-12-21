@@ -1490,8 +1490,8 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 29,
-   "lastLogin": 1797883161000,
+   "level": 30,
+   "lastLogin": 1797887447000,
    "items": {
     "NECK": 273457,
     "SHOULDER": 270023,
@@ -1503,10 +1503,11 @@
     "WRIST": 270032,
     "HANDS": 720,
     "FINGER_1": 6414,
-    "FINGER_2": 17694,
+    "FINGER_2": 17692,
     "TRINKET_1": 280766,
-    "BACK": 6901,
-    "MAIN_HAND": 3191,
+    "TRINKET_2": 276895,
+    "BACK": 7419,
+    "MAIN_HAND": 271766,
     "RANGED": 263412
    },
    "ilvls": {
@@ -1520,10 +1521,11 @@
     "WRIST": 29,
     "HANDS": 28,
     "FINGER_1": 29,
-    "FINGER_2": 28,
+    "FINGER_2": 23,
     "TRINKET_1": 33,
-    "BACK": 29,
-    "MAIN_HAND": 26,
+    "TRINKET_2": 30,
+    "BACK": 30,
+    "MAIN_HAND": 33,
     "RANGED": 10
    },
    "names": {
@@ -1537,10 +1539,11 @@
     "WRIST": "Armschützer des Kultisten",
     "HANDS": "Muskelprotzhandschuhe",
     "FINGER_1": "Siegel von Sylvanas",
-    "FINGER_2": "Band der Faust",
+    "FINGER_2": "Hornring",
     "TRINKET_1": "Tränketasche",
-    "BACK": "Leuchtendes Dreschercape",
-    "MAIN_HAND": "Gekrümmte Kriegsaxt",
+    "TRINKET_2": "Transformativer Kokon",
+    "BACK": "Phalanx-Umhang des Ebers",
+    "MAIN_HAND": "Wuchthammer",
     "RANGED": "Totem der Geladenen Flammen"
    },
    "profs": {
@@ -1623,7 +1626,10 @@
     273026,
     4999,
     281252,
-    280766
+    280766,
+    276895,
+    7419,
+    271766
    ]
   }
  },
@@ -8747,6 +8753,27 @@
    "ilvl": 31,
    "prev": 32,
    "prevName": "Brustschutz des Träumers"
+  },
+  {
+   "t": 1797887447000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 29,
+   "to": 30,
+   "max": false
+  },
+  {
+   "t": 1797887447000,
+   "key": "erwin-elemental",
+   "type": "item",
+   "id": 271766,
+   "name": "Wuchthammer",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133046.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 33,
+   "prev": 26,
+   "prevName": "Gekrümmte Kriegsaxt"
   }
  ]
 }
