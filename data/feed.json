@@ -300,8 +300,8 @@
    "guild": "Geilbleiber"
   },
   "heili-kabel": {
-   "level": 33,
-   "lastLogin": 1797784659000,
+   "level": 35,
+   "lastLogin": 1797890974000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -456,7 +456,8 @@
     851,
     850,
     736,
-    62018
+    62018,
+    849
    ],
    "guild": "Geilbleiber"
   },
@@ -5293,6 +5294,14 @@
    "ilvl": 35,
    "prev": 36,
    "prevName": "Bogenschützen-Stiefel der Macht"
+  },
+  {
+   "t": 1797890974000,
+   "key": "heili-kabel",
+   "type": "level",
+   "from": 33,
+   "to": 35,
+   "max": false
   }
  ]
 }

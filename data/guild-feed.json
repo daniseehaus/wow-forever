@@ -21,8 +21,8 @@
    "surname": "Kabel",
    "classId": 5,
    "rank": 0,
-   "level": 33,
-   "lastLogin": 1797784659000,
+   "level": 35,
+   "lastLogin": 1797890974000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -98,7 +98,8 @@
     851,
     850,
     736,
-    62018
+    62018,
+    849
    ],
    "names": {
     "HEAD": "Seidenes Stirnband",
@@ -401,8 +402,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 54,
-   "lastLogin": 1797855386000,
+   "level": 55,
+   "lastLogin": 1797890767000,
    "items": {
     "HEAD": 9479,
     "NECK": 19159,
@@ -417,7 +418,7 @@
     "FINGER_1": 9533,
     "FINGER_2": 275044,
     "TRINKET_1": 19120,
-    "TRINKET_2": 270225,
+    "TRINKET_2": 12846,
     "BACK": 4114,
     "MAIN_HAND": 17705,
     "OFF_HAND": 279474,
@@ -439,7 +440,7 @@
     "FINGER_1": 49,
     "FINGER_2": 45,
     "TRINKET_1": 51,
-    "TRINKET_2": 51,
+    "TRINKET_2": 1,
     "BACK": 42,
     "MAIN_HAND": 53,
     "OFF_HAND": 55,
@@ -451,7 +452,7 @@
     "Leatherworking": 265,
     "Skinning": 300,
     "Cooking": 60,
-    "First Aid": 284
+    "First Aid": 292
    },
    "achs": [
     728,
@@ -477,7 +478,7 @@
     "FINGER_1": "Masons Bruderschaftsring",
     "FINGER_2": "Blutsportring",
     "TRINKET_1": "Rune des Wachbefehlshabers",
-    "TRINKET_2": "Juwel des Wachbefehlshabers",
+    "TRINKET_2": "Anstecknadel der Argentumdämmerung",
     "BACK": "Cape der dunklen Wogen",
     "MAIN_HAND": "Hauklinge",
     "OFF_HAND": "Langdolch von Dustwallow",
@@ -557,7 +558,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797879563000,
+   "lastLogin": 1797890947000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -8813,6 +8814,22 @@
    "key": "zukk-sturmzüngler",
    "type": "level",
    "from": 34,
+   "to": 35,
+   "max": false
+  },
+  {
+   "t": 1797890767000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 54,
+   "to": 55,
+   "max": false
+  },
+  {
+   "t": 1797890974000,
+   "key": "heili-kabel",
+   "type": "level",
+   "from": 33,
    "to": 35,
    "max": false
   }
