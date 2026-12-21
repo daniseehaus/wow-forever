@@ -164,8 +164,8 @@
    "surname": "Sturmzüngler",
    "classId": 7,
    "rank": 1,
-   "level": 34,
-   "lastLogin": 1797878069000,
+   "level": 35,
+   "lastLogin": 1797890419000,
    "items": {
     "HEAD": 15134,
     "NECK": 12020,
@@ -173,7 +173,7 @@
     "CHEST": 9854,
     "WAIST": 7448,
     "LEGS": 9862,
-    "FEET": 9856,
+    "FEET": 9845,
     "WRIST": 7447,
     "HANDS": 17721,
     "FINGER_1": 11971,
@@ -190,7 +190,7 @@
     "CHEST": 38,
     "WAIST": 36,
     "LEGS": 37,
-    "FEET": 36,
+    "FEET": 35,
     "WRIST": 36,
     "HANDS": 38,
     "FINGER_1": 37,
@@ -231,7 +231,7 @@
     "CHEST": "Bogenschützen-Wams des Gorillas",
     "WAIST": "Schildwachengurt der Macht",
     "LEGS": "Bogenschützen-Beinkleider der Stärke",
-    "FEET": "Bogenschützen-Stiefel der Macht",
+    "FEET": "Herbeizauberer-Schuhe der Magie",
     "WRIST": "Schildwachenarmschienen des Gorillas",
     "HANDS": "Handschuhe des Altvaters",
     "FINGER_1": "Amethystband des Gorillas",
@@ -284,7 +284,8 @@
     937,
     280604,
     17721,
-    9862
+    9862,
+    9845
    ]
   },
   "pavel-plattenpapst": {
@@ -1291,65 +1292,65 @@
    "surname": "Orkbert",
    "classId": 3,
    "rank": 1,
-   "level": 33,
-   "lastLogin": 1797878952000,
+   "level": 34,
+   "lastLogin": 1797890390000,
    "items": {
-    "HEAD": 252504,
+    "HEAD": 7413,
     "SHOULDER": 273047,
     "SHIRT": 127,
     "CHEST": 273038,
     "WAIST": 6468,
     "LEGS": 9624,
-    "FEET": 10411,
+    "FEET": 4055,
     "WRIST": 271202,
     "HANDS": 10413,
     "FINGER_1": 6414,
     "FINGER_2": 6748,
-    "BACK": 271719,
+    "BACK": 4643,
     "MAIN_HAND": 6679,
-    "RANGED": 274084,
+    "RANGED": 274293,
     "TABARD": 5976,
-    "AMMO": 3033
+    "AMMO": 3030
    },
    "ilvls": {
-    "HEAD": 25,
+    "HEAD": 33,
     "SHOULDER": 33,
     "SHIRT": 1,
     "CHEST": 34,
     "WAIST": 23,
     "LEGS": 37,
-    "FEET": 22,
+    "FEET": 34,
     "WRIST": 20,
     "HANDS": 19,
     "FINGER_1": 29,
     "FINGER_2": 32,
-    "BACK": 33,
+    "BACK": 35,
     "MAIN_HAND": 29,
-    "RANGED": 36,
+    "RANGED": 39,
     "TABARD": 1,
     "AMMO": 30
    },
    "names": {
-    "HEAD": "Lederkapuze des Grubenkämpfers",
+    "HEAD": "Spitzelkappe des Wolfs",
     "SHOULDER": "Instabile kristalline Schulterpolster",
     "SHIRT": "Fallenstellerhemd",
     "CHEST": "Gewand der gefallenen Teufelsborke",
     "WAIST": "Deviatschuppengürtel",
     "LEGS": "Stolperläufer-Latzhose",
-    "FEET": "Fußpolster des Giftzahns",
+    "FEET": "Insignien-Stiefel",
     "WRIST": "Welkbissarmschienen",
     "HANDS": "Handschuhe des Giftzahns",
     "FINGER_1": "Siegel von Sylvanas",
     "FINGER_2": "Affenring",
-    "BACK": "Felle des Irdenen Rings",
+    "BACK": "Grimmstahlcape",
     "MAIN_HAND": "Rüstungsstecher",
-    "RANGED": "Stacheleber-Blaster",
+    "RANGED": "Zaubertrennerarmbrust",
     "TABARD": "Gildenwappenrock",
-    "AMMO": "Robustes Geschoss"
+    "AMMO": "Schneidenpfeil"
    },
    "profs": {
-    "Leatherworking": 144,
-    "Skinning": 223,
+    "Leatherworking": 145,
+    "Skinning": 227,
     "Cooking": 138,
     "Fishing": 1,
     "First Aid": 15
@@ -1392,7 +1393,11 @@
     5976,
     2515,
     274084,
-    3033
+    3033,
+    7413,
+    4055,
+    4643,
+    274293
    ]
   },
   "freddie-muhrcury": {
@@ -8774,6 +8779,42 @@
    "ilvl": 33,
    "prev": 26,
    "prevName": "Gekrümmte Kriegsaxt"
+  },
+  {
+   "t": 1797890390000,
+   "key": "orkward-orkbert",
+   "type": "level",
+   "from": 33,
+   "to": 34,
+   "max": false
+  },
+  {
+   "t": 1797890390000,
+   "key": "orkward-orkbert",
+   "type": "item",
+   "id": 274293,
+   "name": "Zaubertrennerarmbrust",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135536.jpg",
+   "slot": "Distanzwaffe",
+   "ilvl": 39,
+   "prev": 36,
+   "prevName": "Stacheleber-Blaster"
+  },
+  {
+   "t": 1797890390000,
+   "key": "orkward-orkbert",
+   "type": "prof",
+   "name": "Skinning",
+   "skill": 227
+  },
+  {
+   "t": 1797890419000,
+   "key": "zukk-sturmzüngler",
+   "type": "level",
+   "from": 34,
+   "to": 35,
+   "max": false
   }
  ]
 }
