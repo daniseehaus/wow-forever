@@ -8,12 +8,8 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-  actions: read   # deploy-pages ab v4 liest damit das Artefakt des Laufs
-  issues: write   # Job melden: Issue bei 3 roten Läufen in Folge
+# Rechte stehen je Job: npm-Pakete laufen nur in build und können so weder veröffentlichen noch Issues anlegen.
+permissions: {}
 
 concurrency:
   group: pages
@@ -24,6 +20,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # Verlauf committen
+      pages: read       # configure-pages liest die Adresse der Seite
     # Ein normaler Lauf dauert 3 Minuten, mit neuer 3D-Spiegelung bis 10. Ohne Grenze hielte ein hängender Lauf
     # die Warteschlange bis zu 6 Stunden auf, alle Anstöße vom Pi verfielen.
     timeout-minutes: 20
@@ -166,6 +165,10 @@ jobs:
     needs: build
     if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+      actions: read   # deploy-pages ab v4 liest damit das Artefakt des Laufs
     timeout-minutes: 10
     environment:
       name: github-pages
@@ -199,6 +202,9 @@ jobs:
     needs: [build, deploy]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
+    permissions:
+      issues: write   # Issue bei 3 roten Läufen in Folge
+      actions: read   # frühere Läufe lesen
     timeout-minutes: 5
     steps:
       - name: Issue anlegen oder schließen
