@@ -560,7 +560,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797890947000,
+   "lastLogin": 1797978896000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -574,7 +574,7 @@
     "HANDS": 226990,
     "FINGER_1": 260216,
     "FINGER_2": 276396,
-    "TRINKET_1": 272440,
+    "TRINKET_1": 272437,
     "TRINKET_2": 13966,
     "BACK": 18689,
     "MAIN_HAND": 22383,
@@ -605,8 +605,8 @@
    },
    "profs": {
     "Mining": 300,
-    "Blacksmithing": 270,
-    "Cooking": 295,
+    "Blacksmithing": 275,
+    "Cooking": 299,
     "Fishing": 1,
     "First Aid": 129
    },
@@ -641,7 +641,13 @@
     850,
     736,
     62018,
-    849
+    849,
+    771,
+    760,
+    772,
+    841,
+    779,
+    627
    ],
    "names": {
     "HEAD": "Helm der Ehre",
@@ -656,7 +662,7 @@
     "HANDS": "Handschützer der Seelenschmiede",
     "FINGER_1": "Ouroborosring",
     "FINGER_2": "Ezras Echtheitssiegel",
-    "TRINKET_1": "Griffstabilisierer des Verteidigers",
+    "TRINKET_1": "Adaptiver Kampfassistent",
     "TRINKET_2": "Mal der Tyrannei",
     "BACK": "Illusionsumhang",
     "MAIN_HAND": "Weisenklinge",
@@ -748,7 +754,8 @@
     226987,
     226988,
     226991,
-    22383
+    22383,
+    272437
    ]
   },
   "lokk-eidlöter": {
@@ -9010,6 +9017,73 @@
    "from": 31,
    "to": 32,
    "max": false
+  },
+  {
+   "t": 1797958699000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 771,
+   "name": "Erforscht die östlichen Pestländer",
+   "desc": "Erforscht die östlichen Pestländer und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236760.jpg"
+  },
+  {
+   "t": 1797959103000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 760,
+   "name": "Erforscht das Alteracgebirge",
+   "desc": "Erforscht das Alteracgebirge und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236711.jpg"
+  },
+  {
+   "t": 1797959208000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 772,
+   "name": "Erforscht das Vorgebirge des Hügellands",
+   "desc": "Erforscht das Vorgebirge des Hügellands und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236779.jpg"
+  },
+  {
+   "t": 1797960337000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 841,
+   "name": "Erforscht das Sumpfland",
+   "desc": "Erforscht das Sumpfland und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236853.jpg"
+  },
+  {
+   "t": 1797961271000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 779,
+   "name": "Erforscht Loch Modan",
+   "desc": "Erforscht Loch Modan und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236808.jpg"
+  },
+  {
+   "t": 1797962287000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 627,
+   "name": "Erforscht Dun Morogh",
+   "desc": "Erforscht Dun Morogh und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236755.jpg"
+  },
+  {
+   "t": 1797978896000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 272437,
+   "name": "Adaptiver Kampfassistent",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/3610508.jpg",
+   "slot": "Schmuckstück 1",
+   "ilvl": 65,
+   "prev": 65,
+   "prevName": "Griffstabilisierer des Verteidigers"
   }
  ]
 }
