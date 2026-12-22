@@ -42,10 +42,10 @@ async function initGuild() {
   });
   const talentsPromise = fetch('talents.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   try {
-    G.guild = await fetch(`guild.json?t=${Date.now()}`).then((r) => r.json());
-  } catch {
-    document.getElementById('foot-stamp').textContent = 'Daten fehlen';
-    document.getElementById('foot-stamp').classList.add('stale');
+    G.guild = await loadJson('guild.json');
+  } catch (err) {
+    console.error(err);
+    showLoadError();
     return;
   }
 

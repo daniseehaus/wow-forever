@@ -7,7 +7,7 @@ const BAND_TEX = '<i class="band-tex" aria-hidden="true"></i>';
 // Das Namensband startet sofort beim Klick und deckt den Aufbau des Loadouts ab.
 const SWAP_MS = 1700;
 
-const state = { data: null, talents: {}, sessions: null, feed: { events: [] }, questLog: [], feedDays: 3, craft: { who: null, dir: 'to', all: false }, recapIdx: null, chars: [], selected: null, use3d: true, tileViewers: [] };
+const state = { data: null, talents: {}, sessions: null, feed: { events: [] }, questLog: [], feedDays: 3, craft: { who: null, dir: 'to', all: false }, recapIdx: null, recapAll: false, chars: [], selected: null, use3d: true, tileViewers: [] };
 
 let pref3d = null;
 // Das Loadout startet eingeklappt. Erst ein Klick auf eine Kachel wählt einen Charakter (select).
@@ -54,6 +54,30 @@ function want3d() {
   return !navigator.connection?.saveData;
 }
 
+// Pflichtdaten einer Seite laden. Funkloch oder ein einzelner Fehler 503 von Pages: noch zwei Versuche.
+async function loadJson(file) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(`${file}?t=${Date.now()}`, { signal: AbortSignal.timeout?.(15000) });
+      if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+      return await r.json();
+    } catch (err) {
+      if (i >= 2) throw err;
+      await new Promise((ok) => setTimeout(ok, 1500 * (i + 1)));
+    }
+  }
+}
+
+// Ohne Daten bleibt der Inhalt unsichtbar (body.ready). Dann steht hier eine Meldung statt einer leeren Seite.
+function showLoadError() {
+  const box = document.createElement('div');
+  box.className = 'load-error';
+  box.setAttribute('role', 'alert');
+  box.innerHTML = '<p>Die Daten laden gerade nicht. Prüfe deine Verbindung und versuche es erneut.</p><button type="button" class="chip-btn">Neu laden</button>';
+  box.querySelector('button').addEventListener('click', () => location.reload());
+  document.querySelector('main > .hero').after(box);
+}
+
 // Die Gildenseite (gilde.html) nutzt die Hilfen dieser Datei und startet mit guild.js selbst.
 if (document.getElementById('tiles')) init();
 
@@ -65,10 +89,10 @@ async function init() {
   const questLogPromise = optional('quest-log.json');
   const talentsPromise = fetch('talents.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   try {
-    state.data = await fetch(`data.json?t=${Date.now()}`).then((r) => r.json());
+    state.data = await loadJson('data.json');
   } catch (err) {
-    document.getElementById('foot-stamp').textContent = 'Daten fehlen';
-    document.getElementById('foot-stamp').classList.add('stale');
+    console.error(err);
+    showLoadError();
     return;
   }
 
@@ -222,7 +246,7 @@ function mountKpi(chars) {
   }
   // Die Spielzeit bis 40 steht im Tooltip, im Text wäre die Zeile zu lang.
   const hours = Math.max(1, Math.round(hoursAt(40) - hoursAt(lo)));
-  return kpi(String(40 - Math.floor(lo)), 'Level bis Reittier').replace('<div class="kpi', `<div title="etwa ${hours} Stunden Spielzeit" class="kpi`);
+  return kpi(String(40 - Math.floor(lo)), 'Level bis Reittier').replace('<div class="kpi', `<div tabindex="0" data-tip="etwa ${hours} Stunden Spielzeit" class="kpi`);
 }
 
 // Spielstunden bis Level 60 laut Referenzkurve. Die Gruppe spielt zusammen, also zählt der niedrigste Charakter.
@@ -1394,19 +1418,34 @@ function renderRecap() {
 
   const idx = state.recapIdx ?? list.length - 1;
   const s = list[idx];
-  const older = list.filter((x) => x !== s).reverse().slice(0, 4);
+  const others = list.filter((x) => x !== s).reverse();
+  const older = state.recapAll ? others : others.slice(0, 4);
   document.getElementById('recap').innerHTML = recapCardHtml(s, list) + (older.length ? `<div class="recap-older">${older.map((x) => {
     const aw = awards(x, list)[0];
     return `<button type="button" class="recap-row" data-idx="${x.idx}">
       <span class="recap-row-top"><b>Session ${x.nr}</b><span class="mono">${fmtDay(x.end)}</span></span>
       <span class="mono recap-sum">${plural(x.items.length, 'Item', 'Items')}${aw ? ` · ${aw.title} ${esc(aw.who.map(charName).join(', '))}` : ''}</span>
     </button>`;
-  }).join('')}</div>` : '');
+  }).join('')}</div>` : '') + (older.length < others.length ? `<button type="button" class="chip-btn recap-more">Ältere Sessions zeigen (${others.length - older.length})</button>` : '');
 
   // Datum und Schluss der gezeigten Session stehen oben rechts im Kopf des Abschnitts.
   const end = sessionEnd(s);
   document.getElementById('recap-when').textContent = `${fmtDay(end)} · Schluss ${fmtTime(end)}`;
-  document.querySelectorAll('#recap .recap-row').forEach((b) => b.addEventListener('click', () => { state.recapIdx = Number(b.dataset.idx); renderRecap(); }));
+  document.querySelectorAll('#recap .recap-row').forEach((b) => b.addEventListener('click', () => {
+    state.recapIdx = Number(b.dataset.idx);
+    renderRecap();
+    // Die gewählte Session steht oben im Abschnitt, auf dem Handy weit über der Liste.
+    const head = el.querySelector('h2');
+    head.tabIndex = -1;
+    head.focus({ preventScroll: true });
+    el.scrollIntoView();
+  }));
+  document.querySelector('#recap .recap-more')?.addEventListener('click', () => {
+    const next = older.length;
+    state.recapAll = true;
+    renderRecap();
+    document.querySelectorAll('#recap .recap-row')[next]?.focus({ preventScroll: true });
+  });
   document.querySelectorAll('#recap img').forEach(imgFallback);
   window.$WowheadPower?.refreshLinks?.();
 }
@@ -1625,22 +1664,24 @@ function renderDungeons() {
   const tip = ok.length ? M.DUNGEONS.filter((d) => !prog.get(d).done && forAll(d)).sort((x, y) => inside(y) - inside(x) || gap(x) - gap(y))[0] : null;
 
   // Ohne Wowhead-ID (neuer Raid ohne Eintrag) steht der Ort ohne Link.
-  const place = (x, cls, tag, range, title) => {
-    const inner = `<span class="nm">${esc(x.name)}</span>${tag}<span class="rg">${range}</span>`;
-    return x.id
-      ? `<a class="place${cls}" title="${esc(title)}" href="${wh(state.data.wowhead || 'classic', `zone=${x.id}`)}" target="_blank" rel="noopener">${inner}</a>`
-      : `<span class="place${cls}" title="${esc(title)}">${inner}</span>`;
+  // Der Name führt zu Wowhead, die Zahl der Quests zeigt beim Tippen deren Namen.
+  const place = (x, cls, tag, range) => {
+    const name = x.id
+      ? `<a class="nm" href="${wh(state.data.wowhead || 'classic', `zone=${x.id}`)}" target="_blank" rel="noopener">${esc(x.name)}</a>`
+      : `<span class="nm">${esc(x.name)}</span>`;
+    return `<div class="place${cls}">${name}${tag}<span class="rg">${range}</span></div>`;
   };
   const dungeon = (d) => {
     const p = prog.get(d);
     // Blass: offen, aber die Gruppe ist schon darüber hinaus.
     const cls = p.done ? ' done' : d === tip ? ' next' : ok.length && lo > d.max ? ' past' : '';
-    const tag = p.done ? `<em>✓ ${plural(p.quests.length, 'Quest', 'Quests')}</em>` : d === tip ? '<em>Als Nächstes</em>' : '';
-    const title = p.quests.length ? `${d.name}: ${p.quests.join(', ')}` : d.name;
-    return place(d, cls, tag, `${d.min}-${d.max}`, title);
+    const tag = p.done
+      ? `<em tabindex="0" data-tip-plain data-tip="${esc([d.name, ...p.quests].join('\n'))}">✓ ${plural(p.quests.length, 'Quest', 'Quests')}</em>`
+      : d === tip ? '<em>Als Nächstes</em>' : '';
+    return place(d, cls, tag, `${d.min}-${d.max}`);
   };
   document.getElementById('dungeons-list').innerHTML = `<div class="place-list dungeon-list">${M.DUNGEONS.map(dungeon).join('')}</div>
-    <div class="dungeon-raids"><span class="lbl">Raids ab 60</span><div class="place-list">${M.RAIDS.map((r) => place(r, '', '', `${r.size} Sp.`, r.name)).join('')}</div></div>`;
+    <div class="dungeon-raids"><span class="lbl">Raids ab 60</span><div class="place-list">${M.RAIDS.map((r) => place(r, '', '', `${r.size} Sp.`)).join('')}</div></div>`;
 }
 
 

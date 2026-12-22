@@ -16,14 +16,15 @@ Node.js-Skripte, GitHub Action, GitHub Pages, Battle.net API.
 | Testdaten Squad und Gilde | `node scripts/fetch.mjs --guild-demo` (echte Mitglieder plus Beispiele, Squad mit denselben Charakteren), danach `node scripts/mirror-models.mjs` |
 | Talente bauen | `npm run build-talents` (Forever-Bäume aus der Battle.net API, braucht `.env`) |
 | Icons bauen | `npm run build-icons` |
-| Testen | Keine automatischen Tests, Prüfung von Hand: siehe `## Prüfung` |
+| Testen | `npm test` (Schnelltest: Syntax aller Skripte, Abruf mit Beispieldaten in einer Kopie, ohne Netz). Dazu Prüfung von Hand: siehe `## Prüfung` |
 | Show zum Ergebnis | `python3 scripts/reveal-daten.py <wappen.json> --nachtrag Pavel:15=4` schreibt `site/reveal/ergebnis.json` (nicht versioniert). Zur Bekanntgabe: `git add -f site/reveal/ergebnis.json`, committen, pushen. Test schneller mit `site/reveal/?tempo=3`, direkt ins Schlussbild mit `?schluss`, nur der letzte Platz mit `?gag`, Sparmodus erzwingen mit `?sparsam`, normalen Modus mit `?voll` |
 
 ## Prüfung
 
 Entwurf, bitte bestätigen oder anpassen.
 
-1. `npm run fetch` lokal ausführen und `index.html` öffnen. Nach dem Push: `gh run list -L 1` zeigt einen grünen Lauf.
+1. `npm test` ist grün.
+2. `npm run fetch` lokal ausführen und `index.html` öffnen. Nach dem Push: `gh run list -L 1` zeigt einen grünen Lauf.
 
 ## Deploy
 
@@ -45,6 +46,7 @@ Noch keine.
 
 Datum und Entscheidung, je eine Zeile. Neueste oben.
 
+- 2026-12-22: Checkup: Fehlen `data.json` oder `guild.json`, versucht die Seite es zweimal erneut und zeigt dann eine Meldung mit „Neu laden“ statt einer leeren Seite. Alle Sessions sind über „Ältere Sessions zeigen“ erreichbar. In Dungeons führt der Name zu Wowhead, ein Tipp auf die Zahl zeigt die Quests. Graue Schrift ist heller (`--dim`, `--muted`). Die Action vergibt Rechte je Job, npm-Pakete laufen ohne Rechte für Pages und Issues.
 - 2026-12-18: Vorgemerkt, noch nicht gebaut: ein Jahresrückblick „Forever Wrapped“ als Show wie `/reveal/` (Level, Items, bestes Upgrade, längste Session, meiste Auszeichnungen).
 - 2026-12-18: Der Abschnitt Leveling ist durch Dungeons ersetzt: nur noch Dungeons und Raids, keine Zonen. Erledigt ist ein Dungeon, wenn der Squad dort mindestens 2 Quests abgeschlossen hat (jede von mindestens der Hälfte der Gruppe), unter dem Level der Gruppe reicht 1. Die Kennzahl „Level pro Session“ ist durch „Level bis Reittier“ ersetzt (Level 40, der niedrigste Charakter zählt). Eine Ruhmeshalle (alle Auszeichnungen aller Sessions zusammengezählt) war am 18.12. kurz live und ist wieder entfernt. Abgelehnt: Quest-Abgleich vor dem Abend, Quests je Dungeon, Prognose bis 60, Level-Verlauf als Diagramm. Crafting und die englische Navigation bleiben.
 - 2026-12-18: Echos von Account-Erfolgen fallen aus dem Feed: Forever gibt Erkundungs-, Berufs- und Klassenerfolge jedem Charakter des Accounts, ohne Kennzeichnung (Heili bekam „Erkundet den Hyjal“ auf Level 26 mit Hammer). Das Echo steht auf der vollen Minute, der echte Erfolg folgt bis zu 2 Minuten später mit Sekunden. 46 alte Echos sind aus `data/feed.json` und `data/guild-feed.json` entfernt. Vorschau und Umstellung zum Start (`preview.mjs`, `switch-forever.mjs`, `config.mjs`, Block `forever`) und die Abstimmungs-API sind entfernt.

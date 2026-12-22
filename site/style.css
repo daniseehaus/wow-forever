@@ -4,8 +4,8 @@
   --panel-2: #131820;
   --line: #1d242d;
   --text: #e6edf3;
-  --muted: #8b97a5;
-  --dim: #5b6673;
+  --muted: #9ca8b5;
+  --dim: #7b8795;
   --accent: #ff3a5e;        /* Klassenfarbe Todesritter */
   --accent-text: #ff6b84;   /* hellere Stufe für Text auf dunklem Grund */
   --accent-ink: #ffffff;    /* Schrift auf Flächen in Highlight-Farbe */
@@ -342,7 +342,7 @@ body:has(.loadout.swapping) .wowhead-tooltip { visibility: hidden !important; }
 .place-list { columns: 220px; column-gap: 24px; min-width: 0; }
 .place-list > * { break-inside: avoid; }
 .place { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 4px 0; font-size: 13px; font-weight: 600; color: var(--text); transition: .15s; }
-a.place:hover { color: var(--accent-text); }
+a.nm:hover { color: var(--accent-text); }
 .place .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Tipp und Haken tragen ein Badge, der Name bricht darum lieber um, statt gekürzt zu werden. */
 .place:is(.next, .done) .nm { white-space: normal; line-height: 1.25; }
@@ -711,6 +711,11 @@ a.task.hot:hover { background: color-mix(in srgb, var(--accent) 25%, transparent
 .reveal.in.settled :is(.place, .ev, .grow, .recap-row, .prep-col) { animation: none; }
 /* Bis die Daten da sind, bleibt alles unter dem Kopf unsichtbar (body.ready, app.js). Was man schon sieht, springt dann nicht mehr. */
 body:not(.ready) main > :not(.hero), body:not(.ready) .foot { visibility: hidden; }
+/* Meldung, wenn die Daten auch nach drei Versuchen fehlen (showLoadError, app.js). */
+body:not(.ready) main > .load-error.load-error { visibility: visible; }
+.load-error { padding: 24px 0 60px; }
+.load-error p { margin: 0 0 14px; color: var(--muted); }
+.recap-more { justify-self: start; margin-top: 12px; }
 
 /* Bloodlust: Klick auf das Logo. Rote Vignette im Herzschlag, alles läuft schneller. */
 .brand-logo { cursor: pointer; transition: transform .2s; }
@@ -972,4 +977,15 @@ body.lust .brand-logo { filter: drop-shadow(0 0 14px #ff2a3d); animation: lust-l
 }
 @media (max-width: 400px) {
   .gtable th button { letter-spacing: .04em; }
+}
+
+/* Touch: größere Trefferflächen. Bei kleinen Icons wächst nur die unsichtbare Fläche, das Bild bleibt gleich. */
+@media (pointer: coarse) {
+  .chip-btn { min-height: 40px; }
+  .place { padding: 9px 0; }
+  .place.next { padding: 9px 8px; }
+  .place em[data-tip] { padding: 10px 6px; margin: -10px 0; }
+  .q-row > a { padding: 8px 0; }
+  .craft-item > a { position: relative; }
+  .craft-item > a::after { content: ''; position: absolute; inset: -8px -5px; }
 }
