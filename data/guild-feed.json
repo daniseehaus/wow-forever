@@ -404,7 +404,7 @@
    "classId": 4,
    "rank": 1,
    "level": 55,
-   "lastLogin": 1797890767000,
+   "lastLogin": 1797942047000,
    "items": {
     "HEAD": 9479,
     "NECK": 19159,
@@ -419,7 +419,7 @@
     "FINGER_1": 9533,
     "FINGER_2": 275044,
     "TRINKET_1": 19120,
-    "TRINKET_2": 12846,
+    "TRINKET_2": 10455,
     "BACK": 4114,
     "MAIN_HAND": 17705,
     "OFF_HAND": 279474,
@@ -441,7 +441,7 @@
     "FINGER_1": 49,
     "FINGER_2": 45,
     "TRINKET_1": 51,
-    "TRINKET_2": 1,
+    "TRINKET_2": 60,
     "BACK": 42,
     "MAIN_HAND": 53,
     "OFF_HAND": 55,
@@ -479,7 +479,7 @@
     "FINGER_1": "Masons Bruderschaftsring",
     "FINGER_2": "Blutsportring",
     "TRINKET_1": "Rune des Wachbefehlshabers",
-    "TRINKET_2": "Anstecknadel der Argentumdämmerung",
+    "TRINKET_2": "Gebundene Essenz des Eranikus",
     "BACK": "Cape der dunklen Wogen",
     "MAIN_HAND": "Hauklinge",
     "OFF_HAND": "Langdolch von Dustwallow",
@@ -549,7 +549,8 @@
     15083,
     16713,
     16710,
-    15063
+    15063,
+    10455
    ]
   },
   "hammer-hanno": {
