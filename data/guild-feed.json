@@ -1497,16 +1497,17 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 30,
-   "lastLogin": 1797887447000,
+   "level": 31,
+   "lastLogin": 1797900471000,
    "items": {
+    "HEAD": 9859,
     "NECK": 273457,
     "SHOULDER": 270023,
     "SHIRT": 6134,
     "CHEST": 270043,
     "WAIST": 16987,
     "LEGS": 6903,
-    "FEET": 16977,
+    "FEET": 15458,
     "WRIST": 270032,
     "HANDS": 720,
     "FINGER_1": 6414,
@@ -1518,13 +1519,14 @@
     "RANGED": 263412
    },
    "ilvls": {
+    "HEAD": 36,
     "NECK": 22,
     "SHOULDER": 27,
     "SHIRT": 1,
     "CHEST": 32,
     "WAIST": 27,
     "LEGS": 28,
-    "FEET": 27,
+    "FEET": 28,
     "WRIST": 29,
     "HANDS": 28,
     "FINGER_1": 29,
@@ -1536,13 +1538,14 @@
     "RANGED": 10
    },
    "names": {
+    "HEAD": "Bogenschützen-Kappe des Ebers",
     "NECK": "Zaubererhalsband",
     "SHOULDER": "Gegerbte Schulterpolster",
     "SHIRT": "Primitiver Mantel",
     "CHEST": "Brustschutz des Träumers",
     "WAIST": "Kreischergürtel",
     "LEGS": "Gazeträumer-Hose",
-    "FEET": "Warsongstiefel",
+    "FEET": "Tundra-Stiefel",
     "WRIST": "Armschützer des Kultisten",
     "HANDS": "Muskelprotzhandschuhe",
     "FINGER_1": "Siegel von Sylvanas",
@@ -1636,7 +1639,9 @@
     280766,
     276895,
     7419,
-    271766
+    271766,
+    9859,
+    15458
    ]
   }
  },
@@ -8862,6 +8867,14 @@
    "ilvl": 36,
    "prev": 31,
    "prevName": "Gleißende Panzerhelmkappe"
+  },
+  {
+   "t": 1797900471000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 30,
+   "to": 31,
+   "max": false
   }
  ]
 }
