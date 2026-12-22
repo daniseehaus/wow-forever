@@ -1416,12 +1416,12 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 24,
-   "lastLogin": 1797941291000,
+   "level": 25,
+   "lastLogin": 1797948422000,
    "items": {
     "HEAD": 279391,
     "SHOULDER": 4251,
-    "CHEST": 2314,
+    "CHEST": 6603,
     "WAIST": 9801,
     "LEGS": 5961,
     "FEET": 2315,
@@ -1430,12 +1430,12 @@
     "FINGER_1": 281252,
     "FINGER_2": 11968,
     "BACK": 6593,
-    "MAIN_HAND": 15444
+    "MAIN_HAND": 13057
    },
    "ilvls": {
     "HEAD": 23,
     "SHOULDER": 26,
-    "CHEST": 24,
+    "CHEST": 30,
     "WAIST": 25,
     "LEGS": 23,
     "FEET": 20,
@@ -1444,12 +1444,12 @@
     "FINGER_1": 26,
     "FINGER_2": 26,
     "BACK": 26,
-    "MAIN_HAND": 18
+    "MAIN_HAND": 28
    },
    "names": {
     "HEAD": "Stirnband aus Taurajo",
     "SHOULDER": "Schultern des Hügelwächters",
-    "CHEST": "Gekräftigte Lederrüstung",
+    "CHEST": "Derwischtunika des Banditen",
     "WAIST": "Überragender Gürtel des Naturschutzes",
     "LEGS": "Dunkle Lederhose",
     "FEET": "Graue Lederstiefel",
@@ -1458,11 +1458,11 @@
     "FINGER_1": "Harpyienklauenring",
     "FINGER_2": "Bernsteinreifen des Banditen",
     "BACK": "Schlachtschmiedeumhang der Willenskraft",
-    "MAIN_HAND": "Stab von Orgrimmar"
+    "MAIN_HAND": "Blutpike"
    },
    "profs": {
-    "Alchemy": 113,
-    "Herbalism": 122,
+    "Alchemy": 126,
+    "Herbalism": 124,
     "Cooking": 46,
     "Fishing": 23,
     "First Aid": 75
@@ -1473,7 +1473,8 @@
     61989,
     62031,
     847,
-    62024
+    62024,
+    61502
    ],
    "seen": [
     14149,
@@ -1500,7 +1501,9 @@
     11968,
     279391,
     9801,
-    6593
+    6593,
+    6603,
+    13057
    ]
   },
   "erwin-elemental": {
@@ -8967,6 +8970,36 @@
    "type": "prof",
    "name": "Leatherworking",
    "skill": 151
+  },
+  {
+   "t": 1797948120000,
+   "key": "freddie-muhrcury",
+   "type": "achievement",
+   "id": 61502,
+   "name": "Novize: Druide",
+   "desc": "Erreicht zum ersten Mal Stufe 25: Druide.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/625999.jpg"
+  },
+  {
+   "t": 1797948422000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 24,
+   "to": 25,
+   "max": false
+  },
+  {
+   "t": 1797948422000,
+   "key": "freddie-muhrcury",
+   "type": "item",
+   "id": 13057,
+   "name": "Blutpike",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135125.jpg",
+   "slot": "Waffenhand",
+   "ilvl": 28,
+   "prev": 18,
+   "prevName": "Stab von Orgrimmar"
   }
  ]
 }
