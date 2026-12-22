@@ -1417,12 +1417,12 @@
    "classId": 11,
    "rank": 1,
    "level": 25,
-   "lastLogin": 1797948422000,
+   "lastLogin": 1797960033000,
    "items": {
     "HEAD": 279391,
     "SHOULDER": 4251,
     "CHEST": 6603,
-    "WAIST": 9801,
+    "WAIST": 16659,
     "LEGS": 5961,
     "FEET": 2315,
     "WRIST": 15331,
@@ -1436,7 +1436,7 @@
     "HEAD": 23,
     "SHOULDER": 26,
     "CHEST": 30,
-    "WAIST": 25,
+    "WAIST": 27,
     "LEGS": 23,
     "FEET": 20,
     "WRIST": 23,
@@ -1450,7 +1450,7 @@
     "HEAD": "Stirnband aus Taurajo",
     "SHOULDER": "Schultern des Hügelwächters",
     "CHEST": "Derwischtunika des Banditen",
-    "WAIST": "Überragender Gürtel des Naturschutzes",
+    "WAIST": "Deftkin-Gürtel",
     "LEGS": "Dunkle Lederhose",
     "FEET": "Graue Lederstiefel",
     "WRIST": "Zänkergelenkbänder des Wolfs",
@@ -1461,8 +1461,8 @@
     "MAIN_HAND": "Blutpike"
    },
    "profs": {
-    "Alchemy": 126,
-    "Herbalism": 124,
+    "Alchemy": 142,
+    "Herbalism": 136,
     "Cooking": 46,
     "Fishing": 23,
     "First Aid": 75
@@ -1503,7 +1503,8 @@
     9801,
     6593,
     6603,
-    13057
+    13057,
+    16659
    ]
   },
   "erwin-elemental": {
