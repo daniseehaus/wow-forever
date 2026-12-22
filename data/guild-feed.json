@@ -1056,7 +1056,7 @@
    "classId": 9,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797873327000,
+   "lastLogin": 1797967219000,
    "items": {
     "HEAD": 18727,
     "NECK": 22403,
@@ -1125,7 +1125,8 @@
     854,
     62356,
     62011,
-    62019
+    62019,
+    62031
    ],
    "names": {
     "HEAD": "Purpurroter Filzhut",
