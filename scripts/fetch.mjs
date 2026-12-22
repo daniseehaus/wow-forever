@@ -245,6 +245,8 @@ async function fetchCharacter(api, entry, caches, old = null) {
     role: keep(specs || summary.active_spec, spec.role, 'role'),
     avatar: keep(media, asset('avatar'), 'avatar'),
     render: keep(media, asset('main-raw') ?? asset('main') ?? asset('inset'), 'render'),
+    // Ohne Bilder-Abruf zeigt render auf eine alte Datei, die es im neuen Lauf nicht gibt. Mit der Quelle baut localRenders sie neu.
+    renderSrc: media ? null : old?.renderSrc ?? null,
     stats: keep(stats, pickStats(stats), 'stats'),
     // Fällt der Abruf der Berufe aus, gelten die alten Berufe und Rezepte. Sonst meldet der nächste Lauf alle Berufe als neu gelernt
     // (am 24.11.2026 bei Pawris: ein Lauf ohne Berufe, danach „lernt Kürschnerei“ im Feed).

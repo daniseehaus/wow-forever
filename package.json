@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test scripts/schnelltest.test.mjs",
     "fetch": "node scripts/fetch.mjs",
     "mirror": "node scripts/mirror-models.mjs",
     "proxy": "node scripts/model-proxy.mjs",
