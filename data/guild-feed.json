@@ -1063,7 +1063,7 @@
    "classId": 9,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1797967219000,
+   "lastLogin": 1797979810000,
    "items": {
     "HEAD": 18727,
     "NECK": 22403,
@@ -1075,7 +1075,7 @@
     "FEET": 11822,
     "WRIST": 254067,
     "HANDS": 226911,
-    "FINGER_1": 13345,
+    "FINGER_1": 22433,
     "FINGER_2": 275738,
     "TRINKET_1": 270225,
     "TRINKET_2": 20534,
@@ -1146,7 +1146,7 @@
     "FEET": "Zauberverstärkende Stiefel",
     "WRIST": "Netherperlenmanschetten",
     "HANDS": "Wickeltücher des Todesnebels",
-    "FINGER_1": "Siegel von Rivendare",
+    "FINGER_1": "Don Mauricio's Band der Herrschaft",
     "FINGER_2": "Jeremans Schmuck",
     "TRINKET_1": "Juwel des Wachbefehlshabers",
     "TRINKET_2": "Abysssplitter",
@@ -1240,7 +1240,8 @@
     226905,
     226911,
     11822,
-    11623
+    11623,
+    22433
    ]
   },
   "pawris-hilton": {
@@ -9084,6 +9085,19 @@
    "ilvl": 65,
    "prev": 65,
    "prevName": "Griffstabilisierer des Verteidigers"
+  },
+  {
+   "t": 1797979810000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 22433,
+   "name": "Don Mauricio's Band der Herrschaft",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133358.jpg",
+   "slot": "Ring 1",
+   "ilvl": 63,
+   "prev": 63,
+   "prevName": "Siegel von Rivendare"
   }
  ]
 }
