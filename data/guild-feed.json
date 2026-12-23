@@ -1429,7 +1429,7 @@
    "classId": 11,
    "rank": 1,
    "level": 26,
-   "lastLogin": 1798025668000,
+   "lastLogin": 1798038031000,
    "items": {
     "HEAD": 279391,
     "SHOULDER": 4251,
@@ -1441,7 +1441,7 @@
     "HANDS": 7285,
     "FINGER_1": 281252,
     "FINGER_2": 11968,
-    "BACK": 273654,
+    "BACK": 16990,
     "MAIN_HAND": 13057
    },
    "ilvls": {
@@ -1455,7 +1455,7 @@
     "HANDS": 24,
     "FINGER_1": 26,
     "FINGER_2": 26,
-    "BACK": 29,
+    "BACK": 27,
     "MAIN_HAND": 28
    },
    "names": {
@@ -1469,12 +1469,12 @@
     "HANDS": "Behände Lederhandschuhe",
     "FINGER_1": "Harpyienklauenring",
     "FINGER_2": "Bernsteinreifen des Banditen",
-    "BACK": "Kristallfadenumhang",
+    "BACK": "Grimmlingumhang",
     "MAIN_HAND": "Blutpike"
    },
    "profs": {
-    "Alchemy": 204,
-    "Herbalism": 148,
+    "Alchemy": 208,
+    "Herbalism": 155,
     "Cooking": 54,
     "Fishing": 23,
     "First Aid": 155
@@ -1518,7 +1518,8 @@
     6603,
     13057,
     16659,
-    273654
+    273654,
+    16990
    ]
   },
   "erwin-elemental": {
@@ -9240,6 +9241,13 @@
    "key": "freddie-muhrcury",
    "type": "prof",
    "name": "First Aid",
+   "skill": 155
+  },
+  {
+   "t": 1798038031000,
+   "key": "freddie-muhrcury",
+   "type": "prof",
+   "name": "Herbalism",
    "skill": 155
   }
  ]
