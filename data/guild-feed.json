@@ -404,9 +404,9 @@
    "classId": 4,
    "rank": 1,
    "level": 55,
-   "lastLogin": 1797942047000,
+   "lastLogin": 1798023601000,
    "items": {
-    "HEAD": 9479,
+    "HEAD": 11735,
     "NECK": 19159,
     "SHOULDER": 17749,
     "SHIRT": 2105,
@@ -428,7 +428,7 @@
     "AMMO": 3033
    },
    "ilvls": {
-    "HEAD": 49,
+    "HEAD": 57,
     "NECK": 51,
     "SHOULDER": 51,
     "SHIRT": 1,
@@ -466,7 +466,7 @@
     854
    ],
    "names": {
-    "HEAD": "Umarmung des Lykan",
+    "HEAD": "Ragefury-Augenklappe",
     "NECK": "Gewobene Efeuhalskette",
     "SHOULDER": "Phytohaut-Schiftung",
     "SHIRT": "Rohlingshemd",
@@ -550,7 +550,8 @@
     16713,
     16710,
     15063,
-    10455
+    10455,
+    11735
    ]
   },
   "hammer-hanno": {
@@ -9178,6 +9179,19 @@
    "type": "prof",
    "name": "Alchemy",
    "skill": 150
+  },
+  {
+   "t": 1798023601000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 11735,
+   "name": "Ragefury-Augenklappe",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133148.jpg",
+   "slot": "Kopf",
+   "ilvl": 57,
+   "prev": 49,
+   "prevName": "Umarmung des Lykan"
   }
  ]
 }
