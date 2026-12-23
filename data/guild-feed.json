@@ -561,7 +561,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1798046051000,
+   "lastLogin": 1798064669000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -648,7 +648,8 @@
     772,
     841,
     779,
-    627
+    627,
+    774
    ],
    "names": {
     "HEAD": "Helm der Ehre",
@@ -9249,6 +9250,15 @@
    "type": "prof",
    "name": "Herbalism",
    "skill": 155
+  },
+  {
+   "t": 1798049250000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 774,
+   "name": "Erforscht die sengende Schlucht",
+   "desc": "Erforscht die sengende Schlucht und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236815.jpg"
   }
  ]
 }
