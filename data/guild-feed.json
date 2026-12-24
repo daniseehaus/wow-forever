@@ -403,8 +403,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 55,
-   "lastLogin": 1798065121000,
+   "level": 56,
+   "lastLogin": 1798097729000,
    "items": {
     "HEAD": 11735,
     "NECK": 19159,
@@ -9273,6 +9273,14 @@
    "ilvl": 60,
    "prev": 55,
    "prevName": "Beinschützer des Vollstreckers der Defias"
+  },
+  {
+   "t": 1798097729000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 55,
+   "to": 56,
+   "max": false
   }
  ]
 }
