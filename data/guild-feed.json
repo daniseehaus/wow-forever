@@ -404,7 +404,7 @@
    "classId": 4,
    "rank": 1,
    "level": 56,
-   "lastLogin": 1798097729000,
+   "lastLogin": 1798105567000,
    "items": {
     "HEAD": 11735,
     "NECK": 19159,
@@ -420,7 +420,7 @@
     "FINGER_2": 275044,
     "TRINKET_1": 19120,
     "TRINKET_2": 12846,
-    "BACK": 4114,
+    "BACK": 15804,
     "MAIN_HAND": 17705,
     "OFF_HAND": 279474,
     "RANGED": 270106,
@@ -442,7 +442,7 @@
     "FINGER_2": 45,
     "TRINKET_1": 51,
     "TRINKET_2": 1,
-    "BACK": 42,
+    "BACK": 56,
     "MAIN_HAND": 53,
     "OFF_HAND": 55,
     "RANGED": 50,
@@ -480,7 +480,7 @@
     "FINGER_2": "Blutsportring",
     "TRINKET_1": "Rune des Wachbefehlshabers",
     "TRINKET_2": "Anstecknadel der Argentumdämmerung",
-    "BACK": "Cape der dunklen Wogen",
+    "BACK": "Kirschfarbenes Tuch",
     "MAIN_HAND": "Hauklinge",
     "OFF_HAND": "Langdolch von Dustwallow",
     "RANGED": "Heimtückische Wurfsterne",
@@ -552,7 +552,8 @@
     15063,
     10455,
     11735,
-    15062
+    15062,
+    15804
    ]
   },
   "hammer-hanno": {
@@ -562,7 +563,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1798064669000,
+   "lastLogin": 1798105483000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -650,7 +651,10 @@
     841,
     779,
     627,
-    774
+    774,
+    765,
+    780,
+    776
    ],
    "names": {
     "HEAD": "Helm der Ehre",
@@ -9281,6 +9285,33 @@
    "from": 55,
    "to": 56,
    "max": false
+  },
+  {
+   "t": 1798103854000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 765,
+   "name": "Erforscht das Ödland",
+   "desc": "Erforscht das Ödland und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236716.jpg"
+  },
+  {
+   "t": 1798104803000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 780,
+   "name": "Erforscht das Rotkammgebirge",
+   "desc": "Erforscht das Rotkammgebirge und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236814.jpg"
+  },
+  {
+   "t": 1798105213000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 776,
+   "name": "Erforscht den Wald von Elwynn",
+   "desc": "Erforscht den Wald von Elwynn und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236761.jpg"
   }
  ]
 }
