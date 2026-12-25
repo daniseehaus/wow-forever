@@ -586,7 +586,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1798213064000,
+   "lastLogin": 1798222411000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -690,7 +690,12 @@
     853,
     857,
     852,
-    844
+    844,
+    62382,
+    64015,
+    62355,
+    842,
+    62053
    ],
    "names": {
     "HEAD": "Helm der Ehre",
@@ -9470,6 +9475,33 @@
    "name": "Erforscht die Dunkelküste",
    "desc": "Erforscht die Dunkelküste und enthüllt die verdeckten Gebiete auf der Weltkarte.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236739.jpg"
+  },
+  {
+   "t": 1798221947000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 62355,
+   "name": "Erkundet Kalimdor",
+   "desc": "Erkundet alle Gebiete Kalimdors mit einem einzigen Spielercharakter:",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236807.jpg"
+  },
+  {
+   "t": 1798221947000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 842,
+   "name": "Erforscht Teldrassil",
+   "desc": "Erforscht Teldrassil und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236740.jpg"
+  },
+  {
+   "t": 1798221947000,
+   "key": "hammer-hanno",
+   "type": "achievement",
+   "id": 62053,
+   "name": "Azeroth entdecken",
+   "desc": "Schließt die Zonenkarte für alle existierenden Zonen in den Östlichen Königreichen und Kalimdor mit einem einzigen Charakter ab.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/237388.jpg"
   }
  ]
 }
