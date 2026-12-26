@@ -1575,8 +1575,8 @@
    "surname": "Elemental",
    "classId": 7,
    "rank": 1,
-   "level": 34,
-   "lastLogin": 1798119842000,
+   "level": 35,
+   "lastLogin": 1798289107000,
    "items": {
     "HEAD": 9859,
     "NECK": 273457,
@@ -9502,6 +9502,14 @@
    "name": "Azeroth entdecken",
    "desc": "Schließt die Zonenkarte für alle existierenden Zonen in den Östlichen Königreichen und Kalimdor mit einem einzigen Charakter ab.",
    "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/237388.jpg"
+  },
+  {
+   "t": 1798289107000,
+   "key": "erwin-elemental",
+   "type": "level",
+   "from": 34,
+   "to": 35,
+   "max": false
   }
  ]
 }
