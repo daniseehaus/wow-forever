@@ -586,7 +586,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1798288565000,
+   "lastLogin": 1798410597000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -598,7 +598,7 @@
     "FEET": 226991,
     "WRIST": 226985,
     "HANDS": 226990,
-    "FINGER_1": 260216,
+    "FINGER_1": 272409,
     "FINGER_2": 276396,
     "TRINKET_1": 272440,
     "TRINKET_2": 13966,
@@ -619,7 +619,7 @@
     "FEET": 60,
     "WRIST": 65,
     "HANDS": 55,
-    "FINGER_1": 62,
+    "FINGER_1": 65,
     "FINGER_2": 59,
     "TRINKET_1": 65,
     "TRINKET_2": 63,
@@ -708,7 +708,7 @@
     "FEET": "Sabatons der Seelenschmiede",
     "WRIST": "Handgelenksschützer der Seelenschmiede",
     "HANDS": "Handschützer der Seelenschmiede",
-    "FINGER_1": "Ouroborosring",
+    "FINGER_1": "Ring des Bewusstseins",
     "FINGER_2": "Ezras Echtheitssiegel",
     "TRINKET_1": "Griffstabilisierer des Verteidigers",
     "TRINKET_2": "Mal der Tyrannei",
@@ -803,7 +803,8 @@
     226988,
     226991,
     22383,
-    272437
+    272437,
+    272409
    ]
   },
   "lokk-eidlöter": {
@@ -9542,6 +9543,19 @@
    "ilvl": 61,
    "prev": 51,
    "prevName": "Juwel des Wachbefehlshabers"
+  },
+  {
+   "t": 1798410597000,
+   "key": "hammer-hanno",
+   "type": "item",
+   "id": 272409,
+   "name": "Ring des Bewusstseins",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133343.jpg",
+   "slot": "Ring 1",
+   "ilvl": 65,
+   "prev": 62,
+   "prevName": "Ouroborosring"
   }
  ]
 }
