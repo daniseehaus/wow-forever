@@ -1475,8 +1475,8 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 27,
-   "lastLogin": 1798367900000,
+   "level": 28,
+   "lastLogin": 1798379015000,
    "items": {
     "HEAD": 279391,
     "SHOULDER": 4251,
@@ -1484,9 +1484,9 @@
     "WAIST": 16659,
     "LEGS": 5961,
     "FEET": 2315,
-    "WRIST": 15331,
+    "WRIST": 15462,
     "HANDS": 7285,
-    "FINGER_1": 281252,
+    "FINGER_1": 15467,
     "FINGER_2": 11968,
     "BACK": 16990,
     "MAIN_HAND": 13057
@@ -1498,9 +1498,9 @@
     "WAIST": 27,
     "LEGS": 23,
     "FEET": 20,
-    "WRIST": 23,
+    "WRIST": 25,
     "HANDS": 24,
-    "FINGER_1": 26,
+    "FINGER_1": 31,
     "FINGER_2": 26,
     "BACK": 27,
     "MAIN_HAND": 28
@@ -1512,16 +1512,16 @@
     "WAIST": "Deftkin-Gürtel",
     "LEGS": "Dunkle Lederhose",
     "FEET": "Graue Lederstiefel",
-    "WRIST": "Zänkergelenkbänder des Wolfs",
+    "WRIST": "Lehmfarbene Armschienen",
     "HANDS": "Behände Lederhandschuhe",
-    "FINGER_1": "Harpyienklauenring",
+    "FINGER_1": "Erfinderliga-Ring",
     "FINGER_2": "Bernsteinreifen des Banditen",
     "BACK": "Grimmlingumhang",
     "MAIN_HAND": "Blutpike"
    },
    "profs": {
-    "Alchemy": 208,
-    "Herbalism": 155,
+    "Alchemy": 221,
+    "Herbalism": 157,
     "Cooking": 61,
     "Fishing": 23,
     "First Aid": 160
@@ -1566,7 +1566,9 @@
     13057,
     16659,
     273654,
-    16990
+    16990,
+    15462,
+    15467
    ]
   },
   "erwin-elemental": {
@@ -9517,6 +9519,14 @@
    "type": "level",
    "from": 26,
    "to": 27,
+   "max": false
+  },
+  {
+   "t": 1798379015000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 27,
+   "to": 28,
    "max": false
   }
  ]
