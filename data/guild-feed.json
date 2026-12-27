@@ -1475,8 +1475,8 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 26,
-   "lastLogin": 1798038031000,
+   "level": 27,
+   "lastLogin": 1798367900000,
    "items": {
     "HEAD": 279391,
     "SHOULDER": 4251,
@@ -1522,9 +1522,9 @@
    "profs": {
     "Alchemy": 208,
     "Herbalism": 155,
-    "Cooking": 54,
+    "Cooking": 61,
     "Fishing": 23,
-    "First Aid": 155
+    "First Aid": 160
    },
    "achs": [
     728,
@@ -9509,6 +9509,14 @@
    "type": "level",
    "from": 34,
    "to": 35,
+   "max": false
+  },
+  {
+   "t": 1798367900000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 26,
+   "to": 27,
    "max": false
   }
  ]
