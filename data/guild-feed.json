@@ -1111,7 +1111,7 @@
    "classId": 9,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1798382920000,
+   "lastLogin": 1798395241000,
    "items": {
     "HEAD": 18727,
     "NECK": 22403,
@@ -1125,7 +1125,7 @@
     "HANDS": 226911,
     "FINGER_1": 22433,
     "FINGER_2": 275738,
-    "TRINKET_1": 270225,
+    "TRINKET_1": 19812,
     "TRINKET_2": 20534,
     "BACK": 11623,
     "MAIN_HAND": 287034,
@@ -1146,7 +1146,7 @@
     "HANDS": 55,
     "FINGER_1": 63,
     "FINGER_2": 61,
-    "TRINKET_1": 51,
+    "TRINKET_1": 61,
     "TRINKET_2": 52,
     "BACK": 52,
     "MAIN_HAND": 60,
@@ -1196,7 +1196,7 @@
     "HANDS": "Wickeltücher des Todesnebels",
     "FINGER_1": "Don Mauricio's Band der Herrschaft",
     "FINGER_2": "Jeremans Schmuck",
-    "TRINKET_1": "Juwel des Wachbefehlshabers",
+    "TRINKET_1": "Rune der Dämmerung",
     "TRINKET_2": "Abysssplitter",
     "BACK": "Cape des Geisterzaubers",
     "MAIN_HAND": "Klinge des Hainunterwerfers",
@@ -1289,7 +1289,8 @@
     226911,
     11822,
     11623,
-    22433
+    22433,
+    19812
    ]
   },
   "pawris-hilton": {
@@ -9528,6 +9529,19 @@
    "from": 27,
    "to": 28,
    "max": false
+  },
+  {
+   "t": 1798395241000,
+   "key": "dennis-dotalot",
+   "type": "item",
+   "id": 19812,
+   "name": "Rune der Dämmerung",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134419.jpg",
+   "slot": "Schmuckstück 1",
+   "ilvl": 61,
+   "prev": 51,
+   "prevName": "Juwel des Wachbefehlshabers"
   }
  ]
 }
