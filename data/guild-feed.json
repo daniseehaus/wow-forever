@@ -1478,14 +1478,14 @@
    "classId": 11,
    "rank": 1,
    "level": 29,
-   "lastLogin": 1798447611000,
+   "lastLogin": 1798454173000,
    "items": {
     "HEAD": 279391,
     "SHOULDER": 4251,
     "CHEST": 6603,
     "WAIST": 16659,
     "LEGS": 5961,
-    "FEET": 2315,
+    "FEET": 10653,
     "WRIST": 15462,
     "HANDS": 7285,
     "FINGER_1": 15467,
@@ -1499,7 +1499,7 @@
     "CHEST": 30,
     "WAIST": 27,
     "LEGS": 23,
-    "FEET": 20,
+    "FEET": 30,
     "WRIST": 25,
     "HANDS": 24,
     "FINGER_1": 31,
@@ -1513,7 +1513,7 @@
     "CHEST": "Derwischtunika des Banditen",
     "WAIST": "Deftkin-Gürtel",
     "LEGS": "Dunkle Lederhose",
-    "FEET": "Graue Lederstiefel",
+    "FEET": "Wegbereiter-Stiefel",
     "WRIST": "Lehmfarbene Armschienen",
     "HANDS": "Behände Lederhandschuhe",
     "FINGER_1": "Erfinderliga-Ring",
@@ -1522,8 +1522,8 @@
     "MAIN_HAND": "Blutpike"
    },
    "profs": {
-    "Alchemy": 221,
-    "Herbalism": 177,
+    "Alchemy": 224,
+    "Herbalism": 178,
     "Cooking": 61,
     "Fishing": 23,
     "First Aid": 160
@@ -1572,7 +1572,8 @@
     16990,
     15462,
     15467,
-    16658
+    16658,
+    10653
    ]
   },
   "erwin-elemental": {
