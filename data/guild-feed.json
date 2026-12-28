@@ -431,14 +431,14 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 57,
-   "lastLogin": 1798489717000,
+   "level": 58,
+   "lastLogin": 1798500074000,
    "items": {
-    "HEAD": 11735,
+    "HEAD": 16707,
     "NECK": 19159,
     "SHOULDER": 17749,
     "SHIRT": 2105,
-    "CHEST": 287020,
+    "CHEST": 14637,
     "WAIST": 16713,
     "LEGS": 15062,
     "FEET": 14662,
@@ -451,16 +451,16 @@
     "BACK": 15804,
     "MAIN_HAND": 17705,
     "OFF_HAND": 279474,
-    "RANGED": 270106,
+    "RANGED": 18680,
     "TABARD": 5976,
     "AMMO": 3033
    },
    "ilvls": {
-    "HEAD": 57,
+    "HEAD": 62,
     "NECK": 51,
     "SHOULDER": 51,
     "SHIRT": 1,
-    "CHEST": 54,
+    "CHEST": 61,
     "WAIST": 58,
     "LEGS": 60,
     "FEET": 51,
@@ -473,7 +473,7 @@
     "BACK": 56,
     "MAIN_HAND": 53,
     "OFF_HAND": 55,
-    "RANGED": 50,
+    "RANGED": 61,
     "TABARD": 1,
     "AMMO": 30
    },
@@ -481,7 +481,7 @@
     "Leatherworking": 265,
     "Skinning": 300,
     "Cooking": 60,
-    "First Aid": 299
+    "First Aid": 300
    },
    "achs": [
     728,
@@ -494,11 +494,11 @@
     854
    ],
    "names": {
-    "HEAD": "Ragefury-Augenklappe",
+    "HEAD": "Kappe der Schattenkunst",
     "NECK": "Gewobene Efeuhalskette",
     "SHOULDER": "Phytohaut-Schiftung",
     "SHIRT": "Rohlingshemd",
-    "CHEST": "Harnisch des Vollstreckers der Defias",
+    "CHEST": "Leichenhafte Rüstung",
     "WAIST": "Gürtel der Schattenkunst",
     "LEGS": "Teufelssauriergamaschen",
     "FEET": "Bewahrer-Hufe",
@@ -511,7 +511,7 @@
     "BACK": "Kirschfarbenes Tuch",
     "MAIN_HAND": "Hauklinge",
     "OFF_HAND": "Langdolch von Dustwallow",
-    "RANGED": "Heimtückische Wurfsterne",
+    "RANGED": "Uralter Knochenbogen",
     "TABARD": "Gildenwappenrock",
     "AMMO": "Robustes Geschoss"
    },
@@ -581,7 +581,10 @@
     10455,
     11735,
     15062,
-    15804
+    15804,
+    16707,
+    14637,
+    18680
    ]
   },
   "hammer-hanno": {
@@ -9654,6 +9657,60 @@
    "type": "prof",
    "name": "Alchemy",
    "skill": 225
+  },
+  {
+   "t": 1798500074000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 57,
+   "to": 58,
+   "max": false
+  },
+  {
+   "t": 1798500074000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 16707,
+   "name": "Kappe der Schattenkunst",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133143.jpg",
+   "slot": "Kopf",
+   "ilvl": 62,
+   "prev": 57,
+   "prevName": "Ragefury-Augenklappe"
+  },
+  {
+   "t": 1798500074000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 14637,
+   "name": "Leichenhafte Rüstung",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132718.jpg",
+   "slot": "Brust",
+   "ilvl": 61,
+   "prev": 54,
+   "prevName": "Harnisch des Vollstreckers der Defias"
+  },
+  {
+   "t": 1798500074000,
+   "key": "bernhard-backstab",
+   "type": "item",
+   "id": 18680,
+   "name": "Uralter Knochenbogen",
+   "quality": "RARE",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135496.jpg",
+   "slot": "Distanzwaffe",
+   "ilvl": 61,
+   "prev": 50,
+   "prevName": "Heimtückische Wurfsterne"
+  },
+  {
+   "t": 1798500074000,
+   "key": "bernhard-backstab",
+   "type": "prof",
+   "name": "First Aid",
+   "skill": 300
   }
  ]
 }
