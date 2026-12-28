@@ -1477,8 +1477,8 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 28,
-   "lastLogin": 1798379015000,
+   "level": 29,
+   "lastLogin": 1798447611000,
    "items": {
     "HEAD": 279391,
     "SHOULDER": 4251,
@@ -1490,7 +1490,7 @@
     "HANDS": 7285,
     "FINGER_1": 15467,
     "FINGER_2": 11968,
-    "BACK": 16990,
+    "BACK": 16658,
     "MAIN_HAND": 13057
    },
    "ilvls": {
@@ -1504,7 +1504,7 @@
     "HANDS": 24,
     "FINGER_1": 31,
     "FINGER_2": 26,
-    "BACK": 27,
+    "BACK": 32,
     "MAIN_HAND": 28
    },
    "names": {
@@ -1518,12 +1518,12 @@
     "HANDS": "Behände Lederhandschuhe",
     "FINGER_1": "Erfinderliga-Ring",
     "FINGER_2": "Bernsteinreifen des Banditen",
-    "BACK": "Grimmlingumhang",
+    "BACK": "Wildjäger-Umhang",
     "MAIN_HAND": "Blutpike"
    },
    "profs": {
     "Alchemy": 221,
-    "Herbalism": 157,
+    "Herbalism": 177,
     "Cooking": 61,
     "Fishing": 23,
     "First Aid": 160
@@ -1536,7 +1536,8 @@
     847,
     62024,
     61502,
-    62012
+    62012,
+    846
    ],
    "seen": [
     14149,
@@ -1570,7 +1571,8 @@
     273654,
     16990,
     15462,
-    15467
+    15467,
+    16658
    ]
   },
   "erwin-elemental": {
@@ -9556,6 +9558,23 @@
    "ilvl": 65,
    "prev": 62,
    "prevName": "Ouroborosring"
+  },
+  {
+   "t": 1798440712000,
+   "key": "freddie-muhrcury",
+   "type": "achievement",
+   "id": 846,
+   "name": "Erforscht Tausend Nadeln",
+   "desc": "Erforscht Tausend Nadeln und enthüllt die verdeckten Gebiete auf der Weltkarte.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/236848.jpg"
+  },
+  {
+   "t": 1798447611000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 28,
+   "to": 29,
+   "max": false
   }
  ]
 }
