@@ -22,7 +22,7 @@
    "classId": 5,
    "rank": 0,
    "level": 35,
-   "lastLogin": 1798497116000,
+   "lastLogin": 1798570323000,
    "items": {
     "HEAD": 7050,
     "NECK": 273457,
@@ -62,7 +62,7 @@
     "TABARD": 1
    },
    "profs": {
-    "Tailoring": 200,
+    "Tailoring": 215,
     "Enchanting": 150,
     "Cooking": 54,
     "Fishing": 1,
@@ -127,7 +127,8 @@
     62382,
     842,
     62053,
-    64015
+    64015,
+    62017
    ],
    "names": {
     "HEAD": "Seidenes Stirnband",
@@ -594,7 +595,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1798568721000,
+   "lastLogin": 1798570397000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
