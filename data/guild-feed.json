@@ -437,7 +437,7 @@
    "classId": 4,
    "rank": 1,
    "level": 58,
-   "lastLogin": 1798548764000,
+   "lastLogin": 1798584133000,
    "items": {
     "HEAD": 16707,
     "NECK": 19159,
@@ -458,7 +458,7 @@
     "OFF_HAND": 279474,
     "RANGED": 18680,
     "TABARD": 5976,
-    "AMMO": 3033
+    "AMMO": 2512
    },
    "ilvls": {
     "HEAD": 62,
@@ -480,7 +480,7 @@
     "OFF_HAND": 55,
     "RANGED": 61,
     "TABARD": 1,
-    "AMMO": 30
+    "AMMO": 5
    },
    "profs": {
     "Leatherworking": 265,
@@ -518,7 +518,7 @@
     "OFF_HAND": "Langdolch von Dustwallow",
     "RANGED": "Uralter Knochenbogen",
     "TABARD": "Gildenwappenrock",
-    "AMMO": "Robustes Geschoss"
+    "AMMO": "Rauer Pfeil"
    },
    "seen": [
     285329,
@@ -589,7 +589,8 @@
     15804,
     16707,
     14637,
-    18680
+    18680,
+    2512
    ]
   },
   "hammer-hanno": {
