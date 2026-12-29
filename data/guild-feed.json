@@ -1490,53 +1490,53 @@
    "surname": "Muhrcury",
    "classId": 11,
    "rank": 1,
-   "level": 30,
-   "lastLogin": 1798532990000,
+   "level": 31,
+   "lastLogin": 1798544021000,
    "items": {
     "HEAD": 279391,
     "SHOULDER": 4251,
     "CHEST": 6603,
-    "WAIST": 16659,
+    "WAIST": 15349,
     "LEGS": 5961,
     "FEET": 10653,
     "WRIST": 15462,
     "HANDS": 7285,
     "FINGER_1": 15467,
     "FINGER_2": 11968,
-    "BACK": 16658,
+    "BACK": 14593,
     "MAIN_HAND": 13057
    },
    "ilvls": {
     "HEAD": 23,
     "SHOULDER": 26,
     "CHEST": 30,
-    "WAIST": 27,
+    "WAIST": 33,
     "LEGS": 23,
     "FEET": 30,
     "WRIST": 25,
     "HANDS": 24,
     "FINGER_1": 31,
     "FINGER_2": 26,
-    "BACK": 32,
+    "BACK": 35,
     "MAIN_HAND": 28
    },
    "names": {
     "HEAD": "Stirnband aus Taurajo",
     "SHOULDER": "Schultern des Hügelwächters",
     "CHEST": "Derwischtunika des Banditen",
-    "WAIST": "Deftkin-Gürtel",
+    "WAIST": "Kopfjägergürtel des Wolfs",
     "LEGS": "Dunkle Lederhose",
     "FEET": "Wegbereiter-Stiefel",
     "WRIST": "Lehmfarbene Armschienen",
     "HANDS": "Behände Lederhandschuhe",
     "FINGER_1": "Erfinderliga-Ring",
     "FINGER_2": "Bernsteinreifen des Banditen",
-    "BACK": "Wildjäger-Umhang",
+    "BACK": "Falkenauges Umhang",
     "MAIN_HAND": "Blutpike"
    },
    "profs": {
     "Alchemy": 225,
-    "Herbalism": 209,
+    "Herbalism": 210,
     "Cooking": 61,
     "Fishing": 23,
     "First Aid": 199
@@ -1587,7 +1587,9 @@
     15462,
     15467,
     16658,
-    10653
+    10653,
+    15349,
+    14593
    ]
   },
   "erwin-elemental": {
@@ -9715,6 +9717,14 @@
    "type": "prof",
    "name": "First Aid",
    "skill": 300
+  },
+  {
+   "t": 1798544021000,
+   "key": "freddie-muhrcury",
+   "type": "level",
+   "from": 30,
+   "to": 31,
+   "max": false
   }
  ]
 }
