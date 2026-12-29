@@ -594,7 +594,7 @@
    "classId": 2,
    "rank": 1,
    "level": 60,
-   "lastLogin": 1798496531000,
+   "lastLogin": 1798560669000,
    "items": {
     "HEAD": 16731,
     "NECK": 275736,
@@ -639,8 +639,8 @@
    },
    "profs": {
     "Mining": 300,
-    "Blacksmithing": 287,
-    "Cooking": 299,
+    "Blacksmithing": 295,
+    "Cooking": 300,
     "Fishing": 1,
     "First Aid": 129
    },
@@ -9733,6 +9733,13 @@
    "from": 31,
    "to": 32,
    "max": false
+  },
+  {
+   "t": 1798560669000,
+   "key": "hammer-hanno",
+   "type": "prof",
+   "name": "Cooking",
+   "skill": 300
   }
  ]
 }
