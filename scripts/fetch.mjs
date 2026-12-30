@@ -859,8 +859,12 @@ async function updateSessions(data) {
     state.lastEnd = Math.max(0, ...chars.map((c) => c.lastLogin ?? 0));
   } else {
     const fresh = chars.filter((c) => c.lastLogin > state.lastEnd);
-    const end = Math.max(0, ...fresh.map((c) => c.lastLogin));
-    const players = fresh.filter((c) => end - c.lastLogin <= SESSION_WINDOW);
+    // Ende ist der späteste Logout, vor dem genug Spieler im Zeitfenster liegen. Spielt einer lange allein weiter
+    // (29.12.2026, Wladimir bis 02:22), fielen sonst die ersten aus dem Fenster und die Session fehlte. Er kommt als Nachzügler dazu.
+    const inWindow = (t) => fresh.filter((c) => c.lastLogin <= t && t - c.lastLogin <= SESSION_WINDOW);
+    const ends = fresh.map((c) => c.lastLogin).sort((x, y) => y - x);
+    const end = ends.find((t) => inWindow(t).length >= minPlayers) ?? 0;
+    const players = inWindow(end);
     if (players.length >= minPlayers && Date.now() - end >= QUIET) {
       const start = Math.min(...players.map((c) => c.lastLogin));
       const known = players.map((c) => [c, before(c, start, state.lastEnd)]).filter(([, p]) => p.level != null);

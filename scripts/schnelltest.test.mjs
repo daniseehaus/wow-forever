@@ -33,3 +33,32 @@ test('der Abruf läuft mit Beispieldaten durch', () => {
     rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+// updateSessions aus fetch.mjs, mit eigenem Stand statt data/sessions.json. fetch.mjs selbst startet beim Import den Abruf.
+function sessionRunner(state, config = {}) {
+  const src = readFileSync(join(root, 'scripts/fetch.mjs'), 'utf8');
+  const code = src.slice(src.indexOf('async function updateSessions('), src.indexOf('// Stand eines Charakters für die Aktivität.'));
+  const make = new Function('config', 'loadState', 'saveState', 'process', 'Date', `${code}\nreturn updateSessions;`);
+  return (characters, now) => {
+    const FakeDate = class extends Date { static now() { return now; } };
+    return make(config, async () => state, async () => {}, { env: { GITHUB_ACTIONS: '1' } }, FakeDate)({ characters });
+  };
+}
+
+test('eine Session zählt auch, wenn ein Spieler lange allein weiterspielt', async () => {
+  const at = (s) => Date.parse(`${s}+01:00`);
+  const char = (key, level, logout) => ({ key, level, lastLogin: at(logout) });
+  const old = ['a', 'b', 'c', 'd', 'e'].map((k) => char(k, 35, '2026-12-21T23:00:00'));
+  const state = { lastEnd: 0, levels: {}, base: {}, list: [] };
+  const run = sessionRunner(state);
+  await run(old, at('2026-12-22T01:00:00'));
+  // Logouts vom 29.12.2026: Zwischen dem ersten und dem letzten liegen mehr als 3 Stunden.
+  const now = [char('a', 37, '2026-12-30T02:22:06'), char('b', 37, '2026-12-29T23:52:23'), char('c', 37, '2026-12-29T23:14:01'), char('d', 37, '2026-12-30T01:25:53'), char('e', 37, '2026-12-29T23:14:10')];
+  await run(now, at('2026-12-30T09:00:00'));
+  await run(now, at('2026-12-30T09:05:00'));
+  await run(now, at('2026-12-30T09:10:00'));
+  assert.equal(state.list.length, 1);
+  assert.deepEqual([...state.list[0].players].sort(), ['a', 'b', 'c', 'd', 'e']);
+  assert.equal(state.list[0].end, at('2026-12-30T01:25:53'));
+  assert.equal(state.list[0].gain, 2);
+});
