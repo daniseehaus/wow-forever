@@ -444,8 +444,8 @@
    "surname": "Backstab",
    "classId": 4,
    "rank": 1,
-   "level": 58,
-   "lastLogin": 1798584133000,
+   "level": 59,
+   "lastLogin": 1798650492000,
    "items": {
     "HEAD": 16707,
     "NECK": 19159,
@@ -504,7 +504,8 @@
     62004,
     750,
     62025,
-    854
+    854,
+    62356
    ],
    "names": {
     "HEAD": "Kappe der Schattenkunst",
@@ -9939,6 +9940,23 @@
    "type": "prof",
    "name": "Blacksmithing",
    "skill": 151
+  },
+  {
+   "t": 1798646197000,
+   "key": "bernhard-backstab",
+   "type": "achievement",
+   "id": 62356,
+   "name": "Erkundet den Hyjal",
+   "desc": "Erkundet den Hyjal und deckt die unbekannten Bereiche der Weltkarte auf.",
+   "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/409547.jpg"
+  },
+  {
+   "t": 1798650492000,
+   "key": "bernhard-backstab",
+   "type": "level",
+   "from": 58,
+   "to": 59,
+   "max": false
   }
  ]
 }
