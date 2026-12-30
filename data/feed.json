@@ -5681,6 +5681,18 @@
    "prevName": "Gefechtsumhang"
   },
   {
+   "t": 1798590353000,
+   "type": "session",
+   "start": 1798582441000,
+   "gain": 2,
+   "players": [
+    "heili-kabel",
+    "zukk-sturmzüngler",
+    "pavel-plattenpapst",
+    "orkward-orkbert"
+   ]
+  },
+  {
    "t": 1798593726000,
    "key": "wladimir-klatschko",
    "type": "level",
