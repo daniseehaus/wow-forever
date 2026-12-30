@@ -1580,7 +1580,8 @@
     "heili-kabel",
     "zukk-sturmzüngler",
     "pavel-plattenpapst",
-    "orkward-orkbert"
+    "orkward-orkbert",
+    "wladimir-klatschko"
    ],
    "stats": {
     "heili-kabel": {
@@ -1647,6 +1648,24 @@
      "logout": 1798582450000,
      "respec": false,
      "since": 1798525701000
+    },
+    "wladimir-klatschko": {
+     "level": [
+      35,
+      37
+     ],
+     "ilvl": [
+      28,
+      30
+     ],
+     "prof": 25,
+     "profs": {
+      "Mining": 11,
+      "Blacksmithing": 14
+     },
+     "logout": 1798593726000,
+     "respec": false,
+     "since": 1797898391000
     }
    }
   }
