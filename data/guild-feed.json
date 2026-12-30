@@ -332,46 +332,46 @@
    "surname": "Plattenpapst",
    "classId": 2,
    "rank": 1,
-   "level": 34,
-   "lastLogin": 1797893340000,
+   "level": 36,
+   "lastLogin": 1798588809000,
    "items": {
     "HEAD": 274291,
-    "NECK": 273049,
-    "SHOULDER": 279842,
+    "NECK": 4430,
+    "SHOULDER": 3765,
     "SHIRT": 6125,
     "CHEST": 2870,
     "WAIST": 6742,
     "LEGS": 9625,
-    "FEET": 273042,
+    "FEET": 9895,
     "WRIST": 251965,
     "HANDS": 9445,
     "FINGER_1": 9588,
     "FINGER_2": 6414,
-    "BACK": 4716,
+    "BACK": 277206,
     "MAIN_HAND": 6687,
     "TABARD": 5976
    },
    "ilvls": {
     "HEAD": 36,
-    "NECK": 35,
-    "SHOULDER": 36,
+    "NECK": 43,
+    "SHOULDER": 40,
     "SHIRT": 1,
     "CHEST": 29,
     "WAIST": 36,
     "LEGS": 37,
-    "FEET": 33,
+    "FEET": 40,
     "WRIST": 36,
     "HANDS": 34,
     "FINGER_1": 37,
     "FINGER_2": 29,
-    "BACK": 32,
+    "BACK": 41,
     "MAIN_HAND": 34,
     "TABARD": 1
    },
    "profs": {
     "Mining": 201,
     "Engineering": 211,
-    "Cooking": 225,
+    "Cooking": 296,
     "Fishing": 142,
     "First Aid": 99
    },
@@ -382,18 +382,18 @@
    ],
    "names": {
     "HEAD": "Polierte Schädelkappe",
-    "NECK": "Facettierter Anhänger des Erzmagisters",
-    "SHOULDER": "Kampfschiftung",
+    "NECK": "Astraler Talisman",
+    "SHOULDER": "Briganten-Schulterstücke",
     "SHIRT": "Muskelprotzharnisch",
     "CHEST": "Leuchtende silberne Brustplatte",
     "WAIST": "Steinfaustgurt",
     "LEGS": "Zweifach verstärkte Gamaschen",
-    "FEET": "Manaschuppentreter",
+    "FEET": "Jazeraintstiefel der Bestie",
     "WRIST": "Armschienen des untoten Ritters",
     "HANDS": "Grubbis' Pfoten",
     "FINGER_1": "Noggs Goldring",
     "FINGER_2": "Siegel von Sylvanas",
-    "BACK": "Gefechtsumhang",
+    "BACK": "Brillanter Umhang",
     "MAIN_HAND": "Leichenmacher",
     "TABARD": "Gildenwappenrock"
    },
@@ -431,7 +431,11 @@
     9625,
     9445,
     9588,
-    274291
+    274291,
+    4430,
+    3765,
+    9895,
+    277206
    ]
   },
   "bernhard-backstab": {
@@ -9827,6 +9831,14 @@
    "type": "prof",
    "name": "Tailoring",
    "skill": 227
+  },
+  {
+   "t": 1798588809000,
+   "key": "pavel-plattenpapst",
+   "type": "level",
+   "from": 34,
+   "to": 36,
+   "max": false
   }
  ]
 }
