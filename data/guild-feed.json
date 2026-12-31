@@ -445,7 +445,7 @@
    "classId": 4,
    "rank": 1,
    "level": 59,
-   "lastLogin": 1798654617000,
+   "lastLogin": 1798676971000,
    "items": {
     "HEAD": 16707,
     "NECK": 19159,
@@ -493,7 +493,7 @@
    "profs": {
     "Leatherworking": 265,
     "Skinning": 300,
-    "Cooking": 60,
+    "Cooking": 80,
     "First Aid": 300
    },
    "achs": [
@@ -9957,6 +9957,13 @@
    "from": 58,
    "to": 59,
    "max": false
+  },
+  {
+   "t": 1798676971000,
+   "key": "bernhard-backstab",
+   "type": "prof",
+   "name": "Cooking",
+   "skill": 80
   }
  ]
 }
